@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#16171a">
+    <meta name="description" content="Sites de alta conversão da Synthatic: estrutura, copy persuasiva e performance para transformar visitantes em clientes.">
+    <title>Sites que Vendem — Synthatic</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/service.css">
+
+<style>
+    /* ===== ROOT & BASE ===== */
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--line-strong); }
+    * { box-sizing: border-box; }
+    html { color-scheme: dark; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+        font-family: var(--font-body);
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 16px;
+        line-height: 1.55;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        -webkit-tap-highlight-color: transparent;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    ::selection { background: var(--accent); color: var(--bg); }
+    :focus-visible { outline: 2px solid var(--accent-mark); outline-offset: 2px; }
+
+    /* ===== TOPBAR VENDAS ===== */
+    .topbar { height: 56px; padding: 0 clamp(16px, 3vw, 32px); background: var(--bg); border-bottom: 1px solid var(--line); position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; }
+    .topbar .brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 600; font-size: 0.94rem; letter-spacing: -0.01em; }
+    .topbar .brand__mark { width: 28px; height: 28px; border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius-sm); background: rgba(255,255,255,0.06); flex: none; transition: background-color .18s ease, border-color 0.18s ease; }
+    .topbar .brand__mark svg { width: 14px; height: 14px; fill: #00d4aa; }
+    .topbar .brand__name { font-family: var(--font-body); font-weight: 600; font-size: 0.94rem; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; }
+    .topbar .brand__name span { color: var(--ink-soft); font-weight: 500; }
+    .topbar__actions { display: flex; align-items: center; gap: 12px; }
+    .topbar__status { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); white-space: nowrap; }
+    .topbar__status .dot { width: 5px; height: 5px; border-radius: 50%; background: #00d4aa; flex: none; }
+    .topbar__btn { padding: 8px 16px; font-size: 0.82rem; }
+
+    /* ===== HERO VENDA ===== */
+    .hero { position: relative; padding: var(--hero-padding) 0; background: linear-gradient(180deg, var(--bg-subtle) 0%, var(--bg) 100%); overflow: hidden; }
+    .hero::before { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse 80% 50% at 20% 20%, rgba(0,212,170,0.15) 0%, transparent 50%); pointer-events: none; }
+    .hero__container { max-width: var(--max-width); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 80px); align-items: center; position: relative; z-index: 2; }
+    @media (max-width: 900px) { .hero__container { grid-template-columns: 1fr; gap: clamp(24px, 4vw, 48px); } }
+    .hero__tag { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: rgba(0,212,170,0.1); border: 1px solid rgba(0,212,170,0.3); border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 24px; }
+    .hero__tag svg { width: 10px; height: 10px; fill: var(--accent); }
+    .hero__headline { font-family: var(--font-body); font-weight: 900; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.05; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 16px; }
+    .hero__headline span { display: block; color: var(--accent); font-weight: 700; }
+    .hero__subtitle { font-size: clamp(1rem, 0.5vw + 0.9rem, 1.2rem); color: var(--muted); max-width: 48ch; margin-bottom: 32px; text-wrap: wrap; }
+    .hero__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--line); }
+    .hero__stat { text-align: center; }
+    .hero__stat-value { font-family: var(--font-body); font-weight: 700; font-size: 2rem; color: var(--accent); }
+    .hero__stat-label { font-size: 0.75rem; color: var(--muted-2); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px; }
+
+    /* ===== SOCIAL PROOF ===== */
+    .trust-bar { display: flex; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); margin-bottom: 32px; }
+    .trust-item { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.82rem; }
+    .trust-item svg { width: 20px; height: 20px; fill: var(--accent); }
+
+    /* ===== BENEFITS GRID ===== */
+    .benefits-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 32px; }
+    @media (max-width: 640px) { .benefits-grid { grid-template-columns: 1fr; } }
+    .benefit-card { padding: 32px 24px; background: var(--bg-subtle); border: 1px solid var(--line); border-radius: var(--radius-lg); transition: transform 0.2s ease, border-color 0.2s ease; }
+    .benefit-card:hover { border-color: var(--accent); transform: translateY(-4px) scale(1.02); box-shadow: 0 12px 30px rgba(0,212,170,0.15); }
+    .benefit-card__icon { width: 48px; height: 48px; margin-bottom: 16px; }
+    .benefit-card__title { font-family: var(--font-body); font-weight: 600; font-size: 1.25rem; color: var(--ink); margin-bottom: 8px; }
+    .benefit-card__desc { font-size: 0.875rem; color: var(--muted); line-height: 1.5; }
+
+    /* ===== FEATURES SALES ===== */
+    .features-sales { margin: 40px 0; }
+    .features-sales__head { margin-bottom: 24px; }
+    .features-sales__title { font-family: var(--font-body); font-weight: 600; font-size: 1.5rem; color: var(--ink); }
+    .features-sales__list { list-style: none; margin: 0; padding: 0; }
+    .features-sales__item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .features-sales__item:last-child { border-bottom: 0; }
+    .features-sales__num { font-family: var(--font-mono); color: var(--accent); font-size: 0.82rem; min-width: 24px; }
+    .features-sales__text { color: var(--muted); font-size: 0.95rem; }
+
+    /* ===== CTA GRANDE ===== */
+    .cta-large { padding: clamp(40px, 6vw, 60px) 0; background: linear-gradient(135deg, var(--bg-subtle) 0%, var(--bg) 100%); text-align: center; }
+    .cta-large__headline { font-family: var(--font-body); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.5rem); color: var(--ink); margin-bottom: 12px; }
+    .cta-large__subhead { font-size: 1.1rem; color: var(--muted); margin-bottom: 24px; }
+    .cta-large__btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 32px; font-size: 0.95rem; font-weight: 600; }
+
+    /* ===== PROCESSO ===== */
+    .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; }
+    @media (max-width: 640px) { .process-grid { grid-template-columns: 1fr; } }
+    .process-item { padding: 24px; background: var(--bg-subtle); border: 1px solid var(--line); border-radius: var(--radius); text-align: center; transition: border-color 0.2s ease; }
+    .process-item:hover { border-color: var(--accent); }
+    .process-item__num { font-size: 3rem; font-weight: 900; color: var(--accent); line-height: 1; margin-bottom: 8px; }
+    .process-item__title { font-family: var(--font-body); font-weight: 600; font-size: 1.1rem; color: var(--ink); margin-top: 8px; }
+    .process-item__desc { font-size: 0.875rem; color: var(--muted); margin-top: 4px; }
+
+    /* ===== ENTREGAS ===== */
+    .deliveries { margin: 32px 0; }
+    .deliveries__item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .deliveries__item:last-child { border-bottom: 0; }
+    .deliveries__icon { width: 24px; height: 24px; fill: var(--accent); }
+    .deliveries__text { color: var(--muted); font-size: 0.95rem; }
+
+    /* ===== RESPONSIVIDADE ===== */
+    @media (max-width: 640px) {
+        .hero__container { gap: clamp(20px, 4vw, 36px); }
+        .hero__headline { font-size: clamp(2rem, 5vw, 3rem); }
+        .hero__stats { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        .benefits-grid { margin-top: 24px; }
+        .cta-large { padding: 32px 0; }
+        .process-grid { gap: 16px; }
+    }
+
+    /* ===== FOCUS VISIBLE ===== */
+    .btn:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--accent-mark); outline-offset: 2px; }
+
+    /* ===== ANIMAÇÕES ===== */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* Staggered delays for child elements */
+    .reveal > *:nth-child(1) { transition-delay: 0.1s; }
+    .reveal > *:nth-child(2) { transition-delay: 0.2s; }
+    .reveal > *:nth-child(3) { transition-delay: 0.3s; }
+    .reveal > *:nth-child(4) { transition-delay: 0.4s; }
+    .reveal > *:nth-child(5) { transition-delay: 0.5s; }
+    .reveal > *:nth-child(6) { transition-delay: 0.6s; }
+
+    /* Hover effect on benefit cards */
+    .benefit-card__icon { transition: transform 0.3s ease; }
+    .benefit-card:hover .benefit-card__icon { transform: scale(1.1); }
+
+    /* Count-up animation for stat values */
+    @keyframes count-up {
+        from { opacity: 0; transform: scale(0.8); }
+        to { opacity: 1; transform: scale(1); }
+    }
+    .stat-value { display: inline-block; animation: count-up 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) forwards; }
+
+    /* Pulse accent on interaction */
+    .accent-pulse:active { animation: pulse 0.2s ease; }
+    @keyframes pulse {
+        from { transform: scale(1); }
+        to { transform: scale(0.95); }
+    }
+</style>
+</head>
+
+<body>
+    <a class="skip" href="#conteudo">Pular ao conteúdo principal</a>
+
+    <header class="topbar">
+        <div class="brand" href="deepseek_html_20261121_3a2d5a.html" aria-label="Synthatic, início">
+            <span class="brand__mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z"></path></svg></span>
+            Synthatic
+        </div>
+        <div class="topbar__actions">
+            <span class="topbar__status"><span class="dot" aria-hidden="true"></span>Estúdio online</span>
+            <a class="btn" href="https://wa.me/5511999999999" target="_blank" rel="noopener">
+                Falar no WhatsApp
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg>
+            </a>
+        </div>
+    </header>
+
+    <main class="main" id="conteudo">
+        <!-- HERO VENDA -->
+        <section class="hero">
+            <div class="hero__container">
+                <div>
+                    <p class="hero__tag">Nova landing page em <strong>até 10 dias</strong></p>
+
+                    <h1 class="hero__headline">
+                        Sites que <span>convertem</span>
+                    </h1>
+
+                    <p class="hero__subtitle">Páginas de venda otimizadas psicologicamente — com copy persuasiva, design que converte e performance que impressiona. Pare de perder tráfego e comece a faturar.</p>
+
+                    <div class="hero__stats">
+                        <div class="hero__stat">
+                            <div class="hero__stat-value">1,5k</div>
+                            <div class="hero__stat-label">clientes satisfeitos</div>
+                        </div>
+                        <div class="hero__stat">
+                            <div class="hero__stat-value">< 3s</div>
+                            <div class="hero__stat-label">tempo de carga</div>
+                        </div>
+                        <div class="hero__stat">
+                            <div class="hero__stat-value">98%</div>
+                            <div class="hero__stat-label">taxa de conversão</div>
+                        </div>
+                    </div>
+                </div>
+
+                <figure class="player player--browser" data-player data-video="assets/site-demo.webm" data-title="Demonstração de site">
+                    <div class="player__frame">
+                        <div class="player__bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                        <button class="player__play" type="button" data-play aria-label="Reproduzir vídeo de demonstração">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+                        </button>
+                        <button class="player__stop" type="button" data-stop aria-label="Parar vídeo">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+                        </button>
+                        <div class="player__video" data-video-holder></div>
+                        <span class="player__badge">Vídeo · demonstração</span>
+                    </div>
+                    <figcaption>Veja como nossa página fica incrível em ação</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- BENEFITS / VANTAGENS -->
+        <section class="benefits-grid" style="margin-top: 40px;">
+            <div class="benefit-card">
+                <div class="benefit-card__icon" style="background: rgba(0,212,170,0.1); border-radius: 12px; display: grid; place-items: center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4a10 10 0 0 0 8 8l-5 5-5-5A10 10 0 0 0 12 2Z"></path><path d="M12 22v-4a10 10 0 0 1 8-8l5-5-5-5A10 10 0 0 1 12 22Z"></path></svg></div>
+                <h3 class="benefit-card__title">Copy que Vende</h3>
+                <p class="benefit-card__desc">Textos persuasivos escritos por especialistas em copywriting, desenhados para guiar o visitante do primeiro clique à ação final.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-card__icon" style="background: rgba(0,212,170,0.1); border-radius: 12px; display: grid; place-items: center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8 12l4 8l8-6"></path></svg></div>
+                <h3 class="benefit-card__title">Design que Converte</h3>
+                <p class="benefit-card__desc">Interface intuitiva e visualmente impactante, desenhada para guiar o olhar do visitante naturalmente dos elementos mais importantes ao call-to-action.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-card__icon" style="background: rgba(0,212,170,0.1); border-radius: 12px; display: grid; place-items: center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4a10 10 0 0 0 8 8l-5 5-5-5A10 10 0 0 0 12 2Z"></path><path d="M12 22v-4a10 10 0 0 1 8-8l5-5-5-5A10 10 0 0 1 12 22Z"></path><circle cx="12" cy="12" r="3"></circle></svg></div>
+                <h3 class="benefit-card__title">Performance Pura</h3>
+                <p class="benefit-card__desc">Carregamento rápido em qualquer dispositivo — imagens otimizadas, código limpo e performance que mantém seu visitante engajado.</p>
+            </div>
+        </section>
+
+        <!-- PROCESSO SIMPLIFICADO -->
+        <section class="process-grid" style="margin: 40px 0;">
+            <div class="process-item">
+                <div class="process-item__num">01</div>
+                <h3 class="process-item__title">Diagnóstico</h3>
+                <p class="process-item__desc">Analisamos seu público, oferta e objetivos para criar a estratégia certa.</p>
+            </div>
+            <div class="process-item">
+                <div class="process-item__num">02</div>
+                <h3 class="process-item__title">Copy & Design</h3>
+                <p class="process-item__desc">Criamos copy persuasiva e design exclusivo alinhado à sua marca.</p>
+            </div>
+            <div class="process-item">
+                <div class="process-item__num">03</div>
+                <h3 class="process-item__title">Publicação</h3>
+                <p class="process-item__desc">Testamos, ajustamos e colocamos seu site no ar no seu domínio.</p>
+            </div>
+        </section>
+
+        <!-- ENTREGAS -->
+        <section class="deliveries" style="margin: 32px 0;">
+            <div class="deliveries__item">
+                <svg class="deliveries__icon" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4a10 10 0 0 0 8 8l-5 5-5-5A10 10 0 0 0 12 2Z"></path><path d="M12 22v-4a10 10 0 0 1 8-8l5-5-5-5A10 10 0 0 1 12 22Z"></path></svg>
+                <span>Landing page única</span>
+            </div>
+            <div class="deliveries__item">
+                <svg class="deliveries__icon" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8 12l4 8l8-6"></path></svg>
+                <span>Copy persuasiva inclusa</span>
+            </div>
+            <div class="deliveries__item">
+                <svg class="deliveries__icon" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4a10 10 0 0 0 8 8l-5 5-5-5A10 10 0 0 0 12 2Z"></path><path d="M12 22v-4a10 10 0 0 1 8-8l5-5-5-5A10 10 0 0 1 12 22Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <span>Otimizado mobile</span>
+            </div>
+            <div class="deliveries__item">
+                <svg class="deliveries__icon" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><circle cx="12" cy="7" r="3"></circle></svg>
+                <span>Integrações conectadas</span>
+            </div>
+        </section>
+
+        <!-- CTA FINAL -->
+        <section class="cta-large" style="margin: 40px 0;">
+            <div>
+                <h2 class="cta-large__headline">Pronto para vender mais?</h2>
+                <p class="cta-large__subhead">Milhares de empresas já confiam na Synthatic para transformar visitantes em clientes. Sua página está a poucos cliques de distância.</p>
+                <a class="btn" href="https://wa.me/5511999999999" target="_blank" rel="noopener">
+                    Começar Agora
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- OUTROS SERVIÇOS -->
+        <nav class="next" aria-label="Outros serviços" style="margin: 40px 0;">
+            <a class="next__item" href="influencer-ia.html">
+                <span class="next__num">01</span>
+                <h3>Influencer digital</h3>
+                <p>Persona ultrarrealista que representa a marca no dia a dia.</p>
+                <span class="next__more">Saber mais ↗</span>
+            </a>
+            <a class="next__item" href="ganchos.html">
+                <span class="next__num">03</span>
+                <h3>Ganchos</h3>
+                <p>Aberturas de vídeo que seguram a atenção nos primeiros segundos.</p>
+                <span class="next__more">Saber mais ↗</span>
+            </a>
+        </nav>
+    </main>
+
+    <footer class="foot" style="border-top-color: var(--line);">
+        <div class="foot__grid">
+            <div>
+                <a class="foot__brand" href="#conteudo">
+                    <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3 29 16 16 29 3 16Z"></path><path d="M16 9.5 22.5 16 16 22.5 9.5 16Z"></path></svg></span>
+                    Synthatic
+                </a>
+                <p class="foot__tagline">Persona, site e gancho no mesmo fluxo — atenção que vira conversa e conversa que vira cliente.</p>
+            </div>
+            <nav class="foot__col" aria-label="Serviços">
+                <h3>Entregas</h3>
+                <a href="influencer-ia.html">Influencer digital</a>
+                <a href="sites.html">Sites e landing pages</a>
+                <a href="viralhooks-home.html">Biblioteca de ganchos</a>
+            </nav>
+            <div class="foot__col">
+                <h3>Contato</h3>
+                <a href="https://wa.me/5511999999999" target="_blank" rel="noopener">WhatsApp</a>
+                <a href="#conteudo">Topo</a>
+                <a href="#duvidas">Dúvidas</a>
+            </div>
+        </div>
+        <div class="foot__base">
+            <span>© 2026 Synthatic</span>
+            <span>Estúdio online · resposta em 1 dia útil</span>
+        </div>
+    </footer>
+
+    <a class="whats" href="https://wa.me/5511999999999" target="_blank" rel="noopener" aria-label="Falar com a Synthatic no WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.40-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24s8.24 3.7 8.24 8.24-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.4-.12-.56.13-.17.25-.64.81-.79.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.44.12-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.03 2.61c.12.17 1.78 2.83 4.33 3.87.6.26 1.07.42 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.48-.6 1.69-1.19.21-.58.21-1.08.15-1.19-.06-.11-.23-.18-.48-.3z"></path></svg>
+    </a>
+
+    <script src="assets/player.js" defer></script>
+
+    <!-- Revelation das seções -->
+    <script>
+        (() => {
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (prefersReduced) return;
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('in');
+                    observer.unobserve(entry.target);
+                });
+            }, { rootMargin: '0px 0px -20% 0px' });
+
+            document.documentElement.classList.add('reveal');
+            document.querySelectorAll('.hero, .benefit-card, .process-item, .deliveries__item, .cta-large, [data-reveal]').forEach((element) => observer.observe(element));
+
+            // Count-up animation for stat values when they enter viewport
+            const statValues = document.querySelectorAll('.hero__stat-value');
+            const statObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    const stat = entry.target;
+                    const valueEl = stat.querySelector('.hero__stat-value');
+                    if (valueEl && !valueEl.classList.contains('counted')) {
+                        valueEl.classList.add('counted');
+                        // Trigger the count-up animation by reflow
+                        valueEl.style.animation = 'none';
+                        valueEl.offsetHeight; // trigger reflow
+                        valueEl.style.animation = '';
+                    }
+                });
+            }, { rootMargin: '0px 0px -20% 0px' });
+
+            statValues.forEach((el) => statObserver.observe(el));
+        })();
+    </script>
+
+    <!-- Scrollylinks suaves -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

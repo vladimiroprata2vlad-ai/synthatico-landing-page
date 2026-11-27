@@ -1,0 +1,19 @@
+# Nada disso deve ir para o site publicado.
+node_modules
+# o site publicado é estático; package.json só serve ao json-server local
+package.json
+package-lock.json
+.vercel
+db.json
+.db.json
+_tmp-db.json
+tools
+_shots
+collect_hooks.py
+_upload-r2.cjs
+_verify-scripts.cjs
+_compress-hooks.cjs
+# os vídeos ficam no Cloudflare R2 (808 MB); a Vercel grátis só aceita 100 MB
+# e a página aponta para a URL do R2 em assets/supabase-config.js
+ganchos videos
+hooks_videos

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f7f8">
+    <meta name="description" content="Ganchos da Synthatic: aberturas de vídeo que seguram a atenção nos primeiros segundos e aumentam a retenção.">
+    <title>Ganchos — Synthatic</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/service.css">
+
+    <!-- CSS Crítico embutido para garantir estilos em qualquer situação -->
+    <style>
+        :root {
+            --bg: #f7f7f8;
+            --surface: #ffffff;
+            --ink: #16171a;
+            --line: rgba(22, 23, 26, 0.10);
+            --accent: #047857;
+            --accent-hover: #065f46;
+            --accent-mark: #10b981;
+            --muted: #6f7076;
+            --muted-2: #a1a1aa;
+            --on-dark: #fafafa;
+            --font-body: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --radius-sm: 6px;
+            --radius: 10px;
+            --radius-lg: 14px;
+        }
+
+        /* Tipografia */
+        body { font-family: var(--font-body); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+        .tracking-tight { letter-spacing: -0.02em; }
+
+        /* Cores Principais */
+        .ink-color { color: var(--ink); }
+        .bg-bg { background-color: var(--bg); }
+        .accent-color { color: var(--accent); }
+        .accent-bg { background-color: var(--accent); }
+        .line-color { border-color: var(--line); }
+
+        /* Topbar 60px escura */
+        .topbar { height: 60px; background: var(--ink); color: #fff; }
+        .topbar::before { content: ""; position: absolute; inset-block: 0; left: 50%; width: 100vw; transform: translateX(-50%); background: var(--ink); }
+
+        /* Botões */
+        .btn { background: var(--accent); color: #fff; border: none; border-radius: var(--radius-sm); }
+        .btn:hover { background: var(--accent-hover); }
+
+        /* Foco Visível */
+        :focus-visible { outline: 2px solid var(--accent-mark); outline-offset: 2px; }
+
+        /* Cards */
+        .card { border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+
+        /* Prova */
+        .proof { border-color: var(--line); }
+
+        /* Rodapé */
+        .foot { border-top: 1px solid var(--line); color: var(--muted); }
+
+        /* Links */
+        a { color: var(--ink); text-decoration: none; }
+
+        /* Headings */
+        h1, h2, h3 { font-family: var(--font-body); color: var(--ink); letter-spacing: -0.02em; }
+
+        /* Responsividade */
+        @media (max-width: 640px) { .topbar { height: 56px; } }
+    body{font:var(--font-body);background:var(--bg);color:var(--ink);}.btn-primary{background:var(--accent);color:#fff;border:none;padding:10px 20px;border-radius:var(--radius)}.btn-primary:hover{background:var(--accent-hover)}.card{border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface);min-height:200px}.h1{font-size:clamp(2rem,3.4vw,3.15rem);color:var(--ink);letter-spacing:-0.03em}.section{padding:clamp(20px,4vw,40px);border-top:1px solid var(--line)}.footer{padding:clamp(20px,3vw,30px) 0;border-top:1px solid var(--line);color:var(--muted)}@media (max-width:640px){.topbar{height:56px}.cards{grid-template-columns:1fr}}</style>
+
+</head>
+<body class="page--ganchos">
+    <div class="shell">
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <a class="brand" href="deepseek_html_20261121_3a2d5a.html" aria-label="Synthatic, início">
+                <span class="brand__mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 3 21 8v8l-9 5-9-5V8z"></path><path d="M12 8v8M8 10l8 4"></path></svg>
+                </span>
+                <span class="brand__name">Synthatic</span>
+            </a>
+
+            <div class="topbar__meta">
+                <span class="status"><span class="status__dot" aria-hidden="true"></span>Estúdio online</span>
+                <div class="topbar__auth" id="topbar-auth">
+                  <!-- Login status will be injected by script -->
+                </div>
+                <a class="btn" href="https://wa.me/5511999999999" target="_blank" rel="noopener">
+                    Falar no WhatsApp
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg>
+                </a>
+            </div>
+        </header>
+        <script>
+          // Simple client-side premium login system
+          const AUTH_KEY = 'synthatic_premium_user';
+          const users = {
+            'demo@example.com': { name: 'Usuário Demo', premium: true },
+            'standard@teste.com': { name: 'Usuário Padrão', premium: false }
+          };
+          function checkLogin() {
+            const userData = localStorage.getItem(AUTH_KEY);
+            const premiumBadge = document.querySelector('.premium-badge');
+            if (userData) {
+              const user = JSON.parse(userData);
+              const authDiv = document.getElementById('topbar-auth');
+              if (user.premium) {
+                authDiv.innerHTML = `<span class="topbar__user">Olá, ${user.name}</span><a class="btn btn--ghost" id="logoutBtn" href="#">Sair</a>`;
+                document.getElementById('logoutBtn').addEventListener('click', () => {
+                  localStorage.removeItem(AUTH_KEY);
+                  checkLogin();
+                });
+                if (premiumBadge) premiumBadge.style.display = 'none';
+              } else {
+                authDiv.innerHTML = `<span class="topbar__user">${user.name}</span><a class="btn btn--ghost" id="logoutBtn" href="#">Sair</a><a class="btn btn--accent" href="#login-modal" onclick="event.stopPropagation();openLogin();return false;">Continuar como padrão</a>`;
+                document.getElementById('logoutBtn').addEventListener('click', () => {
+                  localStorage.removeItem(AUTH_KEY);
+                  checkLogin();
+                });
+                if (premiumBadge) premiumBadge.style.display = 'flex';
+              }
+            } else {
+              const authDiv = document.getElementById('topbar-auth');
+              authDiv.innerHTML = `<a class="btn btn--accent" href="#" onclick="openLogin();return false;">Login</a>`;
+              if (premiumBadge) premiumBadge.style.display = 'none';
+            }
+          }
+          function openLogin() {
+            const modal = document.getElementById('premium-modal');
+            if (modal) {
+              modal.style.display = 'block';
+              document.body.style.overflow = 'hidden';
+            }
+          }
+          function closeLogin() {
+            const modal = document.getElementById('premium-modal');
+            if (modal) {
+              modal.style.display = 'none';
+              document.body.style.overflow = '';
+            }
+          }
+          function login(email) {
+            const user = users[email];
+            if (user) {
+              localStorage.setItem(AUTH_KEY, JSON.stringify(user));
+              closeLogin();
+              checkLogin();
+            } else {
+              alert('E-mail não reconhecido. Use demo@example.com ou standard@teste.com');
+            }
+          }
+          // Close modal on outside click
+          document.addEventListener('click', (e) => {
+            const modal = document.getElementById('premium-modal');
+            if (modal && !modal.contains(e.target) && e.target.closest('.modal-overlay') === null) {
+              closeLogin();
+            }
+          });
+          // Initialize on load
+          document.addEventListener('DOMContentLoaded', checkLogin);
+        </script>
+
+        <main class="main">
+            <nav class="crumb" aria-label="Você está aqui">
+                <a href="deepseek_html_20261121_3a2d5a.html">Início</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Ganchos</span>
+            </nav>
+
+            <!-- HERO -->
+            <section class="page-hero">
+                <div class="page-hero__copy">
+                    <p class="eyebrow">Serviço 03 · Atenção</p>
+
+                    <h1>
+                        Ganchos
+                        <span>que param o scroll</span>
+                    </h1>
+
+                    <p class="lede">
+                        Os primeiros três segundos decidem se o vídeo é assistido ou descartado. Criamos
+                        aberturas que interrompem o dedo e entregam motivo para ficar até o fim.
+                    </p>
+
+                    <ul class="chips">
+                        <li>Primeiros 3 segundos</li>
+                        <li>Variações de abertura</li>
+                        <li>Legenda queimada</li>
+                    </ul>
+
+                    <div class="actions">
+                        <a class="btn" href="https://wa.me/5511999999999" target="_blank" rel="noopener">
+                            Pedir proposta
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg>
+                        </a>
+                        <a class="btn btn--ghost" href="#entregas">Ver entregas</a>
+                    </div>
+                </div>
+
+                <figure class="player player--portrait" data-player data-video="ganchos%20videos/Basketball%20Fake.mp4"
+                        data-title="Exemplo de ganchos">
+                    <div class="player__frame">
+                        <button class="player__play" type="button" data-play aria-label="Reproduzir vídeo de exemplo">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+                        </button>
+                        <button class="player__stop" type="button" data-stop aria-label="Parar vídeo">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+                        </button>
+                        <div class="player__video" data-video-holder></div>
+                        <span class="player__badge">Vídeo · exemplos</span>
+                    </div>
+                    <figcaption>O vídeo roda aqui na página, no próprio painel.</figcaption>
+                </figure>
+            </section>
+
+            <!-- ENTREGAS -->
+            <section class="section" id="entregas">
+                <div class="section__head">
+                    <div>
+                        <p class="eyebrow">O que você recebe</p>
+                        <h2 class="section__title">Aberturas testadas, não improvisadas</h2>
+                    </div>
+                    <p class="services__hint">Roteiro, vídeo e corte</p>
+                </div>
+
+                <div class="premium-badge" style="background:rgba(4,120,87,.1); border:1px solid var(--accent); border-radius:8px; padding:8px 12px; margin-bottom:20px; font-size:0.85rem; color:var(--accent); display:none; align-items:center; gap:6px;">  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><circle cx="12" cy="7" r="3"></circle></svg>  <span>Acesso premium: criações e salvamentos requerem plano premium</span>
+</div>
+                <ul class="features">
+                    <li class="feature">
+                        <h3><span>01</span>Mapa de ângulos</h3>
+                        <p>Levantamento dos ângulos que já vendem no seu nicho: dor, promessa, prova, curiosidade e contraintuitivo.</p>
+                    </li>
+                    <li class="feature">
+                        <h3><span>02</span>Roteiros de abertura</h3>
+                        <p>Frases escritas para os três primeiros segundos, com o que aparece na tela em cada corte.</p>
+                    </li>
+                    <li class="feature">
+                        <h3><span>03</span>Variações do mesmo gancho</h3>
+                        <p>Três a cinco versões por peça, para testar qual abertura retém melhor sem regravar tudo.</p>
+                    </li>
+                    <li class="feature">
+                        <h3><span>04</span>Corte e legendas</h3>
+                        <p>Vídeo vertical editado, legenda queimada legível e capa que funciona no feed e nos stories.</p>
+                    </li>
+                    <li class="feature">
+                        <h3><span>05</span>Formato por canal</h3>
+                        <p>Ajuste de duração e enquadramento para reels, TikTok, Shorts e anúncios.</p>
+                    </li>
+                    <li class="feature">
+                        <h3><span>06</span>Leitura de retenção</h3>
+                        <p>Depois de publicar, olhamos onde a audiência sai e o que muda no próximo ciclo.</p>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- PROCESSO -->
+            <section class="section" id="processo">
+                <div class="section__head">
+                    <div>
+                        <p class="eyebrow">Como funciona</p>
+                        <h2 class="section__title">Do tema ao teste em quatro passos</h2>
+                    </div>
+                </div>
+
+                <ol class="steps">
+                    <li>
+                        <span class="steps__num">01</span>
+                        <h3>Tema</h3>
+                        <p>Definimos o assunto da campanha e o que a pessoa deve sentir nos primeiros segundos.</p>
+                    </li>
+                    <li>
+                        <span class="steps__num">02</span>
+                        <h3>Ângulos</h3>
+                        <p>Escolhemos os caminhos de abertura com maior chance de prender a atenção.</p>
+                    </li>
+                    <li>
+                        <span class="steps__num">03</span>
+                        <h3>Roteiro e produção</h3>
+                        <p>Cada gancho vira roteiro curto e, em seguida, vídeo vertical legendado.</p>
+                    </li>
+                    <li>
+                        <span class="steps__num">04</span>
+                        <h3>Teste</h3>
+                        <p>Publicamos as variações e comparamos retenção para repetir o que funciona.</p>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- PARA QUEM / FICHA -->
+            <section class="section section--split">
+                <div>
+                    <p class="eyebrow">Para quem é</p>
+                    <h2 class="section__title">Quem já produz vídeo e não retém</h2>
+                    <p class="body-copy">
+                        Para marcas e criadores que gravam com frequência, mas veem a audiência sair nos
+                        primeiros segundos. O conteúdo pode estar bom — o problema costuma ser a abertura
+                        e a clareza da promessa.
+                    </p>
+                    <p class="body-copy">
+                        Também funciona como frente de campanha: um único tema rende várias aberturas
+                        para testar em anúncio antes de investir em produção maior.
+                    </p>
+                </div>
+
+                <dl class="spec">
+                    <div>
+                        <dt>Formato</dt>
+                        <dd>Pacote de ganchos por campanha ou ciclo mensal</dd>
+                    </div>
+                    <div>
+                        <dt>Entrega</dt>
+                        <dd>Vídeos verticais legendados e roteiros em texto</dd>
+                    </div>
+                    <div>
+                        <dt>Variações</dt>
+                        <dd>De 3 a 5 aberturas por tema</dd>
+                    </div>
+                    <div>
+                        <dt>Canais</dt>
+                        <dd>Reels, TikTok, Shorts e anúncios</dd>
+                    </div>
+                    <div>
+                        <dt>Combinado com</dt>
+                        <dd>Influencer digital (quem aparece) e Sites (para onde vai o clique)</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <!-- CTA -->
+            <section class="cta">
+                <div>
+                    <h2>Qual vídeo seu público não passou?</h2>
+                    <p>Manda o link de um conteúdo seu que teve boa ideia e baixa retenção — dizemos onde o gancho perde.</p>
+                </div>
+                <a class="btn" href="https://wa.me/5511999999999" target="_blank" rel="noopener">
+                    Falar no WhatsApp
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg>
+                </a>
+            </section>
+
+            <!-- OUTROS SERVIÇOS -->
+            <nav class="next" aria-label="Outros serviços">
+                <a class="next__item" href="influencer-ia.html">
+                    <span class="next__num">01</span>
+                    <h3>Influencer digital</h3>
+                    <p>Persona ultrarrealista que representa a marca no dia a dia.</p>
+                    <span class="next__more">Saber mais ↗</span>
+                </a>
+                <a class="next__item" href="sites.html">
+                    <span class="next__num">02</span>
+                    <h3>Sites</h3>
+                    <p>Microsites e landing pages que transformam a visita em conversa.</p>
+                    <span class="next__more">Saber mais ↗</span>
+                </a>
+            </nav>
+        </main>
+
+        <!-- RODAPÉ -->
+        <footer class="foot">
+            <span>© 2026 Synthatic IA</span>
+            <span>Influencer digital · Sites · Ganchos</span>
+        </footer>
+    </div>
+
+    <!-- WHATSAPP FLUTUANTE -->
+    <a class="whats" href="https://wa.me/5511999999999" target="_blank" rel="noopener"
+       aria-label="Falar com a Synthatic IA no WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24s8.24 3.7 8.24 8.24-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.4-.12-.56.13-.17.25-.64.81-.79.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.44.12-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.03 2.61c.12.17 1.78 2.83 4.33 3.87.6.26 1.07.42 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.48-.6 1.69-1.19.21-.58.21-1.08.15-1.19-.06-.11-.23-.18-.48-.3z"></path></svg>
+    </a>
+
+    <!-- Premium Login Modal -->
+<div id="premium-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:1000;">
+  <div class="modal__content" style="margin:auto; max-width:400px; padding:40px; background:var(--surface); border-radius:12px; color:var(--ink); font-family:inherit; max-height:80vh; overflow-y:auto; transform:scale(0.9); transition:transform .2s ease;">
+    <button class="modal__close" style="position:absolute; top:12px; right:12px; width:32px; height:32px; border:none; background:transparent; color:var(--muted); font-size:1.5rem; cursor:pointer;" onclick="closeLogin()" aria-label="Fechar">&times;</button>
+    <h2 id="modal-title" style="margin-top:0; margin-bottom:24px; font-size:1.8rem; font-weight:600; letter-spacing:-.02em;">Acesso Premium</h2>
+    <p style="margin-bottom:24px; color:var(--muted); font-size:0.95rem;">Para criar e salvar seus ganchos, faça login ou cadastre-se como membro premium.</p>
+    <div style="margin-bottom:20px;">
+      <label style="display:block; margin-bottom:8px; font-size:0.9rem; font-weight:500;" for="login-email">E-mail</label>
+      <input id="login-email" type="email" style="width:100%; padding:12px; border:1px solid var(--line); border-radius:8px; font-family:inherit; font-size:1rem; margin-bottom:12px;" placeholder="seu@email.com" autofocus>
+    </div>
+    <div style="display:flex; gap:12px; margin-bottom:24px;">
+      <button class="btn btn--accent" style="flex:1;" onclick="login('demo@example.com'); event.target.blur();" type="button">Login Demo (Premium)</button>
+      <button class="btn btn--ghost" style="flex:1;" onclick="login('standard@teste.com'); event.target.blur();" type="button">Padrão</button>
+    </div>
+    <p style="font-size:0.85rem; color:var(--muted-2);" id="modal-note"></p>
+  </div>
+</div>
+
+<script src="assets/player.js" defer></script>
+</body>
+</html>

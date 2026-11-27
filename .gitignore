@@ -1,0 +1,17 @@
+# O site publicado é estático (GitHub Pages). Nada de build, node_modules ou scripts de deploy.
+node_modules/
+.vercel/
+.env*
+package.json
+package-lock.json
+_tmp-db.json
+tools/
+_shots/
+db.json
+.db.json
+hooks_videos/
+
+# Vídeos originais (devem ser substituídos por versões otimizadas/URLs)
+ganchos videos/
+ganchos videos-web/
+influrat-ORIGINAL-backup.mp4

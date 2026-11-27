@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-scroll-behavior="smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title id="ed-page-title">Editor de gancho — Synthatic</title>
+  <meta name="description" content="Envie seu clipe, junte com o gancho viral, recorte, enquadre, adicione efeitos sonoros e exporte um Reel pronto para postar.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { trooper: { 50:'#ecfdf5',100:'#d1fae5',200:'#a7f3d0',300:'#6ee7b7',500:'#10b981',600:'#059669',700:'#047857',900:'#064e3b' } },
+          fontFamily: { display: ['system-ui','-apple-system','Segoe UI','Roboto','Helvetica','Arial','sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root{color-scheme:light;}
+    html{-webkit-text-size-adjust:100%;}
+    body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-tap-highlight-color:transparent;}
+    ::selection{background:#a7f3d0;color:#052e16;}
+
+    /* controle segmentado — ordem dos trechos */
+    .order-btn{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 12px;border-radius:4px;font-size:11px;font-weight:600;color:#71717a;white-space:nowrap;transition:background-color .15s ease,color .15s ease,box-shadow .15s ease;}
+    .order-btn:hover{color:#18181b;}
+    .order-btn[data-active="true"]{background:#fff;color:#18181b;box-shadow:0 1px 2px rgba(9,9,11,.08),0 0 0 1px rgba(9,9,11,.06);}
+
+    /* abas de origem de cada slot */
+    .tab{display:inline-flex;flex:1 1 0%;align-items:center;justify-content:center;height:30px;padding:0 8px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#71717a;white-space:nowrap;transition:background-color .15s ease,color .15s ease,box-shadow .15s ease;}
+    .tab:hover{background:#f4f4f5;color:#18181b;}
+    .tab[data-active="true"]{background:#fff;color:#18181b;box-shadow:0 1px 2px rgba(9,9,11,.08),0 0 0 1px rgba(9,9,11,.06);}
+
+    /* poço de mídia com grade discreta */
+    .well{background-color:#0a0a0b;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:16px 16px;background-position:-1px -1px;}
+
+    /* fluxo de renderização */
+    .node{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border:1px solid #e4e4e7;border-radius:4px;background:#fafafa;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#52525b;}
+    .node::before{content:"";width:5px;height:5px;border-radius:1px;background:#a1a1aa;}
+    .node--accent::before{background:#10b981;}
+    .node--final{border-color:#18181b;background:#18181b;color:#fafafa;}
+    .node--final::before{background:#34d399;}
+    .sep{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:#a1a1aa;}
+
+    .anim-track{height:3px;width:100%;border-radius:999px;background:#e4e4e7;overflow:hidden;}
+    .anim-bar{height:100%;width:0%;border-radius:999px;background:#059669;transition:width .25s linear;}
+    .anim-bar.running{animation:barRun 1.6s linear infinite;}
+    @keyframes barRun{0%{width:4%;}100%{width:100%;}}
+  </style>
+  <script type="text/plain" id="ffmpeg-worker-src">
+const MIME_TYPE_JAVASCRIPT = "text/javascript";
+const MIME_TYPE_WASM = "application/wasm";
+const CORE_VERSION = "0.12.6";
+const CORE_URL = `https://unpkg.com/@ffmpeg/core@${CORE_VERSION}/dist/umd/ffmpeg-core.js`;
+var FFMessageType;
+(function (FFMessageType) {
+    FFMessageType["LOAD"] = "LOAD";
+    FFMessageType["EXEC"] = "EXEC";
+    FFMessageType["FFPROBE"] = "FFPROBE";
+    FFMessageType["WRITE_FILE"] = "WRITE_FILE";
+    FFMessageType["READ_FILE"] = "READ_FILE";
+    FFMessageType["DELETE_FILE"] = "DELETE_FILE";
+    FFMessageType["RENAME"] = "RENAME";
+    FFMessageType["CREATE_DIR"] = "CREATE_DIR";
+    FFMessageType["LIST_DIR"] = "LIST_DIR";
+    FFMessageType["DELETE_DIR"] = "DELETE_DIR";
+    FFMessageType["ERROR"] = "ERROR";
+    FFMessageType["DOWNLOAD"] = "DOWNLOAD";
+    FFMessageType["PROGRESS"] = "PROGRESS";
+    FFMessageType["LOG"] = "LOG";
+    FFMessageType["MOUNT"] = "MOUNT";
+    FFMessageType["UNMOUNT"] = "UNMOUNT";
+})(FFMessageType || (FFMessageType = {}));
+
+const ERROR_UNKNOWN_MESSAGE_TYPE = new Error("unknown message type");
+const ERROR_NOT_LOADED = new Error("ffmpeg is not loaded, call `await ffmpeg.load()` first");
+const ERROR_TERMINATED = new Error("called FFmpeg.terminate()");
+const ERROR_IMPORT_FAILURE = new Error("failed to import ffmpeg-core.js");
+
+/// <reference no-default-lib="true" />
+/// <reference lib="esnext" />
+/// <reference lib="webworker" />
+let ffmpeg;
+const load = async ({ coreURL: _coreURL, wasmURL: _wasmURL, workerURL: _workerURL, }) => {
+    const first = !ffmpeg;
+    try {
+        if (!_coreURL)
+            _coreURL = CORE_URL;
+        // when web worker type is `classic`.
+        importScripts(_coreURL);
+    }
+    catch {
+        if (!_coreURL || _coreURL === CORE_URL)
+            _coreURL = CORE_URL.replace('/umd/', '/esm/');
+        // when web worker type is `module`.
+        self.createFFmpegCore = (await import(
+        /* @vite-ignore */ _coreURL)).default;
+        if (!self.createFFmpegCore) {
+            throw ERROR_IMPORT_FAILURE;
+        }
+    }
+    const coreURL = _coreURL;
+    const wasmURL = _wasmURL ? _wasmURL : _coreURL.replace(/.js$/g, ".wasm");
+    const workerURL = _workerURL
+        ? _workerURL
+        : _coreURL.replace(/.js$/g, ".worker.js");
+    ffmpeg = await self.createFFmpegCore({
+        // Fix `Overload resolution failed.` when using multi-threaded ffmpeg-core.
+        // Encoded wasmURL and workerURL in the URL as a hack to fix locateFile issue.
+        mainScriptUrlOrBlob: `${coreURL}#${btoa(JSON.stringify({ wasmURL, workerURL }))}`,
+    });
+    ffmpeg.setLogger((data) => self.postMessage({ type: FFMessageType.LOG, data }));
+    ffmpeg.setProgress((data) => self.postMessage({
+        type: FFMessageType.PROGRESS,
+        data,
+    }));
+    return first;
+};
+const exec = ({ args, timeout = -1 }) => {
+    ffmpeg.setTimeout(timeout);
+    ffmpeg.exec(...args);
+    const ret = ffmpeg.ret;
+    ffmpeg.reset();
+    return ret;
+};
+const ffprobe = ({ args, timeout = -1 }) => {
+    ffmpeg.setTimeout(timeout);
+    ffmpeg.ffprobe(...args);
+    const ret = ffmpeg.ret;
+    ffmpeg.reset();
+    return ret;
+};
+const writeFile = ({ path, data }) => {
+    ffmpeg.FS.writeFile(path, data);
+    return true;
+};
+const readFile = ({ path, encoding }) => ffmpeg.FS.readFile(path, { encoding });
+// TODO: check if deletion works.
+const deleteFile = ({ path }) => {
+    ffmpeg.FS.unlink(path);
+    return true;
+};
+const rename = ({ oldPath, newPath }) => {
+    ffmpeg.FS.rename(oldPath, newPath);
+    return true;
+};
+// TODO: check if creation works.
+const createDir = ({ path }) => {
+    ffmpeg.FS.mkdir(path);
+    return true;
+};
+const listDir = ({ path }) => {
+    const names = ffmpeg.FS.readdir(path);
+    const nodes = [];
+    for (const name of names) {
+        const stat = ffmpeg.FS.stat(`${path}/${name}`);
+        const isDir = ffmpeg.FS.isDir(stat.mode);
+        nodes.push({ name, isDir });
+    }
+    return nodes;
+};
+// TODO: check if deletion works.
+const deleteDir = ({ path }) => {
+    ffmpeg.FS.rmdir(path);
+    return true;
+};
+const mount = ({ fsType, options, mountPoint }) => {
+    const str = fsType;
+    const fs = ffmpeg.FS.filesystems[str];
+    if (!fs)
+        return false;
+    ffmpeg.FS.mount(fs, options, mountPoint);
+    return true;
+};
+const unmount = ({ mountPoint }) => {
+    ffmpeg.FS.unmount(mountPoint);
+    return true;
+};
+self.onmessage = async ({ data: { id, type, data: _data }, }) => {
+    const trans = [];
+    let data;
+    try {
+        if (type !== FFMessageType.LOAD && !ffmpeg)
+            throw ERROR_NOT_LOADED; // eslint-disable-line
+        switch (type) {
+            case FFMessageType.LOAD:
+                data = await load(_data);
+                break;
+            case FFMessageType.EXEC:
+                data = exec(_data);
+                break;
+            case FFMessageType.FFPROBE:
+                data = ffprobe(_data);
+                break;
+            case FFMessageType.WRITE_FILE:
+                data = writeFile(_data);
+                break;
+            case FFMessageType.READ_FILE:
+                data = readFile(_data);
+                break;
+            case FFMessageType.DELETE_FILE:
+                data = deleteFile(_data);
+                break;
+            case FFMessageType.RENAME:
+                data = rename(_data);
+                break;
+            case FFMessageType.CREATE_DIR:
+                data = createDir(_data);
+                break;
+            case FFMessageType.LIST_DIR:
+                data = listDir(_data);
+                break;
+            case FFMessageType.DELETE_DIR:
+                data = deleteDir(_data);
+                break;
+            case FFMessageType.MOUNT:
+                data = mount(_data);
+                break;
+            case FFMessageType.UNMOUNT:
+                data = unmount(_data);
+                break;
+            default:
+                throw ERROR_UNKNOWN_MESSAGE_TYPE;
+        }
+    }
+    catch (e) {
+        self.postMessage({
+            id,
+            type: FFMessageType.ERROR,
+            data: e.toString(),
+        });
+        return;
+    }
+    if (data instanceof Uint8Array) {
+        trans.push(data.buffer);
+    }
+    self.postMessage({ id, type, data }, trans);
+};
+  </script>
+</head>
+<body class="min-h-screen bg-[#f6f6f7] font-sans text-zinc-900 antialiased">
+  <a href="#workspace" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:rounded-[4px] focus:bg-zinc-900 focus:px-3 focus:py-2 focus:text-xs focus:font-medium focus:text-white">Ir para o editor</a>
+
+  <header class="sticky top-0 z-[200] border-b border-white/10 bg-[#16171a]">
+    <div class="mx-auto flex h-14 max-w-[1440px] items-center gap-3 px-4 sm:h-16 sm:gap-5 sm:px-6">
+      <a class="group flex shrink-0 items-center gap-2.5" href="viralhooks-home.html" aria-label="Synthatic — página inicial">
+        <span class="grid h-7 w-7 place-items-center rounded-[6px] bg-emerald-400/10 ring-1 ring-inset ring-emerald-400/25 transition group-hover:bg-emerald-400/20">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z" fill="currentColor"></path></svg>
+        </span>
+        <span class="text-[15px] font-semibold tracking-[-0.01em] text-white">Synthatic</span>
+      </a>
+      <span class="hidden h-4 w-px bg-white/10 sm:block"></span>
+      <div class="hidden items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] sm:flex">
+        <a class="text-white/40 transition hover:text-white/70" href="viralhooks-home.html">Ganchos</a>
+        <span class="text-white/20">/</span>
+        <span class="text-white/85">Editor</span>
+      </div>
+      <div class="ml-auto flex items-center gap-2">
+        <span class="hidden items-center gap-2 rounded-full border border-white/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white/45 lg:inline-flex">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>Processamento local
+        </span>
+        <a class="inline-flex h-8 items-center gap-1.5 rounded-[5px] border border-white/15 px-2.5 text-[11px] font-medium uppercase tracking-[0.12em] text-white/65 transition hover:border-white/30 hover:bg-white/5 hover:text-white" href="viralhooks-home.html">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+          Biblioteca
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="workspace" class="mx-auto max-w-[1440px] px-4 pb-36 pt-5 sm:px-6 sm:pt-7">
+    <div class="flex flex-col gap-5 border-b border-zinc-200 pb-5 lg:flex-row lg:items-end lg:justify-between">
+      <div class="min-w-0">
+        <p class="mb-2.5 flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-400">
+          <span class="h-px w-5 bg-zinc-300"></span>Editor de reel
+        </p>
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <h1 id="ed-title" class="max-w-full truncate text-[22px] font-semibold tracking-[-0.02em] text-zinc-900 sm:text-[26px]">Gancho</h1>
+          <span class="inline-flex items-center gap-1.5 rounded-[4px] border border-zinc-200 bg-white px-2 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-zinc-500">
+            <span class="h-1 w-1 rounded-full bg-emerald-500"></span>9:16 · 1080 × 1920 · 30 fps
+          </span>
+        </div>
+        <p class="mt-2 max-w-xl text-[13px] leading-relaxed text-zinc-500">Combine o gancho com o seu clipe, defina a ordem dos trechos e exporte o reel finalizado.</p>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">Ordem</span>
+        <div id="orderToggle" class="inline-flex items-center gap-0.5 rounded-[6px] border border-zinc-200 bg-zinc-100 p-0.5">
+          <button type="button" data-order="hook-first" data-active="true" class="order-btn">Gancho primeiro</button>
+          <button type="button" data-order="clip-first" data-active="false" class="order-btn">Vídeo primeiro</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="mt-4 flex items-start gap-2 text-[12px] leading-relaxed text-zinc-500">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-px h-3.5 w-3.5 shrink-0 text-zinc-400" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+      Editor em desenvolvimento: recorte, enquadramento e efeitos sonoros por trecho chegam na próxima versão.
+    </p>
+
+    <div class="mt-5 flex flex-col gap-2 md:grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] md:items-stretch md:gap-3">
+      <!-- 01 · Gancho -->
+      <section class="relative flex min-h-0 flex-col overflow-hidden rounded-[8px] border border-zinc-300 bg-white shadow-[0_1px_3px_rgba(9,9,11,0.05)]">
+        <span class="absolute inset-x-0 top-0 h-[2px] bg-emerald-500" aria-hidden="true"></span>
+        <div class="flex shrink-0 items-center justify-between gap-2 border-b border-zinc-200 px-3 py-2.5">
+          <div class="flex items-center gap-2">
+            <span class="grid h-5 w-5 place-items-center rounded-[4px] bg-zinc-900 font-mono text-[9px] font-bold leading-none text-white">1</span>
+            <h2 class="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-600">Gancho</h2>
+          </div>
+          <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-zinc-400">Base</span>
+        </div>
+        <div class="flex gap-0.5 border-b border-zinc-200 bg-zinc-50 p-1" role="group" aria-label="Origem do gancho">
+          <button type="button" data-active="true" class="tab">Biblioteca</button>
+          <button type="button" data-active="false" class="tab">Enviar</button>
+          <button type="button" data-active="false" class="tab">Gerar</button>
+        </div>
+        <div class="relative flex h-[300px] w-full items-center justify-center overflow-hidden bg-[#0a0a0b] md:block md:h-auto md:min-h-[24rem] md:flex-1">
+          <div class="relative aspect-[9/16] h-full md:absolute md:inset-0 md:h-full md:w-full">
+            <div class="absolute inset-0">
+              <button type="button" class="relative h-full w-full cursor-default" aria-expanded="false" aria-label="Abrir ajustes do gancho">
+                <video id="hookVideo" poster="" muted loop playsinline preload="metadata" class="pointer-events-none h-full w-full bg-black object-contain"></video>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="flex items-center justify-center self-center py-1 md:py-0" aria-hidden="true">
+        <span class="sr-only">Mais</span>
+        <span class="grid h-7 w-7 place-items-center rounded-full border border-zinc-200 bg-white font-mono text-[13px] leading-none text-zinc-400 shadow-[0_1px_2px_rgba(9,9,11,0.04)]">+</span>
+      </div>
+
+      <!-- 02 · Seu vídeo -->
+      <section class="relative flex min-h-0 flex-col overflow-hidden rounded-[8px] border border-zinc-200 bg-white shadow-[0_1px_3px_rgba(9,9,11,0.05)]">
+        <div class="flex shrink-0 items-center justify-between gap-2 border-b border-zinc-200 px-3 py-2.5">
+          <div class="flex items-center gap-2">
+            <span class="grid h-5 w-5 place-items-center rounded-[4px] border border-zinc-200 bg-zinc-100 font-mono text-[9px] font-bold leading-none text-zinc-500">2</span>
+            <h2 class="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-600">Seu vídeo</h2>
+          </div>
+          <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-zinc-400">Clipe</span>
+        </div>
+        <div class="flex gap-0.5 border-b border-zinc-200 bg-zinc-50 p-1" role="group" aria-label="Origem do seu vídeo">
+          <button type="button" data-active="true" class="tab">Enviar</button>
+          <button type="button" data-active="false" class="tab">Gerar</button>
+        </div>
+        <div class="well relative flex h-[300px] w-full items-center justify-center overflow-hidden md:block md:h-auto md:min-h-[24rem] md:flex-1">
+          <div class="relative aspect-[9/16] h-full md:absolute md:inset-0 md:h-full md:w-full">
+            <div class="absolute inset-0">
+              <label class="group/up flex h-full cursor-pointer flex-col items-center justify-center gap-3 p-5 text-center">
+                <span class="grid h-10 w-10 place-items-center rounded-[8px] border border-zinc-700 bg-zinc-900 text-zinc-300 transition group-hover/up:border-emerald-500/60 group-hover/up:text-emerald-400">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="h-[18px] w-[18px]" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" x2="12" y1="3" y2="15"></line></svg>
+                </span>
+                <span class="flex flex-col gap-1.5">
+                  <span class="text-[13px] font-medium text-zinc-100">Envie seu clipe</span>
+                  <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-500">MP4 · MOV · WEBM</span>
+                </span>
+                <input id="fileInput" type="file" accept="video/*" class="sr-only">
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="flex items-center justify-center self-center py-1 md:py-0" aria-hidden="true">
+        <span class="sr-only">Igual</span>
+        <span class="grid h-7 w-7 place-items-center rounded-full border border-zinc-200 bg-white font-mono text-[13px] leading-none text-zinc-400 shadow-[0_1px_2px_rgba(9,9,11,0.04)]">=</span>
+      </div>
+
+      <!-- 03 · Resultado -->
+      <section class="relative flex min-h-0 flex-col overflow-hidden rounded-[8px] border border-zinc-200 bg-white shadow-[0_1px_3px_rgba(9,9,11,0.05)]">
+        <div class="flex shrink-0 items-center justify-between gap-2 border-b border-zinc-200 px-3 py-2.5">
+          <div class="flex items-center gap-2">
+            <span class="grid h-5 w-5 place-items-center rounded-[4px] border border-zinc-200 bg-zinc-100 font-mono text-[9px] font-bold leading-none text-zinc-500">3</span>
+            <h2 class="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-600">Resultado</h2>
+          </div>
+          <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-zinc-400">MP4</span>
+        </div>
+        <div class="relative flex h-[300px] w-full items-center justify-center overflow-hidden bg-[#0a0a0b] md:block md:h-auto md:min-h-[24rem] md:flex-1">
+          <div class="relative aspect-[9/16] h-full md:absolute md:inset-0 md:h-full md:w-full">
+            <div class="absolute inset-0">
+              <video id="resultVideo" playsinline preload="metadata" controls class="h-full w-full object-cover" style="pointer-events:auto;"></video>
+              <span class="absolute left-2 top-2 z-10 rounded-[3px] bg-black/70 px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-white/90 backdrop-blur-sm">Prévia</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="mt-4 overflow-hidden rounded-[8px] border border-zinc-200 bg-white">
+      <div class="flex items-center justify-between gap-2 border-b border-zinc-200 px-3.5 py-2.5">
+        <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-500">Fluxo de renderização</p>
+        <p class="font-mono text-[10px] uppercase tracking-[0.1em] text-zinc-400">No navegador</p>
+      </div>
+      <div class="flex flex-col gap-3.5 px-3.5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="node node--accent">Gancho</span>
+          <span class="sep">+</span>
+          <span class="node">Seu clipe</span>
+          <span class="sep">→</span>
+          <span class="node node--final">Reel</span>
+        </div>
+        <p id="renderStatus" class="text-[12px] leading-relaxed text-zinc-500 sm:max-w-[52%] sm:text-right">Aguardando vídeos para editar.</p>
+      </div>
+      <div class="px-3.5 pb-4">
+        <div class="anim-track"><div class="anim-bar" id="animBar"></div></div>
+      </div>
+    </div>
+
+    <p class="mt-3 text-[12px] leading-relaxed text-zinc-500">Use o botão de ajustes sobre cada trecho para abrir recorte, enquadramento, volume e efeitos sonoros.</p>
+
+    <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-zinc-200 pt-4 text-[12px] text-zinc-500">
+      <a class="font-medium text-zinc-700 underline decoration-zinc-300 underline-offset-4 transition hover:text-zinc-900 hover:decoration-zinc-500" href="viralhooks-home.html#library">Explorar a biblioteca de ganchos</a>
+      <span class="hidden h-3 w-px bg-zinc-200 sm:block"></span>
+      <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">Exportação local no navegador</span>
+    </div>
+  </main>
+
+  <div class="fixed inset-x-0 bottom-0 z-40 border-t border-zinc-200 bg-white/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-[1440px] flex-col gap-2.5 px-4 pb-[calc(0.75rem_+_env(safe-area-inset-bottom,0px))] pt-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:py-3">
+      <div class="flex min-w-0 items-center gap-2.5">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="hidden h-4 w-4 shrink-0 text-zinc-400 sm:block" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M7 3v18"></path><path d="M17 3v18"></path><path d="M3 7.5h4"></path><path d="M3 12h18"></path><path d="M3 16.5h4"></path><path d="M17 7.5h4"></path><path d="M17 16.5h4"></path></svg>
+        <p id="statusText" class="min-w-0 text-[12.5px] leading-snug text-zinc-600">Envie ou gere seu vídeo para habilitar a exportação.</p>
+      </div>
+      <button id="exportBtn" type="button" disabled class="inline-flex h-10 w-full items-center justify-center gap-2 rounded-[6px] bg-[#FF6B00] px-4 text-[11px] font-bold uppercase tracking-[0.14em] text-black transition hover:bg-[#ff8327] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]/40 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-zinc-100 disabled:text-zinc-400 disabled:ring-1 disabled:ring-inset disabled:ring-zinc-200 disabled:hover:bg-zinc-100 sm:w-auto">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+        Exportar reel
+      </button>
+    </div>
+  </div>
+
+    <script src="assets/supabase-config.js"></script>
+    <script type="module">
+    // Base dos vídeos: vem de assets/supabase-config.js (R2 em produção).
+    function hookUrl(name) {
+      if (typeof window.SYNTHATIC_VIDEO_URL === 'function') return window.SYNTHATIC_VIDEO_URL(name);
+      return 'ganchos%20videos/' + encodeURIComponent(name);
+    }
+    let FFmpeg = null;
+    let fetchFile = null;
+    async function loadFFmpegLibs(){
+      if (!FFmpeg) {
+        const mod = await import("https://unpkg.com/@ffmpeg/ffmpeg@0.12.15/dist/esm/index.js");
+        FFmpeg = mod.FFmpeg;
+      }
+      if (!fetchFile) {
+        const mod = await import("https://unpkg.com/@ffmpeg/util@0.12.2/dist/esm/index.js");
+        fetchFile = mod.fetchFile;
+      }
+    }
+    const params = new URLSearchParams(location.search);
+    const hook = params.get('hook') || '';
+    const renderStatus = document.getElementById('renderStatus');
+    let order = 'hook-first';
+    let userVideoUrl = null;
+    let playlist = [];
+    let playlistIndex = 0;
+    const title = hook.replace(/\.mp4$/i,'');
+    document.getElementById('ed-title').textContent = title || 'Gancho';
+    document.getElementById('ed-title').title = title || 'Gancho';
+    const hookVideo = document.getElementById('hookVideo');
+    let resultVideo = document.getElementById('resultVideo');
+    const hookSrc = hook ? hookUrl(hook) : '';
+    if(hook){
+      hookVideo.src = hookSrc;
+      hookVideo.muted = true; hookVideo.loop = true; hookVideo.playsInline = true; hookVideo.autoplay = true; hookVideo.playbackRate = 1.5;
+      hookVideo.addEventListener('loadedmetadata', function(){ try{ hookVideo.playbackRate=1.5; }catch(e){} hookVideo.play().catch(function(){}); });
+      hookVideo.play().catch(function(){})
+      updateResultPreview();
+    }
+    const fileInput = document.getElementById('fileInput');
+    const exportBtn = document.getElementById('exportBtn');
+    const animBar = document.getElementById('animBar');
+    let userVideoFile = null;
+    let userVideoEl = null;
+    let lastBlob = null;
+    let lastBlobUrl = null;
+    let isRendering = false;
+
+    // order toggle wiring
+    (function(){
+      const group = document.getElementById('orderToggle');
+      if(!group) return;
+      const btns = Array.prototype.slice.call(group.querySelectorAll('[data-order]'));
+      btns.forEach(function(btn){
+        btn.addEventListener('click', function(){
+          order = btn.getAttribute('data-order') === 'clip-first' ? 'clip-first' : 'hook-first';
+          btns.forEach(function(b){ b.setAttribute('data-active', b === btn ? 'true' : 'false'); });
+          if(lastBlobUrl){ URL.revokeObjectURL(lastBlobUrl); lastBlobUrl=null; lastBlob=null; }
+          updateResultPreview();
+        });
+      });
+    })();
+
+    fileInput.addEventListener('change', function(e){
+      const f = e.target.files && e.target.files[0];
+      if(!f) return;
+      if(userVideoUrl){ try{ URL.revokeObjectURL(userVideoUrl); }catch(err){} }
+      userVideoFile = f;
+      userVideoUrl = URL.createObjectURL(f);
+      const container = fileInput.closest('.absolute.inset-0');
+      if(container){
+        const label = container.querySelector('label');
+        if(label) label.style.display = 'none';
+        let prev = document.getElementById('userPreviewVideo');
+        if(!prev){
+          prev = document.createElement('video');
+          prev.id = 'userPreviewVideo';
+          prev.autoplay = true;
+          prev.muted = true;
+          prev.playsInline = true;
+          prev.controls = true;
+          prev.className = 'h-full w-full object-contain bg-black';
+          prev.style.pointerEvents = 'auto';
+          container.appendChild(prev);
+        }
+        prev.src = userVideoUrl;
+        userVideoEl = prev;
+        userVideoEl.play().catch(function(){});
+        let changeBtn = document.getElementById('changeVideoBtn');
+        if(!changeBtn){
+          changeBtn = document.createElement('button');
+          changeBtn.id = 'changeVideoBtn';
+          changeBtn.type = 'button';
+          changeBtn.textContent = 'Trocar vídeo';
+          changeBtn.className = 'absolute right-2 top-2 z-20 rounded-sm bg-black/70 px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-white hover:bg-black/85';
+          changeBtn.addEventListener('click', function(){ fileInput.click(); });
+          container.appendChild(changeBtn);
+        }
+      }
+      exportBtn.disabled = false;
+      exportBtn.classList.remove('pointer-events-none','opacity-60');
+      const p = document.getElementById('statusText');
+      if(p) p.textContent = 'Vídeo carregado. Pronto para exportar.';
+      if(renderStatus) renderStatus.textContent = 'Prévia atualizada.';      updateResultPreview();
+    });
+
+    function getDuration(src){
+      return new Promise(function(resolve, reject){
+        const v = document.createElement('video');
+        v.preload = 'metadata';
+        v.playsInline = true;
+        v.src = src;
+        v.onloadedmetadata = function(){ if(Number.isFinite(v.duration) && v.duration>0) resolve(v.duration); else reject(new Error('duration')); };
+        v.onerror = function(){ reject(new Error('metadata')); };
+      });
+    }
+
+    let ffmpegInstance = null;
+    async function loadFFmpeg(){
+      await loadFFmpegLibs();
+      if(ffmpegInstance && ffmpegInstance.loaded) return ffmpegInstance;
+      ffmpegInstance = new FFmpeg();
+      const base = 'https://unpkg.com/@ffmpeg/core@0.12.6/dist/esm';
+      const workerSource = document.getElementById('ffmpeg-worker-src').textContent;
+      const workerUrl = 'data:text/javascript;base64,' + btoa(unescape(encodeURIComponent(workerSource)));
+      await ffmpegInstance.load({
+        classWorkerURL: workerUrl,
+        coreURL: base + '/ffmpeg-core.js',
+        wasmURL: base + '/ffmpeg-core.wasm'
+      });
+      return ffmpegInstance;
+    }
+
+    function setProgress(p, label){
+      if(animBar){ animBar.style.width = Math.max(0, Math.min(100, p)) + '%'; }
+      if(renderStatus && label){ renderStatus.textContent = label; }
+    }
+
+    async function processPart(ffmpeg, input, output, duration, edit, onProgress, base, span){
+      const trimStart = Math.max(0, edit.trimStart || 0);
+      const trimEnd = (edit.trimEnd != null) ? edit.trimEnd : duration;
+      const x = Math.max(0.1, trimEnd - trimStart);
+      const cropFilter = edit.crop === 'fill'
+        ? 'scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,format=yuv420p'
+        : 'scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,format=yuv420p';
+      const vol = (typeof edit.volume === 'number') ? edit.volume : 1;
+      const audioFilter = vol === 1
+        ? 'aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo'
+        : 'aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo,volume=' + Math.max(0, vol);
+      const progressHandler = function(e){ try{ const pr = (typeof e.progress === 'number') ? e.progress : 0; onProgress(base + pr*span); }catch(err){} };
+      ffmpeg.on('progress', progressHandler);
+      try {
+        await ffmpeg.exec([
+          '-i', input,
+          '-ss', String(trimStart),
+          '-t', String(x),
+          '-filter_complex', '[0:v]' + cropFilter + '[v];[0:a]' + audioFilter + '[a]',
+          '-map','[v]','-map','[a]',
+          '-c:v','libx264','-preset','ultrafast','-crf','23',
+          '-c:a','aac','-b:a','128k','-ar','44100','-ac','2',
+          output
+        ]);
+      } catch(err) {
+        // fallback without audio
+        await ffmpeg.exec([
+          '-i', input,
+          '-ss', String(trimStart),
+          '-t', String(x),
+          '-f','lavfi','-i','anullsrc=channel_layout=stereo:sample_rate=44100',
+          '-filter_complex', '[0:v]' + cropFilter + '[v]',
+          '-map','[v]','-map','1:a',
+          '-c:v','libx264','-preset','ultrafast','-crf','23',
+          '-c:a','aac','-b:a','128k','-ar','44100','-ac','2',
+          '-t', String(x),
+          output
+        ]);
+      } finally {
+        try{ ffmpeg.off('progress', progressHandler); }catch(e){}
+      }
+    }
+
+    async function convertCanvas(onProgress){
+      onProgress(5, 'Modo local (sem servidor): juntando vídeos…');
+      const hookV = document.createElement('video');
+      hookV.src = hookSrc; hookV.muted = true; hookV.playsInline = true; hookV.preload = 'auto';
+      const userV = document.createElement('video');
+      userV.src = userVideoUrl; userV.muted = true; userV.playsInline = true; userV.preload = 'auto';
+      await Promise.all([
+        new Promise(function(res, rej){ hookV.onloadedmetadata = function(){ res(); }; hookV.onerror = function(){ rej(new Error('hook')); }; }),
+        new Promise(function(res, rej){ userV.onloadedmetadata = function(){ res(); }; userV.onerror = function(){ rej(new Error('user')); }; })
+      ]);
+      const canvas = document.createElement('canvas');
+      canvas.width = 1080; canvas.height = 1920;
+      const ctx = canvas.getContext('2d');
+      const stream = canvas.captureStream(30);
+      try {
+        const s = userV.captureStream ? userV.captureStream() : null;
+        if (s) s.getAudioTracks().forEach(function(t){ stream.addTrack(t); });
+      } catch(e) {}
+      const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+      const recorder = new MediaRecorder(stream, { mimeType: mime });
+      const chunks = [];
+      recorder.ondataavailable = function(e){ if (e.data && e.data.size) chunks.push(e.data); };
+      const stopped = new Promise(function(resolve){ recorder.onstop = resolve; });
+      recorder.start(100);
+      onProgress(20, 'Renderizando gancho…');
+      function draw(v){
+        const vr = v.videoWidth / v.videoHeight;
+        const cr = 1080 / 1920;
+        let dw, dh, dx, dy;
+        if (vr > cr) { dh = 1920; dw = dh * vr; dx = (1080 - dw) / 2; dy = 0; }
+        else { dw = 1080; dh = dw / vr; dx = 0; dy = (1920 - dh) / 2; }
+        ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 1080, 1920);
+        try { ctx.drawImage(v, dx, dy, dw, dh); } catch(e) {}
+      }
+      hookV.currentTime = 0;
+      try { await hookV.play(); } catch(e) {}
+      await new Promise(function(resolve){
+        const start = performance.now();
+        const dur = (hookV.duration && isFinite(hookV.duration)) ? hookV.duration : 3;
+        function step(){
+          if (hookV.ended || (performance.now() - start) / 1000 >= dur) { resolve(); return; }
+          draw(hookV);
+          requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+      hookV.pause();
+      onProgress(60, 'Renderizando seu clipe…');
+      userV.currentTime = 0;
+      try { await userV.play(); } catch(e) {}
+      await new Promise(function(resolve){
+        const start = performance.now();
+        const dur = (userV.duration && isFinite(userV.duration)) ? userV.duration : 3;
+        function step(){
+          if (userV.ended || (performance.now() - start) / 1000 >= dur) { resolve(); return; }
+          draw(userV);
+          requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+      userV.pause();
+      onProgress(90, 'Finalizando…');
+      recorder.stop();
+      await stopped;
+      onProgress(100, 'Concluído');
+      return new Blob(chunks, { type: mime });
+    }
+
+    async function convertAll(onProgress){
+      if (location.protocol === "file:") { return convertCanvas(onProgress); }
+      const ffmpeg = await loadFFmpeg();
+      onProgress(5, 'Carregando ferramentas de vídeo…');
+      await ffmpeg.deleteFile('hook.mp4').catch(function(){});
+      await ffmpeg.deleteFile('clip.mp4').catch(function(){});
+      await ffmpeg.writeFile('hook.mp4', await fetchFile(hookSrc));
+      onProgress(15, 'Carregando seu clipe…');
+      await ffmpeg.writeFile('clip.mp4', await fetchFile(userVideoFile));
+      const hookDur = await getDuration(hookSrc);
+      const clipDur = await getDuration(userVideoUrl);
+      const hookEdit = {trimStart:0, trimEnd:null, crop:'fit', volume:1};
+      const clipEdit = {trimStart:0, trimEnd:null, crop:'fit', volume:1};
+      const isHookFirst = (order === 'hook-first');
+      const firstInput = isHookFirst ? 'hook.mp4' : 'clip.mp4';
+      const secondInput = isHookFirst ? 'clip.mp4' : 'hook.mp4';
+      const firstEdit = isHookFirst ? hookEdit : clipEdit;
+      const secondEdit = isHookFirst ? clipEdit : hookEdit;
+      const firstDur = isHookFirst ? hookDur : clipDur;
+      const secondDur = isHookFirst ? clipDur : hookDur;
+
+      onProgress(32, isHookFirst ? 'Preparando gancho…' : 'Preparando seu clipe…');
+      await processPart(ffmpeg, firstInput, 'part1.mp4', firstDur, firstEdit, setProgress, 32, 18);
+      onProgress(50, isHookFirst ? 'Preparando seu clipe…' : 'Preparando gancho…');
+      await processPart(ffmpeg, secondInput, 'part2.mp4', secondDur, secondEdit, setProgress, 50, 18);
+      onProgress(70, 'Juntando os vídeos…');
+      await ffmpeg.deleteFile('concat.txt').catch(function(){});
+      await ffmpeg.writeFile('concat.txt', new TextEncoder().encode('file part1.mp4\nfile part2.mp4\n'));
+      await ffmpeg.exec(['-f','concat','-safe','0','-i','concat.txt','-c','copy','stitched.mp4']);
+      onProgress(78, 'Finalizando…');
+      await ffmpeg.deleteFile('output.mp4').catch(function(){});
+      await ffmpeg.exec(['-i','stitched.mp4','-c','copy','output.mp4']);
+      const data = await ffmpeg.readFile('output.mp4');
+      const bytes = data instanceof Uint8Array ? data : new Uint8Array(data);
+      const blob = new Blob([bytes], {type:'video/mp4'});
+      await Promise.all(['hook.mp4','clip.mp4','part1.mp4','part2.mp4','concat.txt','stitched.mp4','output.mp4'].map(function(f){ return ffmpeg.deleteFile(f).catch(function(){}); }));
+      onProgress(100, 'Concluído');
+      return blob;
+    }
+
+    async function ensureRendered(){
+      if(lastBlobUrl) return lastBlobUrl;
+      if(isRendering) return null;
+      if(!userVideoFile){ alert('Envie seu vídeo primeiro.'); return null; }
+      if(!hook){ alert('Nenhum gancho selecionado.'); return null; }
+      isRendering = true;
+      exportBtn.disabled = true;
+      const p = document.getElementById('statusText');
+      if(p) p.textContent = 'Renderizando…';
+      if(animBar){ animBar.classList.add('running'); animBar.style.width = '0%'; }
+      try {
+        const blob = await convertAll(function(pct, label){ setProgress(pct, label); });
+        if(lastBlobUrl){ URL.revokeObjectURL(lastBlobUrl); }
+        lastBlob = blob;
+        lastBlobUrl = URL.createObjectURL(blob);
+        // show combined video in result with play button
+        const _oldRV = resultVideo;
+        const _newRV = _oldRV.cloneNode(true);
+        if (_oldRV.parentNode) _oldRV.parentNode.replaceChild(_newRV, _oldRV);
+        resultVideo = _newRV;
+        resultVideo.src = lastBlobUrl;
+        resultVideo.loop = true;
+        resultVideo.muted = true;
+        resultVideo.controls = true;
+        resultVideo.autoplay = true;
+        resultVideo.playsInline = true;
+        resultVideo.preload = 'metadata';
+        resultVideo.className = 'h-full w-full object-cover';
+        resultVideo.style.pointerEvents = 'auto';
+        const playArea = document.getElementById('resultPlayArea');
+        const playBtn = document.getElementById('resultPlayBtn');
+        resultVideo.onerror = function(){
+          console.error('result video error', resultVideo.error);
+          resultVideo.controls = true;
+          resultVideo.style.pointerEvents = 'auto';
+          if (playBtn) playBtn.style.display = 'none';
+          if (renderStatus) renderStatus.textContent = 'Não foi possível reproduzir a prévia aqui. Use os controles do vídeo.';
+        };
+        resultVideo.onplay = function(){ if (playBtn) playBtn.style.display = 'none'; };
+        resultVideo.onpause = function(){ if (playBtn) playBtn.style.display = 'flex'; };
+        resultVideo.onended = function(){ if (playBtn) playBtn.style.display = 'flex'; };
+        if (playArea) {
+          playArea.onclick = function(){
+            if (resultVideo.paused) { resultVideo.play().catch(function(e){ console.warn(e); }); }
+            else { resultVideo.pause(); }
+          };
+        }
+        resultVideo.load();
+        resultVideo.play().catch(function(e){ console.warn('autoplay blocked', e); });
+        if(animBar){ animBar.classList.remove('running'); animBar.style.width = '100%'; }
+        if(renderStatus) renderStatus.textContent = 'Prévia pronta. Use os controles do vídeo para reproduzir. Exporte para baixar.';
+        if(p) p.textContent = 'Prévia pronta.';
+        return lastBlobUrl;
+      } catch(err){
+        console.error(err);
+        if(animBar){ animBar.classList.remove('running'); }
+        if(renderStatus) renderStatus.textContent = 'Erro na renderização: ' + (err && err.message ? err.message : err);
+        alert('Falha na renderização: ' + (err && err.message ? err.message : err));
+        return null;
+      } finally {
+        isRendering = false;
+        exportBtn.disabled = false;
+      }
+    }
+
+    async function renderPreview(){
+      await ensureRendered();
+    }
+
+    function buildPlaylist(){
+      const hookSrc = hook ? hookUrl(hook) : '';
+      const sources = [];
+      if (order === 'hook-first') {
+        if (hookSrc) sources.push(hookSrc);
+        if (userVideoUrl) sources.push(userVideoUrl);
+      } else {
+        if (userVideoUrl) sources.push(userVideoUrl);
+        if (hookSrc) sources.push(hookSrc);
+      }
+      return sources;
+    }
+    function updateResultPreview(){
+      playlist = buildPlaylist();
+      playlistIndex = 0;
+      if (!playlist.length) {
+        try { resultVideo.removeAttribute('src'); resultVideo.load(); } catch(e){}
+        if (renderStatus) renderStatus.textContent = 'Aguardando vídeos para editar.';
+        return;
+      }
+      resultVideo.loop = false;
+      resultVideo.muted = true;
+      resultVideo.playsInline = true;
+      resultVideo.autoplay = true;
+      resultVideo.controls = true;
+      resultVideo.preload = 'metadata';
+      resultVideo.onended = function(){
+        playlistIndex++;
+        if (playlistIndex < playlist.length) {
+          resultVideo.src = playlist[playlistIndex];
+          resultVideo.load();
+          resultVideo.play().catch(function(){});
+        } else {
+          playlistIndex = 0;
+          resultVideo.src = playlist[0];
+          resultVideo.load();
+          resultVideo.play().catch(function(){});
+        }
+      };
+      resultVideo.src = playlist[0];
+      resultVideo.load();
+      resultVideo.play().catch(function(){});
+      if (renderStatus) renderStatus.textContent = 'Prévia pronta (reprodução sequencial). Use os controles para pausar. Exporte para baixar o arquivo final.';
+    }
+
+    async function exportVideo(){
+      if(!userVideoFile){ alert('Envie seu vídeo primeiro.'); return; }
+      if(!hook){ alert('Nenhum gancho selecionado.'); return; }
+      const url = await ensureRendered();
+      if(!url || !lastBlob) return;
+      const a = document.createElement('a');
+      a.href = url; a.download = (title||'reel') + '.mp4';
+      document.body.appendChild(a); a.click(); a.remove();
+      const p = document.getElementById('statusText');
+      if(p) p.textContent = 'Reel exportado.';
+      if(renderStatus) renderStatus.textContent = 'Reel exportado! Arquivo baixado.';
+    }
+
+    exportBtn.addEventListener('click', exportVideo);
+  </script>
+</body>
+</html>
