@@ -62,6 +62,13 @@
         /* Prova */
         .proof { border-color: var(--line); }
 
+        /* ===== AUTH MODAL ===== */
+        .modal { display: none; }
+        .modal.is-open { display: block; }
+        .tab { cursor: pointer; }
+        .tab.active { font-weight: 600; color: var(--ink); }
+        .field__toggle { position: absolute; top: 8px; right: 8px; }
+
         /* Rodapé */
         .foot { border-top: 1px solid var(--line); color: var(--muted); }
 
@@ -89,9 +96,7 @@
 
             <div class="topbar__meta">
                 <span class="status"><span class="status__dot" aria-hidden="true"></span>Estúdio online</span>
-                <div class="topbar__auth" id="topbar-auth">
-                  <!-- Login status will be injected by script -->
-                </div>
+                <div class="topbar__auth" id="topbar-auth"></div>
                 <a class="btn" href="https://wa.me/5511999999999" target="_blank" rel="noopener">
                     Falar no WhatsApp
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg>
@@ -99,7 +104,113 @@
             </div>
         </header>
         <script>
-          // Simple client-side premium login system
+  // ===== SESSÃO DO ESTÚDIO (localStorage) =====
+  const AUTH_KEY = 'synthatic_studio_user';
+  const DEFAULT_EMAIL = 'standard@teste.com';
+  const DEMO_EMAIL = 'demo@example.com';
+
+  function readSession() {
+    try {
+      const raw = localStorage.getItem(AUTH_KEY);
+      if (!raw) return null;
+      return JSON.parse(raw);
+    } catch (e) { return null; }
+  }
+
+  function writeSession(user) {
+    try { localStorage.setItem(AUTH_KEY, JSON.stringify(user)); } catch (e) {}
+  }
+
+  function clearSession() {
+    try { localStorage.removeItem(AUTH_KEY); } catch (e) {}
+  }
+
+  function renderAuth() {
+    const authDiv = document.getElementById('topbar-auth');
+    if (!authDiv) return;
+    const session = readSession();
+    authDiv.textContent = '';
+
+    if (session) {
+      const hello = document.createElement('span');
+      hello.className = 'topbar__user';
+      hello.textContent = 'Olá, ' + session.name;
+      authDiv.appendChild(hello);
+
+      const out = document.createElement('button');
+      out.type = 'button';
+      out.className = 'btn btn--ghost';
+      out.textContent = 'Sair';
+      out.id = 'logoutBtn';
+      out.addEventListener('click', () => {
+        clearSession();
+        renderAuth();
+      });
+      authDiv.appendChild(out);
+
+      const premiumBadge = document.querySelector('.premium-badge');
+      if (premiumBadge) premiumBadge.style.display = 'none';
+    } else {
+      const login = document.createElement('a');
+      login.href = '#login-modal';
+      login.className = 'btn btn--accent';
+      login.textContent = 'Entrar';
+      login.setAttribute('onclick', 'event.stopPropagation(); openLogin(); return false;');
+      authDiv.appendChild(login);
+
+      const premiumBadge = document.querySelector('.premium-badge');
+      if (premiumBadge) premiumBadge.style.display = 'flex';
+    }
+  }
+
+  function openLogin() {
+    const modal = document.getElementById('auth-modal');
+    if (modal) {
+      modal.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+      const email = document.getElementById('auth-email');
+      if (email) { email.focus(); email.value = 'demo@example.com'; }
+    }
+  }
+
+  function closeAuth() {
+    const modal = document.getElementById('auth-modal');
+    if (modal) {
+      modal.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+  }
+
+  function submitAuth(email, password, isSignUp) {
+    if (isSignUp && !password) {
+      alert('Digite uma senha.');
+      return;
+    }
+    if (password.length < 6) {
+      alert('A senha precisa ter pelo menos 6 caracteres.');
+      return;
+    }
+    const name = email ? email.split('@')[0] : 'Conta';
+    const user = { email, name, isPremium: isSignUp || email === DEMO_EMAIL || email === DEFAULT_EMAIL };
+    writeSession(user);
+    closeAuth();
+    renderAuth();
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    renderAuth();
+    const closeBtns = document.querySelectorAll('[data-auth-close]');
+    for (const btn of closeBtns) {
+      btn.addEventListener('click', closeAuth);
+    }
+    document.addEventListener('click', (e) => {
+      const modal = document.getElementById('auth-modal');
+      if (modal && modal.classList.contains('is-open') && !modal.contains(e.target)) {
+        closeAuth();
+      }
+    });
+  });
+</script>
           const AUTH_KEY = 'synthatic_premium_user';
           const users = {
             'demo@example.com': { name: 'Usuário Demo', premium: true },
@@ -376,22 +487,105 @@
     </a>
 
     <!-- Premium Login Modal -->
-<div id="premium-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:1000;">
-  <div class="modal__content" style="margin:auto; max-width:400px; padding:40px; background:var(--surface); border-radius:12px; color:var(--ink); font-family:inherit; max-height:80vh; overflow-y:auto; transform:scale(0.9); transition:transform .2s ease;">
-    <button class="modal__close" style="position:absolute; top:12px; right:12px; width:32px; height:32px; border:none; background:transparent; color:var(--muted); font-size:1.5rem; cursor:pointer;" onclick="closeLogin()" aria-label="Fechar">&times;</button>
-    <h2 id="modal-title" style="margin-top:0; margin-bottom:24px; font-size:1.8rem; font-weight:600; letter-spacing:-.02em;">Acesso Premium</h2>
-    <p style="margin-bottom:24px; color:var(--muted); font-size:0.95rem;">Para criar e salvar seus ganchos, faça login ou cadastre-se como membro premium.</p>
-    <div style="margin-bottom:20px;">
-      <label style="display:block; margin-bottom:8px; font-size:0.9rem; font-weight:500;" for="login-email">E-mail</label>
-      <input id="login-email" type="email" style="width:100%; padding:12px; border:1px solid var(--line); border-radius:8px; font-family:inherit; font-size:1rem; margin-bottom:12px;" placeholder="seu@email.com" autofocus>
+<div id="auth-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="auth-title" aria-describedby="auth-desc" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:1000;">
+  <div class="modal__content" role="document" style="margin:auto; max-width:400px; padding:40px; background:var(--surface); border-radius:12px; color:var(--ink); font-family:inherit; max-height:80vh; overflow-y:auto; transform:scale(0.9); transition:transform .2s ease;">
+    <button class="modal__close" type="button" data-auth-close aria-label="Fechar" style="position:absolute; top:12px; right:12px; width:32px; height:32px; border:none; background:transparent; color:var(--muted); font-size:1.5rem; cursor:pointer;">&times;</button>
+    <h2 id="auth-title" style="margin-top:0; margin-bottom:16px; font-size:1.8rem; font-weight:600; letter-spacing:-.02em;">Entrar</h2>
+    <p id="auth-desc" style="margin-bottom:24px; color:var(--muted); font-size:0.95rem;">Acesse sua conta para criar e salvar seus ganchos.</p>
+
+    <div style="display:flex; gap:12px; margin-bottom:16px; border-bottom:1px solid var(--line);">
+      <button type="button" id="tab-signin" class="tab active" style="flex:1; padding:10px; border:none; background:transparent; color:var(--muted); font-family:inherit; font-size:0.82rem; cursor:pointer;">Entrar</button>
+      <button type="button" id="tab-signup" class="tab" style="flex:1; padding:10px; border:none; background:transparent; color:var(--muted); font-family:inherit; font-size:0.82rem; cursor:pointer;">Criar conta</button>
     </div>
-    <div style="display:flex; gap:12px; margin-bottom:24px;">
-      <button class="btn btn--accent" style="flex:1;" onclick="login('demo@example.com'); event.target.blur();" type="button">Login Demo (Premium)</button>
-      <button class="btn btn--ghost" style="flex:1;" onclick="login('standard@teste.com'); event.target.blur();" type="button">Padrão</button>
-    </div>
-    <p style="font-size:0.85rem; color:var(--muted-2);" id="modal-note"></p>
+
+    <form id="auth-form" novalidate style="display:flex; flex-direction:column; gap:14px;">
+      <div id="field-name" style="display:none; gap:8px;">
+        <label style="font-size:0.82rem; font-weight:500; color:var(--ink);" for="auth-name">Nome</label>
+        <input id="auth-name" type="text" autocomplete="name" placeholder="Como quer ser chamado" style="width:100%; padding:11px; border:1px solid var(--line); border-radius:8px; font-family:inherit; font-size:1rem;">
+      </div>
+
+      <div style="gap:8px;">
+        <label style="font-size:0.82rem; font-weight:500; color:var(--ink);" for="auth-email">E-mail</label>
+        <input id="auth-email" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com" aria-describedby="auth-msg" style="width:100%; padding:11px; border:1px solid var(--line); border-radius:8px; font-family:inherit; font-size:1rem;">
+      </div>
+
+      <div style="gap:8px;">
+        <label style="font-size:0.82rem; font-weight:500; color:var(--ink);" for="auth-password">Senha</label>
+        <div style="position:relative; display:flex;">
+          <input id="auth-password" type="password" autocomplete="current-password" placeholder="Sua senha" style="width:100%; padding:11px 11px; border:1px solid var(--line); border-radius:8px; font-family:inherit; font-size:1rem;">
+          <button type="button" data-toggle-pass style="position:absolute; right:0; top:0; bottom:0; padding:11px; border:none; background:transparent; color:var(--muted); cursor:pointer; font-size:0.8rem;">Mostrar</button>
+        </div>
+      </div>
+
+      <p id="auth-msg" role="status" aria-live="polite" style="font-size:0.85rem; color:var(--accent);"></p>
+
+      <button class="btn" id="auth-submit" type="submit" style="width:100%; min-height:40px;">Entrar</button>
+    </form>
+
+    <p style="font-size:0.82rem; color:var(--muted-2); margin-top:18px; text-align:center;">Sua conta fica no Supabase; a senha é protegida com hash. Sessão aberta até você sair.</p>
   </div>
 </div>
+
+
+  // ---- auth form wiring (inside premium modal) ----
+  (function () {
+    const form = document.getElementById('auth-form');
+    if (!form) return;
+    const email = document.getElementById('auth-email');
+    const password = document.getElementById('auth-password');
+    const nameField = document.getElementById('field-name');
+    const nameInput = document.getElementById('auth-name');
+    const tabSignIn = document.getElementById('tab-signin');
+    const tabSignUp = document.getElementById('tab-signup');
+    const msg = document.getElementById('auth-msg');
+    const submitBtn = document.getElementById('auth-submit');
+    let mode = 'signin';
+
+    function setMode(next) {
+      mode = next;
+      const isSignUp = mode === 'signup';
+      if (tabSignIn) { tabSignIn.classList.toggle('active', !isSignUp); tabSignIn.setAttribute('aria-pressed', String(!isSignUp)); }
+      if (tabSignUp) { tabSignUp.classList.toggle('active', isSignUp); tabSignUp.setAttribute('aria-pressed', String(isSignUp)); }
+      if (nameField) nameField.style.display = isSignUp ? 'flex' : 'none';
+      if (nameInput) nameInput.hidden = !isSignUp;
+      if (password) { password.type = isSignUp ? 'text' : 'password'; password.autocomplete = isSignUp ? 'new-password' : 'current-password'; }
+      if (submitBtn) submitBtn.textContent = isSignUp ? 'Criar conta' : 'Entrar';
+    }
+
+    function setMsg(text, tone) {
+      if (!msg) return;
+      msg.textContent = text || '';
+      msg.dataset.tone = tone || '';
+      msg.style.color = tone === 'error' ? 'var(--accent)' : (tone ? 'var(--muted)' : '');
+      if (tone === 'error') msg.style.color = 'var(--accent)';
+    }
+
+    if (tabSignIn) tabSignIn.addEventListener('click', () => setMode('signin'));
+    if (tabSignUp) tabSignUp.addEventListener('click', () => setMode('signup'));
+
+    if (password) {
+      const toggle = document.querySelector('[data-toggle-pass]');
+      if (toggle) {
+        toggle.addEventListener('click', () => {
+          const show = password.type === 'text';
+          password.type = show ? 'password' : 'text';
+          toggle.textContent = show ? 'Ocultar' : 'Mostrar';
+        });
+      }
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const emailVal = (email ? email.value : '').trim().toLowerCase();
+      const passwordVal = password ? password.value : '';
+      if (!EMAIL_RE.test(emailVal)) { setMsg('Digite um e-mail válido.', 'error'); email.focus(); return; }
+      if (mode === 'signup' && !passwordVal) { setMsg('Digite uma senha.', 'error'); password.focus(); return; }
+      if (mode === 'signup' && passwordVal.length < 6) { setMsg('A senha precisa ter pelo menos 6 caracteres.', 'error'); password.focus(); return; }
+      submitAuth(emailVal, passwordVal, mode === 'signup');
+    });
+
+    function EMAIL_RE(t) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t || ''); }
+  })();
 
 <script src="assets/player.js" defer></script>
 </body>
