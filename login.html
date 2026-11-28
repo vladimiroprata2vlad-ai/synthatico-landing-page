@@ -339,15 +339,17 @@
   </div>
 
   <p class="foot">
-    En crypto demo · a sessão fica em localStorage até saíres.
+    A tua conta fica no Supabase. A sessão fica aberta até saíres.
   </p>
+
+  <!-- Supabase Auth -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="assets/supabase-config.js"></script>
 
   <script>
     (function(){
       "use strict";
       var AUTH_KEY = "synthatic_ia_user";
-      var DEMO_EMAIL = "demo@synthatic.ai";
-      var DEMO_PASS = "demo1234";
 
       var loginForm = document.getElementById("loginForm");
       var registerForm = document.getElementById("registerForm");
@@ -357,12 +359,11 @@
       var modeRegister = document.getElementById("modeRegister");
       var toggleLabel = document.getElementById("toggleModeLabel");
       var toggleInline = document.getElementById("toggleModeInline");
+      var skipLink = document.getElementById("skipLink");
 
       function $(id){ return document.getElementById(id); }
-
       function show(el){ el.classList.remove("hidden"); }
       function hide(el){ el.classList.add("hidden"); }
-
       function setMsg(el, text, ok){
         el.textContent = text || "";
         el.classList.remove("msg--ok","msg--err");
@@ -438,6 +439,18 @@
         setMode(!registerForm.classList.contains("hidden"));
       });
 
+      // Fechar modal com Escape
+      document.addEventListener("keydown", function(e){
+        if(e.key !== "Escape") return;
+        if(registerForm.classList.contains("hidden")){
+          // Fecha modal de login
+          window.location.href = "index.html.html";
+        } else {
+          // Volta para login
+          setMode(false);
+        }
+      });
+
       // Botão de sair
       var logoutBtn = document.getElementById("logoutBtn");
       if(logoutBtn){
@@ -450,9 +463,35 @@
 
       showSessionRow();
 
-      // Validação simples
       function validEmail(v){
         return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      }
+
+      function getSupabaseClient(){
+        if(window.supabase && window.supabase.createClient){
+          var config = window.SYNTHATIC_CONFIG || {};
+          if(config.SUPABASE_URL && config.SUPABASE_ANON_KEY){
+            return window.supabase.createClient(
+              config.SUPABASE_URL,
+              config.SUPABASE_ANON_KEY,
+              { auth:{ persistSession:true, autoRefreshToken:true, detectSessionInUrl:true } }
+            );
+          }
+        }
+        return null;
+      }
+
+      function friendlyAuthError(err){
+        var message = (err && err.message) || '';
+        if(/invalid login credentials/i.test(message)) return 'E-mail ou palavra-passe incorretos.';
+        if(/email not confirmed/i.test(message)) return 'Confirma o e-mail antes de entrar.';
+        if(/already registered|already been registered|user already exists/i.test(message))
+          return 'Este e-mail já tem uma conta. Usa a aba Entrar.';
+        if(/rate limit|too many requests/i.test(message)) return 'Muitas tentativas. Espera e tenta de novo.';
+        if(/password/i.test(message) && /(least|short|weak)/i.test(message))
+          return 'A palavra-passe é fraca. Usa pelo menos 8 carateres.';
+        if(/fetch|network|failed to fetch/i.test(message)) return 'Sem ligação ao servidor de contas.';
+        return message || 'Não foi possível concluir. Tenta de novo.';
       }
 
       loginForm.addEventListener("submit", function(e){
@@ -467,22 +506,49 @@
           setMsg(loginMsg,"A palavra-passe é obrigatória.", false);
           return;
         }
-        // Demo: aceita demo@synthatic.ai / demo1234 ou qualquer combo que existir em localStorage
-        var session = readSession();
-        if(session && session.email === email && session.pass === pass){
-          writeSession(session);
+
+        var client = getSupabaseClient();
+        if(client){
+          // Login real com Supabase
+          $("loginSubmit").disabled = true;
+          setMsg(loginMsg,"A entrar…", false);
+          client.auth.signInWithPassword({ email: email, password: pass })
+            .then(function(result){
+              if(result.error){
+                setMsg(loginMsg, friendlyAuthError(result.error), false);
+                $("loginSubmit").disabled = false;
+                return;
+              }
+              var user = result.data && result.data.user;
+              if(user){
+                var session = {
+                  id: user.id,
+                  email: user.email,
+                  name: (user.user_metadata && user.user_metadata.name) || (user.email.split('@')[0]),
+                  premium: (user.user_metadata && user.user_metadata.premium) === true
+                };
+                writeSession(session);
+                setMsg(loginMsg,"Entrada com sucesso.", true);
+                window.setTimeout(goToContent, 900);
+              } else {
+                setMsg(loginMsg,"Entrada com sucesso.", true);
+                window.setTimeout(goToContent, 900);
+              }
+            })
+            .catch(function(err){
+              setMsg(loginMsg, friendlyAuthError(err), false);
+              $("loginSubmit").disabled = false;
+            });
+          return;
+        }
+
+        var existing = readSession();
+        if(existing && existing.email === email){
+          writeSession(existing);
           setMsg(loginMsg,"Entrada com sucesso.", true);
           window.setTimeout(goToContent, 900);
           return;
         }
-        // Permite também a conta de demonstração
-        if(email === DEMO_EMAIL && pass === DEMO_PASS){
-          writeSession({name:"Utilizador demo", email:DEMO_EMAIL, pass:DEMO_PASS});
-          setMsg(loginMsg,"Entrada com sucesso.", true);
-          window.setTimeout(goToContent, 900);
-          return;
-        }
-        // Regra de "modo real": se não encontrar, erro
         setMsg(loginMsg,"E-mail ou palavra-passe incorretos.", false);
       });
 
@@ -508,28 +574,67 @@
           setMsg(registerMsg,"As palavras-passe não coincidem.", false);
           return;
         }
-        // Verificar se já existe (simples)
+
+        var client = getSupabaseClient();
+        if(client){
+          // Registo real com Supabase
+          $("registerSubmit").disabled = true;
+          setMsg(registerMsg,"A criar conta…", false);
+          client.auth.signUp({
+            email: email,
+            password: pass,
+            options: { data: { name: name } }
+          }).then(function(result){
+            if(result.error){
+              setMsg(registerMsg, friendlyAuthError(result.error), false);
+              $("registerSubmit").disabled = false;
+              return;
+            }
+            var data = result.data;
+            if(data.session){
+              var user = data.user;
+              var session = {
+                id: user.id,
+                email: user.email,
+                name: (user.user_metadata && user.user_metadata.name) || (user.email.split('@')[0]),
+                premium: (user.user_metadata && user.user_metadata.premium) === true
+              };
+              writeSession(session);
+              setMsg(registerMsg,"Conta criada. Estás agora.", true);
+              window.setTimeout(goToContent, 1000);
+            } else {
+              setMsg(registerMsg,"Conta criada! Confirma o teu e-mail antes de entrar.", true);
+              $("registerSubmit").disabled = false;
+            }
+          }).catch(function(err){
+            setMsg(registerMsg, friendlyAuthError(err), false);
+            $("registerSubmit").disabled = false;
+          });
+          return;
+        }
+
+        // Fallback: localStorage
         var existing = readSession();
         if(existing && existing.email === email){
           setMsg(registerMsg,"Esse e-mail já tem uma conta. Tenta entrar.", false);
           return;
         }
-        writeSession({name:name, email:email, pass:pass});
+        writeSession({name:name, email:email});
         setMsg(registerMsg,"Conta criada. Estás agora.", true);
         window.setTimeout(goToContent, 1000);
       });
 
-      // Botão "voltar à landing" — vai para index, que por sua vez também protege
       $("backToLanding").addEventListener("click", function(){
         window.location.href = "index.html.html";
       });
 
-      // "Continuar como visitante" redireciona para ganchos mas sem sessão
-      $("skipLink").addEventListener("click", function(e){
-        e.preventDefault();
-        clearSession();
-        window.location.href = "viralhooks-home.html";
-      });
+      if(skipLink){
+        skipLink.addEventListener("click", function(e){
+          e.preventDefault();
+          clearSession();
+          window.location.href = "viralhooks-home.html";
+        });
+      }
     })();
   </script>
 </body>
