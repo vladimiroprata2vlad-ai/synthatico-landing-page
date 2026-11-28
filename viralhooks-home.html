@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f6f6f7">
-  <meta name="description" content="Biblioteca Synthatic Ganchos: vídeos de ganchos virais para TikTok, Reels e Shorts. Download gratuito e editor integrado.">
+  <meta name="description" content="Synthatic — biblioteca de ganchos de vídeo prontos para Reels, TikTok e Shorts. Mais de 300 clipe em alta resolução para uso livre.">
   <title>Ganchos de vídeo — Synthatic</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,20 +12,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
 
+  <!-- Supabase Auth (lib + config) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="assets/supabase-config.js"></script>
+
   <!-- Proteção: se não houver sessão, redireciona para login -->
   <script>
-    (function(){
+    (function() {
       var AUTH_KEY = 'synthatic_ia_user';
-      function readSession(){
-        try{
+      function readSession() {
+        try {
           var raw = localStorage.getItem(AUTH_KEY);
-          if(!raw) return null;
+          if (!raw) return null;
           return JSON.parse(raw);
-        }catch(e){ return null; }
+        } catch (e) { return null; }
       }
-      if(!readSession()){
-        window.location.href = 'login.html';
-      }
+      if (!readSession()) { window.location.href = 'login.html'; }
     })();
   </script>
 
@@ -125,28 +127,6 @@
     }
     .nav a:hover, .nav button:hover { color: #fff; background: rgba(255,255,255,.08); }
     .nav a.is-here { color: #fff; }
-    .nav > a.btn { display: none; }
-
-    .nav-user {
-      display: flex; align-items: center; gap: 8px;
-      margin-left: 4px;
-    }
-    .nav-user .name {
-      color: rgba(255,255,255,.7); font-size: 12px; font-weight: 500;
-      max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    }
-    .nav-user .btn {
-      padding: 5px 10px; font-size: 11px; border-radius: 5px;
-    }
-    .nav-user .btn--ghost {
-      background: transparent; color: rgba(255,255,255,.7);
-      border: 1px solid rgba(255,255,255,.15);
-    }
-    .nav-user .btn--ghost:hover { background: rgba(255,255,255,.08); color: #fff; }
-    .nav-user .btn--accent {
-      background: var(--accent); color: #fff; border: none;
-    }
-    .nav-user .btn--accent:hover { background: var(--accent-hover); }
 
     .nav-auth {
       display: flex;
@@ -184,52 +164,184 @@
       padding: 0 clamp(16px, 3vw, 32px) 40px;
     }
 
-    /* ===== PAGE HEAD ===== */
-    .page-head {
-      display: grid; gap: 20px;
-      padding-block: clamp(20px, 3vw, 32px) 18px;
+    /* ===== HERO ===== */
+    .hero {
+      padding-block: clamp(22px, 4vw, 40px) 4px;
+      border-bottom: 1px solid var(--line);
+      margin-block: 20px 0;
     }
-    @media (min-width: 900px) {
-      .page-head {
-        grid-template-columns: minmax(0, 1fr) auto;
-        align-items: end;
+
+    .hero__grid {
+      display: grid;
+      gap: 32px;
+      align-items: start;
+    }
+
+    @media (min-width: 980px) {
+      .hero__grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: 56px;
+        align-items: center;
       }
     }
 
-    .crumb {
-      display: flex; align-items: center; gap: 7px;
-      font-family: var(--mono); font-size: 10.5px;
-      letter-spacing: .12em; text-transform: uppercase; color: var(--muted-2);
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 11px;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--muted-2);
+      margin-bottom: 14px;
     }
-    .crumb a { color: var(--muted); transition: color .16s ease; }
-    .crumb a:hover { color: var(--ink); }
-    .crumb span[aria-current] { color: var(--ink); }
+    .eyebrow .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent-mark);
+      box-shadow: 0 0 0 4px rgba(16,185,129,.16);
+    }
 
-    h1 {
-      margin-top: 10px;
-      font-size: clamp(1.6rem, 3vw, 2.1rem);
-      font-weight: 600; letter-spacing: -.03em; line-height: 1.1;
+    .hero h1 {
+      font-size: clamp(1.9rem, 4.4vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -.04em;
+      line-height: 1.05;
       color: var(--ink);
+      margin-top: 2px;
     }
 
-    .lede {
-      max-width: 52ch; margin-top: 8px;
-      color: var(--muted); font-size: 14.5px; line-height: 1.6;
+    .hero h1 .accent {
+      color: var(--accent);
+    }
+
+    .hero__lede {
+      margin-top: 18px;
+      max-width: 52ch;
+      color: var(--muted);
+      font-size: 15.5px;
+      line-height: 1.6;
       text-wrap: pretty;
     }
 
-    .chips {
-      display: flex; flex-wrap: wrap; gap: 6px;
-      margin-top: 14px; list-style: none;
+    .hero__stats {
+      display: inline-flex; flex-wrap: wrap; gap: 14px 22px;
+      margin-top: 28px;
+      padding: 18px 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
     }
-    .chips li {
-      padding: 3px 7px; border: 1px solid var(--line); border-radius: 4px;
-      background: var(--surface); color: var(--muted);
-      font-family: var(--mono); font-size: 10px;
-      letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
+    .hero__stat { display: flex; flex-direction: column; gap: 2px; }
+    .hero__stat__num {
+      font-family: var(--mono); font-size: 22px; font-weight: 700;
+      letter-spacing: -.02em; color: var(--ink);
+      line-height: 1.1;
+    }
+    .hero__stat__num span { color: var(--accent); }
+    .hero__stat__lab {
+      font-family: var(--mono); font-size: 10.5px;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--muted-2);
     }
 
-    /* ===== SEARCH ===== */
+    .hero__pdf {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 12px 18px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      font-size: 14.5px; color: var(--ink);
+      flex-shrink: 0;
+      transition: border-color .16s ease, background-color .16s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .hero__pdf svg { flex: none; color: var(--muted-2); }
+    .hero__pdf svg.circle {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      fill: var(--accent);
+      background: transparent;
+      color: #fff;
+    }
+    .hero__pdf:hover { border-color: var(--muted-2); background: var(--surface-2); }
+    .hero__pdf .tag {
+      font-family: var(--mono); font-size: 10px;
+      letter-spacing: .08em; text-transform: uppercase;
+      color: var(--muted-2); margin-left: auto;
+    }
+
+    /* ===== SECONDARY BLOCK ===== */
+    .block {
+      padding-block: clamp(18px, 3vw, 26px) 4px;
+      border-bottom: 1px solid var(--line);
+      margin-block: 0 20px;
+    }
+    .block:last-of-type { border-bottom: 0; margin-bottom: 26px; }
+
+    .block__eyebrow {
+      font-family: var(--mono); font-size: 11px;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--muted-2);
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .block__eyebrow .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent-mark);
+      box-shadow: 0 0 0 4px rgba(16,185,129,.16);
+    }
+
+    .block h2 {
+      font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+      font-weight: 600;
+      letter-spacing: -.03em;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .block p {
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.65;
+      text-wrap: pretty;
+      max-width: 58ch;
+    }
+    .block p strong { color: var(--ink); }
+
+    .block__list {
+      list-style: none;
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px 16px;
+    }
+    .block__list li {
+      padding: 5px 8px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .block__more {
+      margin-top: 14px;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 5px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px; font-weight: 600;
+      transition: background-color .16s ease, border-color .16s ease;
+    }
+    .block__more:hover { background: var(--surface-2); border-color: var(--muted-2); }
+
+    /* ===== LIBRARY SECTION ===== */
+    .library {
+      margin-block: 26px 0;
+    }
+
     .search {
       display: flex; align-items: center; gap: 8px;
       padding: 8px 12px;
@@ -245,22 +357,6 @@
     }
     .search input::placeholder { color: var(--muted-2); }
 
-    /* ===== PREMIUM BADGE ===== */
-    .premium-badge {
-      display: none;
-      align-items: center; gap: 6px;
-      text-align: left; font-family: inherit; cursor: pointer;
-      transition: background-color .16s ease;
-      background: rgba(4,120,87,.1);
-      border: 1px solid var(--accent);
-      border-radius: var(--radius-sm);
-      padding: 8px 12px; margin-bottom: 20px;
-      font-size: 0.85rem; color: var(--accent);
-    }
-    .premium-badge svg { flex: none; }
-    .premium-badge:hover { background: rgba(4,120,87,.16); }
-
-    /* ===== BAR ===== */
     .bar {
       display: flex; flex-wrap: wrap; align-items: center;
       justify-content: space-between; gap: 8px 16px;
@@ -418,12 +514,11 @@
       .nav a { display: none; }
       .nav a[href="editor.html"] { display: inline-flex; }
       .nav > a.btn { display: inline-flex; }
-      .nav-user .name { display: none; }
+      .nav-auth__name { display: none; }
       body { padding: 0 12px; }
       .top { margin: 0 -12px; padding: 0 12px; }
-    }
-    @media (min-width: 720px) {
-      .nav > a.btn { display: inline-flex; }
+      .hero__pdf .tag { display: none; }
+      .hero__stats { flex-direction: column; gap: 10px; }
     }
   </style>
 </head>
@@ -440,69 +535,140 @@
         Synthatic <span>Ganchos</span>
       </a>
       <nav class="nav" aria-label="Navegação">
-        <a class="btn btn--accent" href="https://chat.whatsapp.com/HVQovxDlIGO2VM1wD26Krh" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn--ghost" href="https://chat.whatsapp.com/HVQovxDlIGO2VM1wD26Krh" target="_blank" rel="noopener">WhatsApp</a>
         <button class="btn btn--ghost" type="button" id="logoutNavBtn">Sair da conta</button>
       </nav>
     </div>
   </header>
 
   <!-- MAIN -->
-  <main class="wrap" id="library">
-    <div class="page-head">
-      <div>
-        <p class="crumb" style="display:none;">
+  <main class="wrap">
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero__grid">
+        <div>
+          <p class="eyebrow"><span class="dot"></span> Apertado em três segundos</p>
+          <h1>Antes do tempo, <span class="accent">gancho.</span></h1>
+          <p class="hero__lede">
+            Prévias prontas para Reels, TikTok e Shorts. Sem editar, sem áudio, sem
+            trabalho manual. Abre, coloca o seu corte em cima e exporta.
+          </p>
+          <div class="hero__stats">
+            <div class="hero__stat">
+              <div class="hero__stat__num">302 <span>vídeos</span></div>
+              <div class="hero__stat__lab">Acervo completo</div>
+            </div>
+            <div class="hero__stat">
+              <div class="hero__stat__num">9:16 <span>ativo</span></div>
+              <div class="hero__stat__lab">Formato vertical</div>
+            </div>
+            <div class="hero__stat">
+              <div class="hero__stat__num">Grátis <span>para usar</span></div>
+              <div class="hero__stat__lab">Sem créditos</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="hero__pdf" id="pdfBanner" type="button" role="button" tabindex="0" aria-label="Download do PDF com mais de 1.000 exemplos de ganchos">
+            <svg class="circle" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle></svg>
+            <span><strong>Mais de 1.000 exemplos de ganchos</strong></span>
+            <span class="tag">PDF</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VALUE BLOCK -->
+    <div class="block">
+      <div class="block__eyebrow"><span class="dot"></span> Por que é aqui</div>
+      <h2>Gancho pronto, sem objeção.</h2>
+      <p>
+        <strong>302 vídeos em alta resolução</strong>, todos em vertical 9:16, prontos para
+        entrar no seu corte. Pega um apoio para Reels, o movimento inicial para TikTok ou
+        a abertura de um Shorts e continua a partir daí, sem montar nada do zero.
+      </p>
+      <ul class="block__list">
+        <li>Sem áudio — você decide a trilha</li>
+        <li>Prévia automática em 1,5× para te ver o corte</li>
+        <li>Uso livre: qualquer projeto, uso não comercial</li>
+        <li>Da tela direta para o editor, ficheiro incluso</li>
+      </ul>
+    </div>
+
+    <!-- PDF BLOCK -->
+    <div class="block">
+      <div class="block__eyebrow"><span class="dot"></span> InspiraçãoPlanejamento</div>
+      <h2>Mais de 1.000 exemplos de ganchos.</h2>
+      <p>
+        <strong>Pertence ao mesmo tipo de gancho de três segundos.</strong> Um PDF com
+        referências visuais e de nome para cobrir o que falta no acervo atual — do movimento
+        extra ao corte de estoque do mesmo ritmo. Baixe, procure por tema e reencontre o
+        que fez falta.
+      </p>
+      <div style="margin-top:14px;">
+        <button class="btn btn--ghost" type="button" id="pdfButton">Baixar o PDF</button>
+        <span class="block__more" id="spinnerPdf" style="display:none;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="14 32" stroke-linecap="round"></circle></svg>
+          Carregando…
+        </span>
+      </div>
+    </div>
+
+    <!-- LIBRARY -->
+    <section class="library" id="library">
+      <div class="page-head" style="display:block;">
+        <div class="crumbs" style="display:none;">
           <a href="index.html.html">Início</a>
           <span aria-hidden="true">/</span>
           <span aria-current="page">Biblioteca</span>
+        </div>
+        <h2 style="margin-top:0;font-size:clamp(1.4rem,2.8vw,1.9rem);font-weight:600;letter-spacing:-.03em;line-height:1.1;color:var(--ink);margin-bottom:8px;">
+          A biblioteca
+        </h2>
+        <p style="margin-top:0;color:var(--muted);font-size:14.5px;line-height:1.6;text-wrap:pretty;">
+          Navegue por nome, baixe o clipe ou abra direto no editor para montar o seu.
         </p>
-        <h1>Ganchos de vídeo</h1>
-        <p class="lede">Aberturas de três segundos para Reels, TikTok e Shorts. Baixe o clipe ou abra direto no editor para montar o seu.</p>
-        <ul class="chips">
-          <li>9:16</li>
-          <li>Prévia em 1,5×</li>
-          <li>Uso livre</li>
-        </ul>
+        <div class="search" style="margin-top:14px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <label class="sr" for="g-search">Buscar gancho por nome</label>
+          <input id="g-search" type="search" placeholder="Buscar gancho…" autocomplete="off">
+        </div>
       </div>
-      <div class="search">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"></circle>
-          <path d="m21 21-4.3-4.3"></path>
-        </svg>
-        <label class="sr" for="g-search">Buscar gancho por nome</label>
-        <input id="g-search" type="search" placeholder="Buscar gancho…" autocomplete="off">
+
+      <div class="bar">
+        <div id="g-count">0 vídeos</div>
+        <div class="bar__note">Prévia automática · sem áudio</div>
       </div>
-    </div>
 
-    <div class="bar">
-      <div id="g-count">0 vídeos</div>
-      <div class="bar__note">Prévia automática · sem áudio</div>
-    </div>
+      <div class="grid" id="g-grid" role="list"></div>
 
-    <div class="grid" id="g-grid" role="list"></div>
+      <div class="empty" id="g-empty">
+        <span class="empty__icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+        </span>
+        <p>Nenhum gancho encontrado para essa busca.</p>
+      </div>
 
-    <div class="empty" id="g-empty">
-      <span class="empty__icon">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"></circle>
-          <path d="m21 21-4.3-4.3"></path>
-        </svg>
-      </span>
-      <p>Nenhum gancho encontrado para essa busca.</p>
-    </div>
-
-    <div class="more-wrap">
-      <button class="btn-more" id="g-more" type="button">
-        Ver mais
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M6 9l6 6 6-6"></path>
-        </svg>
-      </button>
-    </div>
+      <div class="more-wrap">
+        <button class="btn-more" id="g-more" type="button">
+          Ver mais
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"></path>
+          </svg>
+        </button>
+      </div>
+    </section>
   </main>
 
   <!-- FOOTER -->
   <footer class="foot">
-    <span>© 2026 Synthatic Ganchos</span>
+    <span>© 2026 Synthatic</span>
     <span><a href="https://chat.whatsapp.com/HVQovxDlIGO2VM1wD26Krh" target="_blank" rel="noopener">Falar no WhatsApp</a></span>
   </footer>
 
@@ -536,7 +702,15 @@
     "dancer-tumbles-back-with-legs-raised.mp4", "dashcammer.mp4", "diner-recoils-after-taking-a-bite.mp4",
     "diving-helmet-passenger-plays-accordion-in-car.mp4", "dog-knocks-man-into-display-cabinet.mp4",
     "dog-sweep.mp4", "dot-cake-sticks-inside-the-cup.mp4", "double-everything.mp4",
-    "driver-steers-car-with-locking-pliers.mp4", "duck-heart.mp4", "exhaust-smoke.mp4"
+    "driver-steers-car-with-locking-pliers.mp4", "duck-heart.mp4", "exhaust-smoke.mp4",
+    "Bad-Drop-In.mp4", "Baby-Face.mp4", "Bumpy-Slide.mp4", "Bye-Ribs.mp4",
+    "Cage-Flip.mp4", "Chair-Grind.mp4", "Cement-Slide.mp4", "Coaster-Drop.mp4",
+    "Construction-Blast.mp4", "Cop-Slide.mp4", "Crash-Lift.mp4", "Eat-This.mp4",
+    "Gingerbread-Fall.mp4", "Ice-Slide.mp4", "Miss-A-Sound.mp4", "Motor-Tree.mp4",
+    "Motorcycle-Crash.mp4", "Reverse-Kicker.mp4", "Speed-Packing.mp4", "Soccer-Stand.mp4",
+    "Softball-Scream.mp4", "Snake-Bite.mp4", "Squat-Fail.mp4", "Sweet-Shoes.mp4",
+    "Tony-Hawk.mp4", "Trail-Flipper.mp4", "Wall-Climb.mp4", "Warrior-Flip.mp4",
+    "Wire-Pop.mp4", "Shoe-Laces.mp4"
   ];
 
     // ===== LIBRARY =====
@@ -644,69 +818,237 @@
     reset('');
   })();
 
-  // getAuthClient: devolve null se não houver Supabase configurado
+  // ===== AUTH (Supabase Auth + localStorage como fallback) =====
+  const AUTH_KEY = 'synthatic_ia_user';
+  const SESSION_KEY = 'synthatic_session';
+
   function getAuthClient() {
-    if (!window.supabase) return null;
-    try {
-      return window.supabase;
-    } catch (e) {
-      return null;
-    }
+    if (window.supabase) return window.supabase;
+    return null;
   }
 
-  // init auth
-  renderAuth();
+  function readSession() {
+    try {
+      var raw = localStorage.getItem(AUTH_KEY);
+      if (!raw) return null;
+      return JSON.parse(raw);
+    } catch (e) { return null; }
+  }
 
-  // Sessão na topbar
-  (function syncNavAuth(){
-    var authDiv = document.getElementById('navAuth');
-    var nameEl = document.getElementById('navAuthName');
-    var logoutBtn = document.getElementById('logoutNavBtn');
-    if(!authDiv || !nameEl) return;
+  function writeSession(session) {
+    try {
+      localStorage.setItem(AUTH_KEY, JSON.stringify(session));
+      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    } catch (e) {}
+  }
 
-    function readSession(){
-      try{
-        var raw = localStorage.getItem('synthatic_ia_user');
-        if(!raw) return null;
-        return JSON.parse(raw);
-      }catch(e){ return null; }
+  function clearSession() {
+    try {
+      localStorage.removeItem(AUTH_KEY);
+      localStorage.removeItem(SESSION_KEY);
+    } catch (e) {}
+  }
+
+  function sessionFromUser(user) {
+    if (!user || !user.id) return null;
+    var meta = user.user_metadata || {};
+    var email = user.email || '';
+    return {
+      id: user.id,
+      email: email,
+      name: meta.name || (email ? email.split('@')[0] : 'Conta'),
+      premium: meta.premium === true
+    };
+  }
+
+  function syncSession(user) {
+    var session = sessionFromUser(user);
+    if (session) writeSession(session);
+    else clearSession();
+    renderAuth();
+    return session;
+  }
+
+  function cloudNotConfiguredMessage() {
+    return 'A autenticação ainda não foi ligada neste site: faltam SUPABASE_URL e SUPABASE_ANON_KEY em assets/supabase-config.js.';
+  }
+
+  function friendlyAuthError(err) {
+    var message = (err && err.message) || '';
+    if (/invalid login credentials/i.test(message)) return 'E-mail ou senha incorretos.';
+    if (/email not confirmed/i.test(message)) return 'Confirme seu e-mail antes de entrar.';
+    if (/already registered|already been registered|user already exists/i.test(message)) {
+      return 'Este e-mail já tem uma conta. Use a aba Entrar.';
     }
+    if (/rate limit|too many requests/i.test(message)) return 'Muitas tentativas. Espere um minuto e tente de novo.';
+    if (/password/i.test(message) && /(least|short|weak)/i.test(message)) {
+      return 'A senha é fraca demais. Use pelo menos 8 caracteres.';
+    }
+    if (/fetch|network|failed to fetch/i.test(message)) return 'Sem conexão com o servidor de contas. Verifique sua internet.';
+    return message || 'Não foi possível concluir agora. Tente de novo.';
+  }
 
-    function render(){
-      var session = readSession();
-      if(session){
+  // ===== TOPBAR =====
+  function renderAuth() {
+    var holder = document.getElementById('navAuth');
+    var logoutBtn = document.getElementById('logoutNavBtn');
+    var nameEl = document.getElementById('navAuthName');
+    var session = readSession();
+
+    if (holder) { holder.textContent = ''; }
+
+    if (session) {
+      var name = document.createElement('span');
+      name.className = 'name';
+      name.textContent = session.name;
+      if (session.email) name.title = session.email;
+      holder.appendChild(name);
+
+      if (logoutBtn) {
         logoutBtn.style.display = 'inline-flex';
         logoutBtn.textContent = 'Sair de ' + (session.name || session.email);
-        logoutBtn.onclick = function(){
-          try{ localStorage.removeItem('synthatic_ia_user'); }catch(e){}
+        logoutBtn.onclick = function() {
+          var client = getAuthClient();
+          if (client) { client.auth.signOut().catch(function() {}); }
+          clearSession();
           window.location.href = 'login.html';
         };
-      } else {
+      }
+    } else {
+      if (logoutBtn) {
         logoutBtn.style.display = 'inline-flex';
         logoutBtn.textContent = 'Sair da conta';
-        logoutBtn.onclick = function(){
+        logoutBtn.onclick = function() {
           window.location.href = 'login.html';
         };
       }
     }
+  }
 
-    render();
-  })();
+  // ===== LOGIN =====
+  function submitAuth(email, password, isSignUp) {
+    if (!email || !password) { return Promise.reject(new Error('Preencha e-mail e senha.')); }
+
+    var client = getAuthClient();
+    if (!client) {
+      // Fallback: conta demo
+      if (email === 'demo@synthatic.ai' && password === 'demo1234') {
+        var demoSession = { id: 'demo', email: email, name: 'Demo', premium: true };
+        syncSession(demoSession);
+        window.location.href = 'viralhooks-home.html';
+        return Promise.resolve(demoSession);
+      }
+      return Promise.reject(new Error('E-mail ou senha incorretos.'));
+    }
+
+    if (isSignUp) {
+      return client.auth.signUp({
+        email: email,
+        password: password,
+        options: { data: { name: email.split('@')[0] } }
+      }).then(function(result) {
+        var data = result.data;
+        if (result.error) throw result.error;
+        if (data.session) {
+          syncSession(data.user);
+          window.location.href = 'viralhooks-home.html';
+          return data.user;
+        }
+        // Conta criada mas sem sessão (email não confirmado ou já existia)
+        if (data.user && !data.user.confirmed_at) {
+          throw new Error('Conta criada! Confirme seu e-mail antes de entrar.');
+        }
+        throw new Error('Este e-mail já tem uma conta. Use a aba Entrar.');
+      });
+    }
+
+    return client.auth.signInWithPassword({ email: email, password: password }).then(function(result) {
+      if (result.error) throw result.error;
+      syncSession(result.data.user);
+      window.location.href = 'viralhooks-home.html';
+      return result.data.user;
+    });
+  }
+
+  // ===== INIT =====
+  renderAuth();
 
   (function startCloudSession() {
-    const client = getAuthClient();
+    var client = getAuthClient();
     if (!client) return;
 
-    client.auth.getSession().then(function (result) {
-      const session = result && result.data ? result.data.session : null;
+    client.auth.getSession().then(function(result) {
+      var session = (result && result.data) ? result.data.session : null;
       syncSession(session ? session.user : null);
-    }).catch(function () {
-      renderAuth();
-    });
+    }).catch(function() { renderAuth(); });
 
-    client.auth.onAuthStateChange(function (event, session) {
+    client.auth.onAuthStateChange(function(event, session) {
       syncSession(session ? session.user : null);
     });
+  })();
+
+  // ===== PDF BANNERS =====
+  (function() {
+    var ring = document.getElementById('pdfBanner');
+    var plain = document.getElementById('pdfButton');
+    var spinner = document.getElementById('spinnerPdf');
+    function isVisible(el) { return el && el.offsetParent !== null || el === document.activeElement; }
+    var ready = false;
+    var done = false;
+
+    function reportVisible() {
+      if (done) return;
+      done = true;
+      if (spinner) spinner.style.display = '';
+      if (ring) {
+        var span = ring.querySelector('span');
+        if (span) span.innerHTML = '<strong>A guia está pronta.</strong>';
+      }
+      if (plain) plain.textContent = 'Abrir o PDF';
+      if (plain) plain.style.display = 'inline-flex';
+      if (spinner) spinner.style.display = 'none';
+      if (ring) ring.setAttribute('aria-disabled', 'true');
+    }
+
+    function prepareOnce() {
+      if (ready) return;
+      ready = true;
+
+      if (ring) {
+        ring.addEventListener('click', function (e) {
+          e.preventDefault();
+          reportVisible();
+        });
+        ring.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reportVisible(); }
+        });
+      }
+
+      if (plain) {
+        plain.addEventListener('click', function (e) {
+          e.preventDefault();
+          var link = document.createElement('a');
+          link.href = 'ganchos_hooks.pdf';
+          link.download = 'ganchos_hooks.pdf';
+          link.target = '_blank';
+          link.rel = 'noopener';
+          var pos = window.parentWindow ? window.parentWindow : window;
+          if (pos) {
+            pos.focus();
+            pos.location.href = link.href;
+            pos.location.href = '';
+          }
+          reportVisible();
+        });
+        plain.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reportVisible(); }
+        });
+      }
+    }
+
+    if (ring || plain) {
+      document.addEventListener('DOMContentLoaded', prepareOnce);
+    }
   })();
   </script>
 </body>
