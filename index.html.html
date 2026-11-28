@@ -893,10 +893,20 @@
         }
 
         .contact__copy p {
-            color: rgba(255, 255, 255, 0.65);
+            color: rgba(255, 255, 255, 0.85);
             font-size: 0.95rem;
             line-height: 1.6;
             max-width: 48ch;
+        }
+
+        /* fallback de visibilidade caso a animação de reveal não dispare */
+        .contact[data-reveal] {
+            opacity: 1 !important;
+            transform: none !important;
+        }
+        .contact[data-reveal] .contact__copy,
+        .contact[data-reveal] .contact .btn {
+            opacity: 1 !important;
         }
 
         .contact .eyebrow {
@@ -907,14 +917,24 @@
             background: var(--accent-mark);
             color: var(--ink);
             font-weight: 700;
-            padding: 14px 28px;
-            font-size: 1rem;
+            padding: 15px 30px;
+            font-size: 1.02rem;
             border-radius: var(--radius);
-            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.5);
+            transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
         }
 
         .contact .btn:hover {
             background: #34d399;
+            border-color: rgba(255, 255, 255, 0.45);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.55);
+        }
+
+        .contact .btn:active {
+            transform: translateY(0);
+            background: var(--accent-mark);
         }
 
         /* ===== FOOTER ===== */
@@ -1327,7 +1347,7 @@
 
             <div class="topbar__meta">
                 <span class="status"><span class="status__dot" aria-hidden="true"></span>Estúdio online</span>
-                <a class="btn" href="https://wa.me/5511999999999" target="_blank" rel="noopener">
+                <a class="btn" href="https://chat.whatsapp.com/HVQovxDlIGO2VM1wD26Krh" target="_blank" rel="noopener">
                     Pedir proposta
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg>
                 </a>
@@ -1352,8 +1372,8 @@
                     </p>
 
                     <div class="hero__actions">
-                        <a class="btn" href="https://wa.me/5511999999999" target="_blank" rel="noopener">
-                            Pedir proposta
+                        <a class="btn" href="https://chat.whatsapp.com/HVQovxDlIGO2VM1wD26Krh" target="_blank" rel="noopener">
+                            Comunidade
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg>
                         </a>
                         <a class="btn btn--outline" href="#servicos">Ver serviços</a>
@@ -1445,8 +1465,8 @@
                         <div class="card__body">
                             <h2 class="card__title">Ganchos</h2>
                             <p class="card__desc">Chamadas de alta conversão para prender a atenção do seu público.</p>
-                            <a class="card__link" href="viralhooks-home.html">
-                                Ver mais
+                            <a class="card__link" href="login.html">
+                                Entrar
                                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg>
                             </a>
                             
@@ -1491,8 +1511,8 @@
                         <p class="eyebrow">Dúvidas</p>
                         <h2 id="faqTitle">O que costumam perguntar</h2>
                         <p>Se a sua dúvida não estiver aqui, ela é respondida direto no WhatsApp antes de qualquer proposta.</p>
-                        <a href="https://wa.me/5511999999999" target="_blank" rel="noopener">
-                            Perguntar agora
+                        <a href="https://chat.whatsapp.com/HVQovxDlIGO2VM1wD26Krh" target="_blank" rel="noopener">
+                             Perguntar agora
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg>
                         </a>
                     </div>
@@ -1529,7 +1549,7 @@
                     <h2 id="contactTitle">Sua marca com rosto, site e gancho</h2>
                     <p>Conte em duas linhas o que o seu negócio vende — voltamos com um conceito e um cronograma de entrega.</p>
                 </div>
-                <a class="btn" href="https://wa.me/5511999999999" target="_blank" rel="noopener">
+                <a class="btn" href="https://chat.whatsapp.com/HVQovxDlIGO2VM1wD26Krh" target="_blank" rel="noopener">
                     Falar no WhatsApp
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg>
                 </a>
@@ -1561,7 +1581,7 @@
 
                 <div class="foot__col">
                     <h3>Contato</h3>
-                    <a href="https://wa.me/5511999999999" target="_blank" rel="noopener">WhatsApp</a>
+                    <a href="https://chat.whatsapp.com/HVQovxDlIGO2VM1wD26Krh" target="_blank" rel="noopener">WhatsApp</a>
                     <a href="#processo">Como funciona</a>
                     <a href="#duvidas">Dúvidas</a>
                 </div>
@@ -1575,8 +1595,8 @@
     </div>
 
     <!-- WHATSAPP FLUTUANTE -->
-    <a class="whats" href="https://wa.me/5511999999999" target="_blank" rel="noopener"
-       aria-label="Falar com a Synthatic no WhatsApp">
+    <a class="whats" href="https://chat.whatsapp.com/HVQovxDlIGO2VM1wD26Krh" target="_blank" rel="noopener"
+        aria-label="Falar com a Synthatic no WhatsApp">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24s8.24 3.7 8.24 8.24-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.4-.12-.56.13-.17.25-.64.81-.79.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.44.12-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.03 2.61c.12.17 1.78 2.83 4.33 3.87.6.26 1.07.42 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.48-.6 1.69-1.19.21-.58.21-1.08.15-1.19-.06-.11-.23-.18-.48-.3z"></path></svg>
     </a>
 

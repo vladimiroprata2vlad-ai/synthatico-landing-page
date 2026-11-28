@@ -97,6 +97,31 @@
       background:#243046;
       color:var(--text);
     }
+    .session-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .session-name{
+      font-size:.85rem;
+      color:var(--muted);
+    }
+    .btn--danger{
+      background:transparent;
+      color:var(--danger);
+      border:1px solid var(--danger);
+      border-radius:var(--radius);
+      padding:8px 16px;
+      font-size:.85rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:background .15s,color .15s;
+    }
+    .btn--danger:hover{
+      background:var(--danger);
+      color:#fff;
+    }
     .field{
       margin-bottom:14px;
     }
@@ -306,7 +331,11 @@
     </div>
 
     <div class="divider" aria-hidden="true">ou</div>
-    <a class="btn btn--ghost" href="ganchos.html" id="skipLink">Continuar como visitante</a>
+    <a class="btn btn--ghost" href="viralhooks-home.html" id="skipLink">Continuar como visitante</a>
+    <div class="session-row" id="sessionRow" style="display:none; margin-top:20px; padding-top:18px; border-top:1px solid var(--line);">
+      <span class="session-name" id="sessionName"></span>
+      <button class="btn btn--ghost btn--danger" type="button" id="logoutBtn">Sair da conta</button>
+    </div>
   </div>
 
   <p class="foot">
@@ -357,6 +386,17 @@
         try{ localStorage.removeItem(AUTH_KEY); }catch(e){}
       }
 
+      function showSessionRow(){
+        var session = readSession();
+        if(!session) return;
+        var row = document.getElementById("sessionRow");
+        var nameEl = document.getElementById("sessionName");
+        if(row && nameEl){
+          row.style.display = "block";
+          nameEl.textContent = "Entraste como " + (session.name || session.email);
+        }
+      }
+
       function isLoggedIn(){
         return !!readSession();
       }
@@ -366,12 +406,12 @@
           window.location.href = "login.html";
           return;
         }
-        window.location.href = "ganchos.html";
+        window.location.href = "viralhooks-home.html";
       }
 
       // Se já estiver logged in, vai direto para ganchos
       if(isLoggedIn()){
-        window.location.href = "ganchos.html";
+        window.location.href = "viralhooks-home.html";
         return;
       }
 
@@ -397,6 +437,18 @@
       toggleInline.addEventListener("click", function(){
         setMode(!registerForm.classList.contains("hidden"));
       });
+
+      // Botão de sair
+      var logoutBtn = document.getElementById("logoutBtn");
+      if(logoutBtn){
+        logoutBtn.addEventListener("click", function(){
+          clearSession();
+          document.getElementById("sessionRow").style.display = "none";
+          window.location.href = "login.html";
+        });
+      }
+
+      showSessionRow();
 
       // Validação simples
       function validEmail(v){
@@ -476,7 +528,7 @@
       $("skipLink").addEventListener("click", function(e){
         e.preventDefault();
         clearSession();
-        window.location.href = "ganchos.html";
+        window.location.href = "viralhooks-home.html";
       });
     })();
   </script>

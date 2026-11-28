@@ -12,6 +12,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
 
+  <!-- Proteção: se não houver sessão, redireciona para login -->
+  <script>
+    (function(){
+      var AUTH_KEY = 'synthatic_ia_user';
+      function readSession(){
+        try{
+          var raw = localStorage.getItem(AUTH_KEY);
+          if(!raw) return null;
+          return JSON.parse(raw);
+        }catch(e){ return null; }
+      }
+      if(!readSession()){
+        window.location.href = 'login.html';
+      }
+    })();
+  </script>
+
   <style>
     /* ===== RESET & BASE ===== */
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -130,6 +147,36 @@
       background: var(--accent); color: #fff; border: none;
     }
     .nav-user .btn--accent:hover { background: var(--accent-hover); }
+
+    .nav-auth {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: 4px;
+    }
+    .nav-auth__name {
+      color: rgba(255,255,255,.7);
+      font-size: 12px;
+      font-weight: 500;
+      max-width: 90px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .nav-auth .btn--ghost {
+      padding: 5px 10px;
+      font-size: 11px;
+      border-radius: 5px;
+      background: transparent;
+      color: rgba(255,255,255,.7);
+      border: 1px solid rgba(255,255,255,.15);
+      cursor: pointer;
+      transition: background-color .16s ease, color .16s ease;
+    }
+    .nav-auth .btn--ghost:hover {
+      background: rgba(255,255,255,.08);
+      color: #fff;
+    }
 
     /* ===== WRAP ===== */
     .wrap {
@@ -334,122 +381,6 @@
     .foot a { color: var(--muted); transition: color .16s ease; }
     .foot a:hover { color: var(--ink); }
 
-    /* ===== MODAL ===== */
-    .modal {
-      display: none;
-      position: fixed; inset: 0;
-      background: rgba(0,0,0,.6);
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .modal.is-open { display: flex; }
-
-    .modal__content {
-      position: relative;
-      width: 100%; max-width: 400px;
-      max-height: 80vh; overflow-y: auto;
-      padding: 36px 28px 28px;
-      background: var(--surface);
-      border-radius: var(--radius);
-      box-shadow: 0 20px 60px rgba(0,0,0,.3);
-      transform: scale(0.95);
-      transition: transform .2s ease;
-    }
-    .modal.is-open .modal__content { transform: scale(1); }
-
-    .modal__close {
-      position: absolute; top: 12px; right: 12px;
-      width: 32px; height: 32px;
-      border: none; background: transparent;
-      color: var(--muted); font-size: 1.5rem;
-      cursor: pointer; border-radius: 6px;
-      display: grid; place-items: center;
-      transition: background-color .15s ease;
-    }
-    .modal__close:hover { background: var(--surface-2); color: var(--ink); }
-
-    .modal h2 {
-      margin-bottom: 16px;
-      font-size: 1.6rem; font-weight: 600; letter-spacing: -.02em;
-    }
-    .modal p {
-      margin-bottom: 20px; color: var(--muted); font-size: 0.92rem;
-    }
-
-    .field { margin-bottom: 20px; }
-    .field label {
-      display: block; margin-bottom: 8px;
-      font-size: 0.9rem; font-weight: 500;
-    }
-    .field input {
-      width: 100%; padding: 12px;
-      border: 1px solid var(--line); border-radius: var(--radius-sm);
-      font-family: inherit; font-size: 1rem;
-    }
-    .field input:focus { outline: 2px solid var(--accent-mark); outline-offset: 1px; }
-
-    .modal__note {
-      font-size: 0.8rem; color: var(--muted-2);
-    }
-
-    /* ===== AUTH FORM ===== */
-    .modal__tabs {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
-      padding: 3px; margin-bottom: 20px;
-      border: 1px solid var(--line); border-radius: 7px;
-      background: var(--surface-2);
-    }
-    .modal__tabs button {
-      min-height: 30px; border: none; border-radius: 5px;
-      background: transparent; color: var(--muted);
-      font-family: inherit; font-size: 12.5px; font-weight: 600;
-      transition: background-color .15s ease, color .15s ease, box-shadow .15s ease;
-    }
-    .modal__tabs button:hover { color: var(--ink); }
-    .modal__tabs button[aria-pressed="true"] {
-      background: var(--surface); color: var(--ink);
-      box-shadow: 0 1px 2px rgba(9,9,11,.08), 0 0 0 1px rgba(9,9,11,.06);
-    }
-
-    .field__head {
-      display: flex; align-items: baseline; justify-content: space-between;
-      gap: 8px; margin-bottom: 8px;
-    }
-    .field__head label { margin-bottom: 0; }
-    .field__hint { font-size: 11px; color: var(--muted-2); }
-
-    .field__wrap { position: relative; }
-    .field__wrap input { padding-right: 74px; }
-    .field__toggle {
-      position: absolute; top: 50%; right: 6px;
-      transform: translateY(-50%);
-      padding: 5px 7px; border: none; border-radius: 4px;
-      background: transparent; color: var(--muted);
-      font-family: inherit; font-size: 11px; font-weight: 600;
-    }
-    .field__toggle:hover { color: var(--ink); background: var(--surface-2); }
-
-    .field input[aria-invalid="true"] { border-color: #b91c1c; }
-    .field input[aria-invalid="true"]:focus { outline-color: #dc2626; }
-
-    .modal__msg {
-      min-height: 18px; margin: 0 0 14px;
-      color: var(--muted); font-size: 12.5px; line-height: 1.45;
-    }
-    .modal__msg[data-tone="error"] { color: #b91c1c; }
-    .modal__msg[data-tone="ok"] { color: var(--accent); }
-
-    .btn[disabled] { opacity: .6; cursor: progress; }
-
-    .nav-user .chip {
-      padding: 3px 7px; border-radius: 4px;
-      background: rgba(52,211,153,.12); color: #34d399;
-      font-family: var(--mono); font-size: 9.5px;
-      letter-spacing: .1em; text-transform: uppercase;
-    }
-
     /* ===== TOAST ===== */
     .toast {
       position: fixed; left: 50%; bottom: 22px; z-index: 1100;
@@ -502,19 +433,15 @@
   <!-- TOPBAR -->
   <header class="top">
     <div class="top__in">
-      <a class="brand" href="deepseek_html_20261121_3a2d5a.html" aria-label="Synthatic, início">
+      <a class="brand" href="index.html.html" aria-label="Synthatic, início">
         <span class="brand__mark">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z"></path></svg>
         </span>
         Synthatic <span>Ganchos</span>
       </a>
       <nav class="nav" aria-label="Navegação">
-        <a href="deepseek_html_20261121_3a2d5a.html">Início</a>
-        <a href="ganchos.html">Serviço</a>
-        <a href="editor.html">Editor</a>
-        <a class="is-here" href="#library" aria-current="page">Biblioteca</a>
-        <a class="btn btn--accent" href="https://wa.me/5511999999999" target="_blank" rel="noopener">WhatsApp</a>
-        <div class="nav-user" id="topbar-auth"></div>
+        <a class="btn btn--accent" href="https://chat.whatsapp.com/HVQovxDlIGO2VM1wD26Krh" target="_blank" rel="noopener">WhatsApp</a>
+        <button class="btn btn--ghost" type="button" id="logoutNavBtn">Sair da conta</button>
       </nav>
     </div>
   </header>
@@ -523,20 +450,13 @@
   <main class="wrap" id="library">
     <div class="page-head">
       <div>
-        <p class="crumb">
-          <a href="deepseek_html_20261121_3a2d5a.html">Início</a>
+        <p class="crumb" style="display:none;">
+          <a href="index.html.html">Início</a>
           <span aria-hidden="true">/</span>
           <span aria-current="page">Biblioteca</span>
         </p>
         <h1>Ganchos de vídeo</h1>
         <p class="lede">Aberturas de três segundos para Reels, TikTok e Shorts. Baixe o clipe ou abra direto no editor para montar o seu.</p>
-        <button class="premium-badge" id="premium-badge" type="button" data-open-auth>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-            <circle cx="12" cy="7" r="3"></circle>
-          </svg>
-          <span>Entre na sua conta para criar e salvar seus ganchos</span>
-        </button>
         <ul class="chips">
           <li>9:16</li>
           <li>Prévia em 1,5×</li>
@@ -583,62 +503,11 @@
   <!-- FOOTER -->
   <footer class="foot">
     <span>© 2026 Synthatic Ganchos</span>
-    <span><a href="https://wa.me/5511999999999" target="_blank" rel="noopener">Falar no WhatsApp</a></span>
+    <span><a href="https://chat.whatsapp.com/HVQovxDlIGO2VM1wD26Krh" target="_blank" rel="noopener">Falar no WhatsApp</a></span>
   </footer>
 
-  <!-- ===== AUTH MODAL ===== -->
-  <div id="auth-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="auth-title" aria-describedby="auth-desc">
-    <div class="modal__content" role="document">
-      <button class="modal__close" type="button" data-auth-close aria-label="Fechar">&times;</button>
-      <h2 id="auth-title">Entrar</h2>
-      <p id="auth-desc">Acesse sua conta para criar e salvar seus ganchos.</p>
-
-      <div class="modal__tabs" role="group" aria-label="Entrar ou criar conta">
-        <button type="button" id="tab-signin" aria-pressed="true" data-mode="signin">Entrar</button>
-        <button type="button" id="tab-signup" aria-pressed="false" data-mode="signup">Criar conta</button>
-      </div>
-
-      <form id="auth-form" novalidate>
-        <div class="field" id="field-name" hidden>
-          <div class="field__head">
-            <label for="auth-name">Nome</label>
-            <span class="field__hint">opcional</span>
-          </div>
-          <input id="auth-name" type="text" autocomplete="name" placeholder="Como quer ser chamado">
-        </div>
-
-        <div class="field">
-          <div class="field__head">
-            <label for="auth-email">E-mail</label>
-          </div>
-          <input id="auth-email" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com" aria-describedby="auth-msg">
-        </div>
-
-        <div class="field">
-          <div class="field__head">
-            <label for="auth-password">Senha</label>
-            <span class="field__hint" id="pass-hint" hidden>mínimo 8 caracteres</span>
-          </div>
-          <div class="field__wrap">
-            <input id="auth-password" type="password" autocomplete="current-password" placeholder="Sua senha" aria-describedby="auth-msg">
-            <button class="field__toggle" type="button" data-toggle-pass aria-pressed="false">Mostrar</button>
-          </div>
-        </div>
-
-        <p class="modal__msg" id="auth-msg" role="status" aria-live="polite"></p>
-
-        <button class="btn btn--accent" id="auth-submit" type="submit" style="width:100%; min-height:40px;">Entrar</button>
-      </form>
-
-      <p class="modal__note">Sua conta fica no Supabase e a senha nunca é guardada aqui: o próprio servidor faz o hash. A sessão continua aberta neste navegador até você sair.</p>
-    </div>
-  </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-  <script src="assets/supabase-config.js"></script>
   <script>
   // ===== BASE DOS VÍDEOS =====
-  // Usa a URL configurada em assets/supabase-config.js (R2 em produção).
   function hookUrl(name) {
     if (typeof window.SYNTHATIC_VIDEO_URL === 'function') return window.SYNTHATIC_VIDEO_URL(name);
     return 'ganchos%20videos/' + encodeURIComponent(name);
@@ -670,443 +539,7 @@
     "driver-steers-car-with-locking-pliers.mp4", "duck-heart.mp4", "exhaust-smoke.mp4"
   ];
 
-  // ===== AUTH NA NUVEM (Supabase Auth) =====
-  // As contas ficam no Supabase, que cuida do hash das senhas e do envio
-  // de e-mails. A chave abaixo é a pública (anon), feita para ir no HTML.
-  const CLOUD = window.SYNTHATIC_CONFIG || {};
-  let authClient = null;
-  let authClientFailed = false;
-
-  function getAuthClient() {
-    if (authClient) return authClient;
-    if (authClientFailed) return null;
-    if (!CLOUD.SUPABASE_URL || !CLOUD.SUPABASE_ANON_KEY) return null;
-    if (typeof window.supabase === 'undefined') { authClientFailed = true; return null; }
-
-    authClient = window.supabase.createClient(CLOUD.SUPABASE_URL, CLOUD.SUPABASE_ANON_KEY, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
-    });
-    return authClient;
-  }
-
-  function cloudNotConfiguredMessage() {
-    return 'A autenticação ainda não foi ligada neste site: faltam SUPABASE_URL e SUPABASE_ANON_KEY em assets/supabase-config.js.';
-  }
-
-  function friendlyAuthError(err) {
-    const message = (err && err.message) || '';
-    if (/invalid login credentials/i.test(message)) return 'E-mail ou senha incorretos.';
-    if (/email not confirmed/i.test(message)) return 'Confirme seu e-mail antes de entrar.';
-    if (/already registered|already been registered|user already exists/i.test(message)) {
-      return 'Este e-mail já tem uma conta. Use a aba Entrar.';
-    }
-    if (/rate limit|too many requests/i.test(message)) return 'Muitas tentativas. Espere um minuto e tente de novo.';
-    if (/password/i.test(message) && /(least|short|weak)/i.test(message)) {
-      return 'A senha é fraca demais. Use pelo menos 8 caracteres.';
-    }
-    if (/fetch|network|failed to fetch/i.test(message)) return 'Sem conexão com o servidor de contas. Verifique sua internet.';
-    return message || 'Não foi possível concluir agora. Tente de novo.';
-  }
-
-  // ===== SESSION =====
-  // Espelho local da sessão do Supabase (id, nome, e-mail, premium),
-  // só para pintar a topbar na hora, sem esperar a rede.
-  const SESSION_KEY = 'synthatic_session';
-  const PENDING_KEY = 'synthatic_pending_hook';
-  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-  function readSession() {
-    try {
-      const raw = localStorage.getItem(SESSION_KEY);
-      if (!raw) return null;
-      const session = JSON.parse(raw);
-      return session && session.id ? session : null;
-    } catch (e) { return null; }
-  }
-
-  function writeSession(session) {
-    try { localStorage.setItem(SESSION_KEY, JSON.stringify(session)); } catch (e) {}
-    return session;
-  }
-
-  function sessionFromUser(user) {
-    if (!user || !user.id) return null;
-    const meta = user.user_metadata || {};
-    const email = user.email || '';
-    return {
-      id: user.id,
-      email: email,
-      name: meta.name || (email ? email.split('@')[0] : 'Conta'),
-      premium: meta.premium === true,
-      since: new Date().toISOString()
-    };
-  }
-
-  // Mantém o espelho local igual à sessão real do Supabase.
-  function syncSession(user) {
-    const session = sessionFromUser(user);
-    if (session) writeSession(session);
-    else clearSession();
-    renderAuth();
-    return session;
-  }
-
-  function clearSession() {
-    try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
-  }
-
-  function readPendingHook() {
-    try { return localStorage.getItem(PENDING_KEY); } catch (e) { return null; }
-  }
-
-  function writePendingHook(name) {
-    try { localStorage.setItem(PENDING_KEY, name); } catch (e) {}
-  }
-
-  function clearPendingHook() {
-    try { localStorage.removeItem(PENDING_KEY); } catch (e) {}
-  }
-
-  // ===== TOAST =====
-  let toastTimer = null;
-
-  function toast(message) {
-    let el = document.getElementById('toast');
-    if (!el) {
-      el = document.createElement('div');
-      el.id = 'toast';
-      el.className = 'toast';
-      el.setAttribute('role', 'status');
-      el.setAttribute('aria-live', 'polite');
-      document.body.appendChild(el);
-    }
-    el.textContent = message;
-    el.classList.add('is-on');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.classList.remove('is-on'); }, 3200);
-  }
-
-  // ===== TOPBAR =====
-  function renderAuth() {
-    const holder = document.getElementById('topbar-auth');
-    const badge = document.getElementById('premium-badge');
-    const session = readSession();
-
-    if (holder) {
-      holder.textContent = '';
-
-      if (session) {
-        const name = document.createElement('span');
-        name.className = 'name';
-        name.textContent = session.name;
-        if (session.email) name.title = session.email;
-        holder.appendChild(name);
-
-        if (session.premium) {
-          const chip = document.createElement('span');
-          chip.className = 'chip';
-          chip.textContent = 'Premium';
-          holder.appendChild(chip);
-        }
-
-        const out = document.createElement('button');
-        out.type = 'button';
-        out.className = 'btn btn--ghost';
-        out.textContent = 'Sair';
-        out.addEventListener('click', signOut);
-        holder.appendChild(out);
-      } else {
-        const login = document.createElement('button');
-        login.type = 'button';
-        login.className = 'btn btn--accent';
-        login.textContent = 'Login';
-        login.addEventListener('click', function () { openAuth('signin'); });
-        holder.appendChild(login);
-      }
-    }
-
-    if (badge) badge.style.display = session ? 'none' : 'flex';
-  }
-
-  async function signOut() {
-    const client = getAuthClient();
-    if (client) {
-      try { await client.auth.signOut(); } catch (e) { /* segue limpando o local */ }
-    }
-    clearSession();
-    clearPendingHook();
-    renderAuth();
-    toast('Sessão encerrada.');
-  }
-
-  // ===== AUTH MODAL =====
-  const AUTH_COPY = {
-    signin: {
-      title: 'Entrar',
-      desc: 'Acesse sua conta para criar e salvar seus ganchos.',
-      submit: 'Entrar',
-      busy: 'Entrando…'
-    },
-    signup: {
-      title: 'Criar conta',
-      desc: 'Leva menos de um minuto. Seus ganchos ficam salvos na conta.',
-      submit: 'Criar conta',
-      busy: 'Criando conta…'
-    }
-  };
-
-  const authUI = {
-    modal: document.getElementById('auth-modal'),
-    form: document.getElementById('auth-form'),
-    title: document.getElementById('auth-title'),
-    desc: document.getElementById('auth-desc'),
-    tabSignIn: document.getElementById('tab-signin'),
-    tabSignUp: document.getElementById('tab-signup'),
-    nameField: document.getElementById('field-name'),
-    name: document.getElementById('auth-name'),
-    email: document.getElementById('auth-email'),
-    password: document.getElementById('auth-password'),
-    passHint: document.getElementById('pass-hint'),
-    toggle: document.querySelector('[data-toggle-pass]'),
-    msg: document.getElementById('auth-msg'),
-    submit: document.getElementById('auth-submit'),
-    mode: 'signin',
-    busy: false,
-    lastFocus: null
-  };
-
-  function setAuthMessage(text, tone) {
-    if (!authUI.msg) return;
-    authUI.msg.textContent = text || '';
-    if (tone) authUI.msg.setAttribute('data-tone', tone);
-    else authUI.msg.removeAttribute('data-tone');
-  }
-
-  function setFieldError(input, isError) {
-    if (!input) return;
-    if (isError) input.setAttribute('aria-invalid', 'true');
-    else input.removeAttribute('aria-invalid');
-  }
-
-  function setAuthBusy(busy) {
-    authUI.busy = busy;
-    if (!authUI.submit) return;
-    const copy = AUTH_COPY[authUI.mode];
-    authUI.submit.disabled = busy;
-    authUI.submit.textContent = busy ? copy.busy : copy.submit;
-    authUI.email.disabled = busy;
-    authUI.password.disabled = busy;
-    authUI.name.disabled = busy;
-  }
-
-  function setAuthMode(mode) {
-    authUI.mode = mode === 'signup' ? 'signup' : 'signin';
-    const copy = AUTH_COPY[authUI.mode];
-    const isSignUp = authUI.mode === 'signup';
-
-    if (authUI.title) authUI.title.textContent = copy.title;
-    if (authUI.desc) authUI.desc.textContent = copy.desc;
-    if (!authUI.busy && authUI.submit) authUI.submit.textContent = copy.submit;
-
-    if (authUI.tabSignIn) authUI.tabSignIn.setAttribute('aria-pressed', String(!isSignUp));
-    if (authUI.tabSignUp) authUI.tabSignUp.setAttribute('aria-pressed', String(isSignUp));
-    if (authUI.nameField) authUI.nameField.hidden = !isSignUp;
-    if (authUI.passHint) authUI.passHint.hidden = !isSignUp;
-    if (authUI.password) {
-      authUI.password.setAttribute('autocomplete', isSignUp ? 'new-password' : 'current-password');
-    }
-
-    setFieldError(authUI.email, false);
-    setFieldError(authUI.password, false);
-    setFieldError(authUI.name, false);
-    setAuthMessage('', '');
-  }
-
-  function openAuth(mode, note) {
-    if (!authUI.modal) return;
-    authUI.lastFocus = document.activeElement;
-    setAuthMode(mode || 'signin');
-    if (authUI.password) authUI.password.value = '';
-    if (note) setAuthMessage(note, 'ok');
-    authUI.modal.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
-    const first = authUI.mode === 'signup' ? authUI.name : authUI.email;
-    setTimeout(function () { if (first) first.focus(); }, 60);
-  }
-
-  function closeAuth() {
-    if (!authUI.modal) return;
-    authUI.modal.classList.remove('is-open');
-    document.body.style.overflow = '';
-    setAuthMessage('', '');
-    setAuthBusy(false);
-    const back = authUI.lastFocus;
-    if (back && typeof back.focus === 'function' && document.contains(back)) back.focus();
-  }
-
-  function completeAuth(user) {
-    const session = syncSession(user);
-    if (!session) {
-      setAuthMessage('Não foi possível concluir o acesso. Tente de novo.', 'error');
-      return;
-    }
-
-    renderAuth();
-    closeAuth();
-    toast('Tudo certo, ' + session.name + '.');
-
-    const pending = readPendingHook();
-    if (pending) {
-      clearPendingHook();
-      window.location.href = 'editor.html?hook=' + encodeURIComponent(pending);
-    }
-  }
-
-  async function submitAuth(event) {
-    if (event) event.preventDefault();
-    if (authUI.busy) return;
-
-    const email = (authUI.email.value || '').trim().toLowerCase();
-    const password = authUI.password.value || '';
-    const name = (authUI.name.value || '').trim();
-    const isSignUp = authUI.mode === 'signup';
-
-    setFieldError(authUI.email, false);
-    setFieldError(authUI.password, false);
-
-    if (!EMAIL_RE.test(email)) {
-      setFieldError(authUI.email, true);
-      setAuthMessage('Digite um e-mail válido, como nome@dominio.com.', 'error');
-      authUI.email.focus();
-      return;
-    }
-
-    if (!password) {
-      setFieldError(authUI.password, true);
-      setAuthMessage('Digite sua senha.', 'error');
-      authUI.password.focus();
-      return;
-    }
-
-    if (isSignUp && password.length < 8) {
-      setFieldError(authUI.password, true);
-      setAuthMessage('A senha precisa ter pelo menos 8 caracteres.', 'error');
-      authUI.password.focus();
-      return;
-    }
-
-    const client = getAuthClient();
-    if (!client) {
-      setAuthMessage(cloudNotConfiguredMessage(), 'error');
-      return;
-    }
-
-    setAuthBusy(true);
-    setAuthMessage('', '');
-
-    try {
-      if (isSignUp) {
-        const result = await client.auth.signUp({
-          email: email,
-          password: password,
-          options: { data: { name: name || email.split('@')[0] } }
-        });
-        if (result.error) throw result.error;
-
-        const user = result.data ? result.data.user : null;
-        const session = result.data ? result.data.session : null;
-
-        if (session) {
-          completeAuth(user);
-          return;
-        }
-
-        // Sem sessão: ou o e-mail já existia, ou o Supabase pede confirmação.
-        if (user && Array.isArray(user.identities) && user.identities.length === 0) {
-          setAuthMessage('Este e-mail já tem uma conta. Use a aba Entrar.', 'error');
-          return;
-        }
-
-        setAuthMode('signin');
-        authUI.email.value = email;
-        setAuthMessage('Conta criada! Enviamos um link de confirmação para ' + email + '. Confirme e depois entre.', 'ok');
-      } else {
-        const result = await client.auth.signInWithPassword({ email: email, password: password });
-
-        if (result.error) {
-          setAuthMessage(friendlyAuthError(result.error), 'error');
-          authUI.password.focus();
-          return;
-        }
-
-        completeAuth(result.data ? result.data.user : null);
-      }
-    } catch (err) {
-      setAuthMessage(friendlyAuthError(err), 'error');
-    } finally {
-      setAuthBusy(false);
-    }
-  }
-
-  if (authUI.tabSignIn) authUI.tabSignIn.addEventListener('click', function () { setAuthMode('signin'); authUI.email.focus(); });
-  if (authUI.tabSignUp) authUI.tabSignUp.addEventListener('click', function () { setAuthMode('signup'); authUI.name.focus(); });
-  if (authUI.form) authUI.form.addEventListener('submit', submitAuth);
-
-  if (authUI.toggle) {
-    authUI.toggle.addEventListener('click', function () {
-      const showing = authUI.password.type === 'text';
-      authUI.password.type = showing ? 'password' : 'text';
-      authUI.toggle.textContent = showing ? 'Mostrar' : 'Ocultar';
-      authUI.toggle.setAttribute('aria-pressed', String(!showing));
-      authUI.password.focus();
-    });
-  }
-
-  document.querySelectorAll('[data-auth-close], [data-open-auth]').forEach(function (el) {
-    el.addEventListener('click', function (e) {
-      e.preventDefault();
-      if (el.hasAttribute('data-open-auth')) openAuth('signin');
-      else closeAuth();
-    });
-  });
-
-  // fecha modal ao clicar fora
-  document.addEventListener('click', function (e) {
-    const modal = document.getElementById('auth-modal');
-    if (!modal || !modal.classList.contains('is-open')) return;
-    if (e.target === modal) closeAuth();
-  });
-
-  // ESC fecha e Tab fica dentro do modal
-  document.addEventListener('keydown', function (e) {
-    const modal = document.getElementById('auth-modal');
-    if (!modal || !modal.classList.contains('is-open')) return;
-
-    if (e.key === 'Escape') {
-      e.preventDefault();
-      closeAuth();
-      return;
-    }
-
-    if (e.key !== 'Tab') return;
-    const focusables = Array.prototype.filter.call(
-      modal.querySelectorAll('button:not([disabled]), input:not([disabled]), a[href]'),
-      function (el) { return el.offsetParent !== null; }
-    );
-    if (focusables.length === 0) return;
-
-    const first = focusables[0];
-    const last = focusables[focusables.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
-    }
-  });
-
-  // ===== LIBRARY =====
+    // ===== LIBRARY =====
   (function() {
     const grid = document.getElementById('g-grid');
     const countEl = document.getElementById('g-count');
@@ -1170,11 +603,6 @@
       c.className = 'btn-card btn-card--create';
       c.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Criar';
       c.addEventListener('click', function () {
-        if (!readSession()) {
-          writePendingHook(name);
-          openAuth('signin', 'Entre para abrir “' + name.replace(/\.mp4$/i, '') + '” no editor. Depois do login você volta direto para ele.');
-          return;
-        }
         window.location.href = 'editor.html?hook=' + encodeURIComponent(name);
       });
       btns.appendChild(c);
@@ -1216,8 +644,54 @@
     reset('');
   })();
 
+  // getAuthClient: devolve null se não houver Supabase configurado
+  function getAuthClient() {
+    if (!window.supabase) return null;
+    try {
+      return window.supabase;
+    } catch (e) {
+      return null;
+    }
+  }
+
   // init auth
   renderAuth();
+
+  // Sessão na topbar
+  (function syncNavAuth(){
+    var authDiv = document.getElementById('navAuth');
+    var nameEl = document.getElementById('navAuthName');
+    var logoutBtn = document.getElementById('logoutNavBtn');
+    if(!authDiv || !nameEl) return;
+
+    function readSession(){
+      try{
+        var raw = localStorage.getItem('synthatic_ia_user');
+        if(!raw) return null;
+        return JSON.parse(raw);
+      }catch(e){ return null; }
+    }
+
+    function render(){
+      var session = readSession();
+      if(session){
+        logoutBtn.style.display = 'inline-flex';
+        logoutBtn.textContent = 'Sair de ' + (session.name || session.email);
+        logoutBtn.onclick = function(){
+          try{ localStorage.removeItem('synthatic_ia_user'); }catch(e){}
+          window.location.href = 'login.html';
+        };
+      } else {
+        logoutBtn.style.display = 'inline-flex';
+        logoutBtn.textContent = 'Sair da conta';
+        logoutBtn.onclick = function(){
+          window.location.href = 'login.html';
+        };
+      }
+    }
+
+    render();
+  })();
 
   (function startCloudSession() {
     const client = getAuthClient();
