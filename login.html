@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar · Synthatic IA</title>
+  <meta name="description" content="Entrar ou registar na Synthatic IA.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0e14;
+      --panel:#141a24;
+      --panel-2:#1b2331;
+      --line:#2a3344;
+      --text:#e7ecf5;
+      --muted:#9aa6bd;
+      --accent:#4f8cff;
+      --accent-2:#6ba0ff;
+      --danger:#ff6b6b;
+      --ok:#36d6a3;
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:"Inter",system-ui,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin:0 0 28px;
+    }
+    .logo__mark{
+      width:38px;height:38px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      border-radius:10px;
+      display:grid;place-items:center;
+      color:#fff;
+    }
+    .logo__mark svg{width:22px;height:22px}
+    .logo__name{
+      font-weight:700;
+      font-size:1.15rem;
+      letter-spacing:.2px;
+    }
+    .card{
+      width:100%;
+      max-width:420px;
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:28px 26px 30px;
+      box-shadow:0 20px 60px rgba(0,0,0,.35);
+    }
+    .card__title{
+      margin:0 0 4px;
+      font-size:1.4rem;
+      font-weight:700;
+    }
+    .card__sub{
+      margin:0 0 22px;
+      color:var(--muted);
+      font-size:.92rem;
+      line-height:1.5;
+    }
+    .mode{
+      display:flex;
+      background:var(--panel-2);
+      border:1px solid var(--line);
+      border-radius:10px;
+      padding:4px;
+      margin-bottom:20px;
+    }
+    .mode__opt{
+      flex:1;
+      text-align:center;
+      padding:9px 6px;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:.9rem;
+      font-weight:500;
+      color:var(--muted);
+      transition:background .15s,color .15s;
+      user-select:none;
+    }
+    .mode__opt[aria-pressed="true"]{
+      background:#243046;
+      color:var(--text);
+    }
+    .field{
+      margin-bottom:14px;
+    }
+    .field label{
+      display:block;
+      font-size:.82rem;
+      color:var(--muted);
+      margin-bottom:6px;
+      font-weight:500;
+    }
+    .field input{
+      width:100%;
+      background:var(--panel-2);
+      border:1px solid var(--line);
+      border-radius:10px;
+      padding:11px 12px;
+      color:var(--text);
+      font-size:.92rem;
+      font-family:inherit;
+      outline:none;
+      transition:border-color .15s,background .15s;
+    }
+    .field input::placeholder{color:#6b7790}
+    .field input:focus{
+      border-color:var(--accent);
+      background:#10161f;
+    }
+    .row{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      margin:16px 0 4px;
+    }
+    .checkbox{
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      font-size:.82rem;
+      color:var(--muted);
+      cursor:pointer;
+    }
+    .checkbox input{
+      accent-color:var(--accent);
+      width:15px;height:15px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      width:100%;
+      padding:12px 14px;
+      border:none;
+      border-radius:10px;
+      font-weight:600;
+      font-size:.95rem;
+      font-family:inherit;
+      cursor:pointer;
+      color:#fff;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      transition:opacity .15s,transform .05s;
+    }
+    .btn:hover{opacity:.92}
+    .btn:active{transform:scale(.985)}
+    .btn:disabled{
+      opacity:.55;
+      cursor:not-allowed;
+    }
+    .btn--ghost{
+      background:transparent;
+      color:var(--muted);
+      border:1px solid var(--line);
+    }
+    .btn--ghost:hover{color:var(--text);border-color:#3a4558}
+    .foot{
+      margin-top:22px;
+      text-align:center;
+      font-size:.85rem;
+      color:var(--muted);
+    }
+    .foot a{
+      color:var(--accent-2);
+      text-decoration:none;
+      font-weight:500;
+    }
+    .foot a:hover{text-decoration:underline}
+    .msg{
+      margin-top:14px;
+      font-size:.85rem;
+      min-height:18px;
+    }
+    .msg--ok{color:var(--ok)}
+    .msg--err{color:var(--danger)}
+    .link-row{
+      margin-top:14px;
+      text-align:right;
+      font-size:.82rem;
+      color:var(--muted);
+    }
+    .link-row button{
+      background:none;border:none;color:var(--accent-2);
+      font:inherit;font-size:inherit;cursor:pointer;text-decoration:underline;
+      padding:0;
+    }
+    .back{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      margin-bottom:14px;
+      font-size:.85rem;
+      color:var(--muted);
+      cursor:pointer;
+      background:none;border:none;font:inherit;
+    }
+    .back:hover{color:var(--text)}
+    .divider{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:var(--muted);
+      font-size:.78rem;
+      margin:18px 0 6px;
+    }
+    .divider::before,.divider::after{
+      content:"";
+      flex:1;
+      height:1px;
+      background:var(--line);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:"Inter",system-ui,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+    }
+    .hidden{display:none!important}
+  </style>
+</head>
+<body>
+  <div class="logo">
+    <div class="logo__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 12 12 22 2 12"/></svg>
+    </div>
+    <span class="logo__name">Synthatic IA</span>
+  </div>
+
+  <div class="card">
+    <button class="back" id="backToLanding" type="button">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+      Voltar à landing
+    </button>
+
+    <h1 class="card__title">Bem-vindo de volta</h1>
+    <p class="card__sub">Entrar com a conta do estúdio ou criar uma conta para usar os ganchos.</p>
+
+    <div class="mode" role="group" aria-label="Modo">
+      <button class="mode__opt" id="modeLogin" type="button" aria-pressed="true">Entrar</button>
+      <button class="mode__opt" id="modeRegister" type="button" aria-pressed="false">Criar conta</button>
+    </div>
+
+    <!-- ENTRAR -->
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="loginEmail">E-mail</label>
+        <input id="loginEmail" type="email" autocomplete="email" placeholder="voce@exemplo.com" required>
+      </div>
+      <div class="field">
+        <label for="loginPassword">Palavra-passe</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••" required>
+      </div>
+      <div class="row">
+        <label class="checkbox">
+          <input id="rememberMe" type="checkbox"> Lembrar-me
+        </label>
+      </div>
+      <button class="btn" id="loginSubmit" type="submit">Entrar</button>
+      <div class="msg" id="loginMsg" aria-live="polite"></div>
+    </form>
+
+    <!-- REGISTAR -->
+    <form id="registerForm" class="hidden" novalidate>
+      <div class="field">
+        <label for="regName">Nome</label>
+        <input id="regName" type="text" autocomplete="name" placeholder="Como te chamas" required>
+      </div>
+      <div class="field">
+        <label for="regEmail">E-mail</label>
+        <input id="regEmail" type="email" autocomplete="email" placeholder="voce@exemplo.com" required>
+      </div>
+      <div class="field">
+        <label for="regPassword">Palavra-passe</label>
+        <input id="regPassword" type="password" autocomplete="new-password" placeholder="Mínimo 6 carateres" minlength="6" required>
+      </div>
+      <div class="field">
+        <label for="regConfirm">Confirmar palavra-passe</label>
+        <input id="regConfirm" type="password" autocomplete="new-password" placeholder="Repete a palavra-passe" required>
+      </div>
+      <button class="btn" id="registerSubmit" type="submit">Criar conta</button>
+      <div class="msg" id="registerMsg" aria-live="polite"></div>
+    </form>
+
+    <div class="link-row">
+      <button type="button" id="toggleModeInline">
+        <span id="toggleModeLabel">Não tens conta? Cria uma</span>
+      </button>
+    </div>
+
+    <div class="divider" aria-hidden="true">ou</div>
+    <a class="btn btn--ghost" href="ganchos.html" id="skipLink">Continuar como visitante</a>
+  </div>
+
+  <p class="foot">
+    En crypto demo · a sessão fica em localStorage até saíres.
+  </p>
+
+  <script>
+    (function(){
+      "use strict";
+      var AUTH_KEY = "synthatic_ia_user";
+      var DEMO_EMAIL = "demo@synthatic.ai";
+      var DEMO_PASS = "demo1234";
+
+      var loginForm = document.getElementById("loginForm");
+      var registerForm = document.getElementById("registerForm");
+      var loginMsg = document.getElementById("loginMsg");
+      var registerMsg = document.getElementById("registerMsg");
+      var modeLogin = document.getElementById("modeLogin");
+      var modeRegister = document.getElementById("modeRegister");
+      var toggleLabel = document.getElementById("toggleModeLabel");
+      var toggleInline = document.getElementById("toggleModeInline");
+
+      function $(id){ return document.getElementById(id); }
+
+      function show(el){ el.classList.remove("hidden"); }
+      function hide(el){ el.classList.add("hidden"); }
+
+      function setMsg(el, text, ok){
+        el.textContent = text || "";
+        el.classList.remove("msg--ok","msg--err");
+        if (ok) el.classList.add("msg--ok");
+        else if (text) el.classList.add("msg--err");
+      }
+
+      function readSession(){
+        try{
+          var raw = localStorage.getItem(AUTH_KEY);
+          if(!raw) return null;
+          return JSON.parse(raw);
+        }catch(e){ return null; }
+      }
+
+      function writeSession(user){
+        try{ localStorage.setItem(AUTH_KEY, JSON.stringify(user)); }catch(e){}
+      }
+
+      function clearSession(){
+        try{ localStorage.removeItem(AUTH_KEY); }catch(e){}
+      }
+
+      function isLoggedIn(){
+        return !!readSession();
+      }
+
+      function goToContent(){
+        if(!isLoggedIn()){
+          window.location.href = "login.html";
+          return;
+        }
+        window.location.href = "ganchos.html";
+      }
+
+      // Se já estiver logged in, vai direto para ganchos
+      if(isLoggedIn()){
+        window.location.href = "ganchos.html";
+        return;
+      }
+
+      // Modo
+      function setMode(toRegister){
+        if(toRegister){
+          show(registerForm); hide(loginForm);
+          modeLogin.setAttribute("aria-pressed","false");
+          modeRegister.setAttribute("aria-pressed","true");
+          toggleLabel.textContent = "Já tens conta? Entra aqui";
+        }else{
+          show(loginForm); hide(registerForm);
+          modeLogin.setAttribute("aria-pressed","true");
+          modeRegister.setAttribute("aria-pressed","false");
+          toggleLabel.textContent = "Não tens conta? Cria uma";
+        }
+        setMsg(loginMsg,"");
+        setMsg(registerMsg,"");
+      }
+
+      modeLogin.addEventListener("click", function(){ setMode(false); });
+      modeRegister.addEventListener("click", function(){ setMode(true); });
+      toggleInline.addEventListener("click", function(){
+        setMode(!registerForm.classList.contains("hidden"));
+      });
+
+      // Validação simples
+      function validEmail(v){
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      }
+
+      loginForm.addEventListener("submit", function(e){
+        e.preventDefault();
+        var email = $("loginEmail").value.trim();
+        var pass = $("loginPassword").value;
+        if(!email || !validEmail(email)){
+          setMsg(loginMsg,"Escreve um e-mail válido.", false);
+          return;
+        }
+        if(!pass || pass.length < 1){
+          setMsg(loginMsg,"A palavra-passe é obrigatória.", false);
+          return;
+        }
+        // Demo: aceita demo@synthatic.ai / demo1234 ou qualquer combo que existir em localStorage
+        var session = readSession();
+        if(session && session.email === email && session.pass === pass){
+          writeSession(session);
+          setMsg(loginMsg,"Entrada com sucesso.", true);
+          window.setTimeout(goToContent, 900);
+          return;
+        }
+        // Permite também a conta de demonstração
+        if(email === DEMO_EMAIL && pass === DEMO_PASS){
+          writeSession({name:"Utilizador demo", email:DEMO_EMAIL, pass:DEMO_PASS});
+          setMsg(loginMsg,"Entrada com sucesso.", true);
+          window.setTimeout(goToContent, 900);
+          return;
+        }
+        // Regra de "modo real": se não encontrar, erro
+        setMsg(loginMsg,"E-mail ou palavra-passe incorretos.", false);
+      });
+
+      registerForm.addEventListener("submit", function(e){
+        e.preventDefault();
+        var name = $("regName").value.trim();
+        var email = $("regEmail").value.trim();
+        var pass = $("regPassword").value;
+        var confirm = $("regConfirm").value;
+        if(!name){
+          setMsg(registerMsg,"O nome é obrigatório.", false);
+          return;
+        }
+        if(!validEmail(email)){
+          setMsg(registerMsg,"Escreve um e-mail válido.", false);
+          return;
+        }
+        if(!pass || pass.length < 6){
+          setMsg(registerMsg,"A palavra-passe precisa de ter 6 carateres ou mais.", false);
+          return;
+        }
+        if(pass !== confirm){
+          setMsg(registerMsg,"As palavras-passe não coincidem.", false);
+          return;
+        }
+        // Verificar se já existe (simples)
+        var existing = readSession();
+        if(existing && existing.email === email){
+          setMsg(registerMsg,"Esse e-mail já tem uma conta. Tenta entrar.", false);
+          return;
+        }
+        writeSession({name:name, email:email, pass:pass});
+        setMsg(registerMsg,"Conta criada. Estás agora.", true);
+        window.setTimeout(goToContent, 1000);
+      });
+
+      // Botão "voltar à landing" — vai para index, que por sua vez também protege
+      $("backToLanding").addEventListener("click", function(){
+        window.location.href = "index.html.html";
+      });
+
+      // "Continuar como visitante" redireciona para ganchos mas sem sessão
+      $("skipLink").addEventListener("click", function(e){
+        e.preventDefault();
+        clearSession();
+        window.location.href = "ganchos.html";
+      });
+    })();
+  </script>
+</body>
+</html>
