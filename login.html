@@ -731,7 +731,12 @@
         auth.getClient().auth.signUp({
           email: email,
           password: password,
-          options: { data: { name: name } }
+          options: {
+            data: { name: name },
+            /* O link do e-mail volta para ESTE domínio (não para o Site URL
+               do Supabase), para a sessão ficar criada onde o site está. */
+            emailRedirectTo: new URL(INTERNAL_PAGE, window.location.href).href
+          }
         }).then(function (result) {
           if (result.error) throw result.error;
           var data = result.data || {};
