@@ -1,6 +1,6 @@
 /**
- * Comprime os ganchos para uma pasta separada ("ganchos videos-web") que caiba
- * no limite de 100 MB por deploy da Vercel. Os originais não são alterados.
+ * Comprime os ganchos para a pasta publicada "ganchos-videos", que vai no Git.
+ * Os originais não são alterados.
  *
  *   node _compress-hooks.cjs
  */
@@ -9,7 +9,7 @@ const path = require('path');
 const { spawn } = require('child_process');
 
 const SRC = 'ganchos videos';
-const OUT = 'ganchos videos-web';
+const OUT = 'ganchos-videos';
 const CONCURRENCY = 3;
 
 if (!fs.existsSync(OUT)) fs.mkdirSync(OUT);

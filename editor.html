@@ -434,11 +434,12 @@ self.onmessage = async ({ data: { id, type, data: _data }, }) => {
     </div>
   </div>
 
+    <script src="assets/supabase-config.js"></script>
     <script type="module">
     // Base dos vídeos: vem de assets/supabase-config.js (R2 em produção).
     function hookUrl(name) {
       if (typeof window.SYNTHATIC_VIDEO_URL === 'function') return window.SYNTHATIC_VIDEO_URL(name);
-      return 'ganchos%20videos/' + encodeURIComponent(name);
+      return 'ganchos-videos/' + encodeURIComponent(name);
     }
     let FFmpeg = null;
     let fetchFile = null;

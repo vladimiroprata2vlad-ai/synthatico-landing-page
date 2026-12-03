@@ -14,17 +14,17 @@ window.SYNTHATIC_CONFIG = {
   SUPABASE_ANON_KEY: 'sb_publishable_ykpGW2mc-Xa0Rcsnn2vfyg_kZHqgBm4',
 
   /* Onde os vídeos ficam guardados.
-   * 'ganchos%20videos-web/'  -> versão comprimida que vai no deploy (padrão)
+   * 'ganchos-videos/'        -> versão comprimida publicada no site (padrão)
    * 'ganchos%20videos/'      -> originais em alta, só existe na sua máquina
-   * 'https://pub-xxx.r2.dev/ganchos%20videos/' -> se um dia moverem para o R2
+   * 'https://pub-xxx.r2.dev/ganchos-videos/' -> se um dia moverem para o R2
    * Só essa linha precisa mudar.
    */
-  VIDEO_BASE: 'ganchos%20videos-web/'
+  VIDEO_BASE: 'ganchos-videos/'
 };
 
 /* Devolve a URL completa de um vídeo da biblioteca. */
 window.SYNTHATIC_VIDEO_URL = function (name) {
-  var base = window.SYNTHATIC_CONFIG.VIDEO_BASE || 'ganchos%20videos/';
+  var base = window.SYNTHATIC_CONFIG.VIDEO_BASE || 'ganchos-videos/';
   if (base.charAt(base.length - 1) !== '/') base += '/';
   return base + encodeURIComponent(name);
 };

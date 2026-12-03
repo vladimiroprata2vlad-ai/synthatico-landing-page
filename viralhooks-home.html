@@ -1353,6 +1353,7 @@
 <body>
   <!-- ===== PROTEÇÃO DE ROTA — exige sessão Supabase ===== -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="assets/supabase-config.js"></script>
   <script src="assets/auth.js"></script>
   <script>
     (function () {
@@ -1602,7 +1603,7 @@
   // ===== BASE DOS VÍDEOS =====
   function hookUrl(name) {
     if (typeof window.SYNTHATIC_VIDEO_URL === 'function') return window.SYNTHATIC_VIDEO_URL(name);
-    return 'ganchos%20videos/' + encodeURIComponent(name);
+    return 'ganchos-videos/' + encodeURIComponent(name);
   }
 
   // ===== VIDEO DATA =====
@@ -1631,12 +1632,12 @@
     "driver-steers-car-with-locking-pliers.mp4", "duck-heart.mp4", "exhaust-smoke.mp4",
     "Bad-Drop-In.mp4", "Baby-Face.mp4", "Bumpy-Slide.mp4", "Bye-Ribs.mp4",
     "Cage-Flip.mp4", "Chair-Grind.mp4", "Cement-Slide.mp4", "Coaster-Drop.mp4",
-    "Construction-Blast.mp4", "Cop-Slide.mp4", "Crash-Lift.mp4", "Eat-This.mp4",
-    "Gingerbread-Fall.mp4", "Ice-Slide.mp4", "Miss-A-Sound.mp4", "Motor-Tree.mp4",
-    "Motorcycle-Crash.mp4", "Reverse-Kicker.mp4", "Speed-Packing.mp4", "Soccer-Stand.mp4",
-    "Softball-Scream.mp4", "Snake-Bite.mp4", "Squat-Fail.mp4", "Sweet-Shoes.mp4",
+    "Construction-Blast.mp4", "Crash-Lift.mp4", "Eat-This.mp4",
+    "Ice-Slide.mp4", "Miss-A-Sound.mp4", "Motor-Tree.mp4",
+    "motorcycle-crash.mp4", "Reverse-Kicker.mp4", "speed-packing.mp4", "Soccer-Stand.mp4",
+    "softball-scream.mp4", "Snake-Bite.mp4", "Squat-Fail.mp4", "sweet-shoes.mp4",
     "Tony-Hawk.mp4", "Trail-Flipper.mp4", "Wall-Climb.mp4", "Warrior-Flip.mp4",
-    "Wire-Pop.mp4", "Shoe-Laces.mp4"
+    "Wire-Pop.mp4", "shoe-laces.mp4"
   ];
 
   // ===== TOAST =====

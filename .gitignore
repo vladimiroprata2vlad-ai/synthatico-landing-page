@@ -11,7 +11,6 @@ db.json
 .db.json
 hooks_videos/
 
-# Vídeos originais (devem ser substituídos por versões otimizadas/URLs)
+# Vídeos originais em alta (ficam fora do Git; o site usa ganchos-videos/)
 ganchos videos/
-ganchos videos-web/
 influrat-ORIGINAL-backup.mp4
