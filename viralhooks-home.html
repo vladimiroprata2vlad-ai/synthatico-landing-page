@@ -240,6 +240,33 @@
       border-color: var(--border-2);
     }
 
+    /* Botão de entrar/sair — sempre visível, também no telemóvel */
+    .nav .nav__login {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #052e21;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background var(--transition), opacity var(--transition);
+    }
+
+    .nav .nav__login:hover {
+      background: var(--accent-2);
+      border-color: var(--accent-2);
+      color: #052e21;
+      opacity: 1;
+    }
+
+    .nav .nav__login:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
     /* ===== CONTAINER PRINCIPAL ===== */
     .container {
       max-width: 1440px;
@@ -1365,15 +1392,17 @@
          serve para o botão do topo mostrar Entrar ou Sair. */
       window.SYNTHATIC_LOGGED_IN = false;
 
-      if (!auth) return;
+      if (auth) {
+        auth.onAuthStateChange(function (event, session) {
+          window.SYNTHATIC_LOGGED_IN = !!session;
+          document.dispatchEvent(new CustomEvent("synthatic:auth", {
+            detail: { loggedIn: !!session }
+          }));
+        });
+      }
 
-      auth.onAuthStateChange(function (event, session) {
-        window.SYNTHATIC_LOGGED_IN = !!session;
-        document.dispatchEvent(new CustomEvent("synthatic:auth", {
-          detail: { loggedIn: !!session }
-        }));
-      });
-
+      /* O botão funciona mesmo que o Supabase não chegue a carregar: sem
+         sessão vai para o login, com sessão termina a sessão. */
       document.addEventListener("DOMContentLoaded", function () {
         var logoutBtn = document.getElementById("logoutBtn");
         if (!logoutBtn) return;
@@ -1382,17 +1411,20 @@
           if (window.SYNTHATIC_LOGGED_IN) {
             logoutBtn.textContent = "Sair";
             logoutBtn.title = "Sair da conta";
+            logoutBtn.setAttribute("aria-label", "Sair da conta");
             logoutBtn.disabled = false;
           } else {
             logoutBtn.textContent = "Entrar";
             logoutBtn.title = "Entrar na conta";
+            logoutBtn.setAttribute("aria-label", "Entrar na conta");
+            logoutBtn.disabled = false;
           }
         }
         syncAuthButton();
         document.addEventListener("synthatic:auth", syncAuthButton);
 
         logoutBtn.addEventListener("click", function () {
-          if (!window.SYNTHATIC_LOGGED_IN) {
+          if (!window.SYNTHATIC_LOGGED_IN || !auth) {
             window.location.href = "login.html";
             return;
           }
@@ -1414,7 +1446,7 @@
         <span class="brand__name">Synthatic <span>Ganchos</span></span>
       </a>
       <nav class="nav" aria-label="Navegação">
-        <button type="button" id="logoutBtn" title="Sair da conta">Sair</button>
+        <button type="button" id="logoutBtn" class="nav__login" title="Entrar na conta" aria-label="Entrar na conta">Entrar</button>
         <a class="btn" href="https://chat.whatsapp.com/HVQovxDlIGO2VM1wD26Krh" target="_blank" rel="noopener">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 5.45V8.55L15.5 13H8.5V5.55L12 10h3.5Z"/></svg>
           WhatsApp
