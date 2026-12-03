@@ -264,6 +264,10 @@ self.onmessage = async ({ data: { id, type, data: _data }, }) => {
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
           Biblioteca
         </a>
+        <button type="button" id="topAddFileBtn" class="inline-flex h-8 items-center gap-1.5 rounded-[5px] border border-white/15 px-2.5 text-[11px] font-medium uppercase tracking-[0.12em] text-white/65 transition hover:border-white/30 hover:bg-white/5 hover:text-white">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" x2="12" y1="3" y2="15"></line></svg>
+          Adicionar ficheiro
+        </button>
       </div>
     </div>
   </header>
@@ -305,7 +309,10 @@ self.onmessage = async ({ data: { id, type, data: _data }, }) => {
             <span class="grid h-5 w-5 place-items-center rounded-[4px] bg-zinc-900 font-mono text-[9px] font-bold leading-none text-white">1</span>
             <h2 class="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-600">Gancho</h2>
           </div>
-          <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-zinc-400">Base</span>
+          <button type="button" id="hookAddFileBtn" class="inline-flex h-7 items-center gap-1 rounded border border-zinc-200 bg-zinc-100 px-2 text-[10px] font-medium uppercase tracking-[0.1em] text-zinc-500 transition hover:border-zinc-300 hover:bg-white hover:text-zinc-700">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" x2="12" y1="3" y2="15"></line></svg>
+            Adicionar ficheiro
+          </button>
         </div>
         <div class="flex gap-0.5 border-b border-zinc-200 bg-zinc-50 p-1" role="group" aria-label="Origem do gancho">
           <button type="button" data-active="true" class="tab">Biblioteca</button>
@@ -318,6 +325,7 @@ self.onmessage = async ({ data: { id, type, data: _data }, }) => {
               <button type="button" class="relative h-full w-full cursor-default" aria-expanded="false" aria-label="Abrir ajustes do gancho">
                 <video id="hookVideo" poster="" muted loop playsinline preload="metadata" class="pointer-events-none h-full w-full bg-black object-contain"></video>
               </button>
+              <input id="hookFileInput" type="file" accept="video/*" class="sr-only">
             </div>
           </div>
         </div>
@@ -426,7 +434,6 @@ self.onmessage = async ({ data: { id, type, data: _data }, }) => {
     </div>
   </div>
 
-    <script src="assets/supabase-config.js"></script>
     <script type="module">
     // Base dos vídeos: vem de assets/supabase-config.js (R2 em produção).
     function hookUrl(name) {
@@ -458,13 +465,14 @@ self.onmessage = async ({ data: { id, type, data: _data }, }) => {
     const hookVideo = document.getElementById('hookVideo');
     let resultVideo = document.getElementById('resultVideo');
     const hookSrc = hook ? hookUrl(hook) : '';
-    if(hook){
+          if(hook){
       hookVideo.src = hookSrc;
       hookVideo.muted = true; hookVideo.loop = true; hookVideo.playsInline = true; hookVideo.autoplay = true; hookVideo.playbackRate = 1.5;
       hookVideo.addEventListener('loadedmetadata', function(){ try{ hookVideo.playbackRate=1.5; }catch(e){} hookVideo.play().catch(function(){}); });
       hookVideo.play().catch(function(){})
       updateResultPreview();
     }
+
     const fileInput = document.getElementById('fileInput');
     const exportBtn = document.getElementById('exportBtn');
     const animBar = document.getElementById('animBar');
@@ -681,9 +689,11 @@ self.onmessage = async ({ data: { id, type, data: _data }, }) => {
       onProgress(5, 'Carregando ferramentas de vídeo…');
       await ffmpeg.deleteFile('hook.mp4').catch(function(){});
       await ffmpeg.deleteFile('clip.mp4').catch(function(){});
-      await ffmpeg.writeFile('hook.mp4', await fetchFile(hookSrc));
+      const hookBuffer = await fetch(hookSrc).then(r => r.arrayBuffer());
+      await ffmpeg.writeFile('hook.mp4', new Uint8Array(hookBuffer));
       onProgress(15, 'Carregando seu clipe…');
-      await ffmpeg.writeFile('clip.mp4', await fetchFile(userVideoFile));
+      const clipBuffer = await fetchFile(userVideoFile);
+      await ffmpeg.writeFile('clip.mp4', new Uint8Array(clipBuffer));
       const hookDur = await getDuration(hookSrc);
       const clipDur = await getDuration(userVideoUrl);
       const hookEdit = {trimStart:0, trimEnd:null, crop:'fit', volume:1};
@@ -719,51 +729,24 @@ self.onmessage = async ({ data: { id, type, data: _data }, }) => {
       if(lastBlobUrl) return lastBlobUrl;
       if(isRendering) return null;
       if(!userVideoFile){ alert('Envie seu vídeo primeiro.'); return null; }
-      if(!hook){ alert('Nenhum gancho selecionado.'); return null; }
+      if(!hook && !hookSrc){ alert('Nenhum gancho selecionado.'); return null; }
       isRendering = true;
       exportBtn.disabled = true;
       const p = document.getElementById('statusText');
       if(p) p.textContent = 'Renderizando…';
       if(animBar){ animBar.classList.add('running'); animBar.style.width = '0%'; }
       try {
-        const blob = await convertAll(function(pct, label){ setProgress(pct, label); });
+        let blob;
+        if(location.protocol === 'file:'){
+          blob = await convertCanvas(function(pct, label){ setProgress(pct, label); });
+        } else {
+          blob = await convertAll(function(pct, label){ setProgress(pct, label); });
+        }
         if(lastBlobUrl){ URL.revokeObjectURL(lastBlobUrl); }
         lastBlob = blob;
         lastBlobUrl = URL.createObjectURL(blob);
-        // show combined video in result with play button
-        const _oldRV = resultVideo;
-        const _newRV = _oldRV.cloneNode(true);
-        if (_oldRV.parentNode) _oldRV.parentNode.replaceChild(_newRV, _oldRV);
-        resultVideo = _newRV;
         resultVideo.src = lastBlobUrl;
-        resultVideo.loop = true;
-        resultVideo.muted = true;
-        resultVideo.controls = true;
-        resultVideo.autoplay = true;
-        resultVideo.playsInline = true;
-        resultVideo.preload = 'metadata';
-        resultVideo.className = 'h-full w-full object-cover';
-        resultVideo.style.pointerEvents = 'auto';
-        const playArea = document.getElementById('resultPlayArea');
-        const playBtn = document.getElementById('resultPlayBtn');
-        resultVideo.onerror = function(){
-          console.error('result video error', resultVideo.error);
-          resultVideo.controls = true;
-          resultVideo.style.pointerEvents = 'auto';
-          if (playBtn) playBtn.style.display = 'none';
-          if (renderStatus) renderStatus.textContent = 'Não foi possível reproduzir a prévia aqui. Use os controles do vídeo.';
-        };
-        resultVideo.onplay = function(){ if (playBtn) playBtn.style.display = 'none'; };
-        resultVideo.onpause = function(){ if (playBtn) playBtn.style.display = 'flex'; };
-        resultVideo.onended = function(){ if (playBtn) playBtn.style.display = 'flex'; };
-        if (playArea) {
-          playArea.onclick = function(){
-            if (resultVideo.paused) { resultVideo.play().catch(function(e){ console.warn(e); }); }
-            else { resultVideo.pause(); }
-          };
-        }
         resultVideo.load();
-        resultVideo.play().catch(function(e){ console.warn('autoplay blocked', e); });
         if(animBar){ animBar.classList.remove('running'); animBar.style.width = '100%'; }
         if(renderStatus) renderStatus.textContent = 'Prévia pronta. Use os controles do vídeo para reproduzir. Exporte para baixar.';
         if(p) p.textContent = 'Prévia pronta.';
@@ -785,14 +768,15 @@ self.onmessage = async ({ data: { id, type, data: _data }, }) => {
     }
 
     function buildPlaylist(){
-      const hookSrc = hook ? hookUrl(hook) : '';
       const sources = [];
-      if (order === 'hook-first') {
-        if (hookSrc) sources.push(hookSrc);
-        if (userVideoUrl) sources.push(userVideoUrl);
-      } else {
-        if (userVideoUrl) sources.push(userVideoUrl);
-        if (hookSrc) sources.push(hookSrc);
+      if (hookSrc) {
+        if (order === 'hook-first') {
+          sources.push(hookSrc);
+          if (userVideoUrl) sources.push(userVideoUrl);
+        } else {
+          if (userVideoUrl) sources.push(userVideoUrl);
+          sources.push(hookSrc);
+        }
       }
       return sources;
     }
@@ -810,6 +794,7 @@ self.onmessage = async ({ data: { id, type, data: _data }, }) => {
       resultVideo.autoplay = true;
       resultVideo.controls = true;
       resultVideo.preload = 'metadata';
+      resultVideo.onended = null;
       resultVideo.onended = function(){
         playlistIndex++;
         if (playlistIndex < playlist.length) {
@@ -831,7 +816,7 @@ self.onmessage = async ({ data: { id, type, data: _data }, }) => {
 
     async function exportVideo(){
       if(!userVideoFile){ alert('Envie seu vídeo primeiro.'); return; }
-      if(!hook){ alert('Nenhum gancho selecionado.'); return; }
+      if(!hook && !hookSrc){ alert('Nenhum gancho selecionado.'); return; }
       const url = await ensureRendered();
       if(!url || !lastBlob) return;
       const a = document.createElement('a');
@@ -843,283 +828,39 @@ self.onmessage = async ({ data: { id, type, data: _data }, }) => {
     }
 
     exportBtn.addEventListener('click', exportVideo);
+    const topAddFileBtn = document.getElementById('topAddFileBtn');
+    if (topAddFileBtn && fileInput) {
+      topAddFileBtn.addEventListener('click', function(){ fileInput.click(); });
+    }
+    const hookAddFileBtn = document.getElementById('hookAddFileBtn');
+    const hookFileInput = document.getElementById('hookFileInput');
+    if (hookAddFileBtn && hookFileInput) {
+      hookAddFileBtn.addEventListener('click', function(){ hookFileInput.click(); });
+      hookFileInput.addEventListener('change', function(e){
+        const f = e.target.files && e.target.files[0];
+        if(!f) return;
+        const url = URL.createObjectURL(f);
+        if(hookVideo){
+          hookVideo.src = url;
+          hookVideo.muted = true;
+          hookVideo.loop = true;
+          hookVideo.playsInline = true;
+          hookVideo.autoplay = true;
+          hookVideo.playbackRate = 1.5;
+          hookVideo.addEventListener('loadedmetadata', function(){
+            try{ hookVideo.playbackRate = 1.5; }catch(err){}
+            hookVideo.play().catch(function(){});
+          });
+          hookVideo.play().catch(function(){});
+        }
+        hookSrc = url;
+        updateResultPreview();
+        const p = document.getElementById('statusText');
+        if(p) p.textContent = 'Gancho enviado. Pronto para combinar.';
+        if(renderStatus) renderStatus.textContent = 'Gancho carregado do ficheiro.';
+      });
+    }
     addTools();
-
-    // ===== ACCOUNTS (Supabase) =====
-    const AUTH_KEY = 'synthatic_editor_user';
-    const DEFAULT_EMAIL = 'standard@teste.com';
-    const DEMO_EMAIL = 'demo@example.com';
-
-    function readSession() {
-      try {
-        const raw = localStorage.getItem(AUTH_KEY);
-        if (!raw) return null;
-        return JSON.parse(raw);
-      } catch (e) { return null; }
-    }
-
-    function writeSession(user) {
-      try { localStorage.setItem(AUTH_KEY, JSON.stringify(user)); } catch (e) {}
-    }
-
-    function clearSession() {
-      try { localStorage.removeItem(AUTH_KEY); } catch (e) {}
-    }
-
-    let authClient = null;
-    function getAuthClient() {
-      if (!authClient) {
-        if (!window.SYNTHATIC_CONFIG || !window.SYNTHATIC_CONFIG.SUPABASE_ANON_KEY) return null;
-        if (typeof window.supabase === 'undefined') return null;
-        authClient = window.supabase.createClient(window.SYNTHATIC_CONFIG.SUPABASE_URL, window.SYNTHATIC_CONFIG.SUPABASE_ANON_KEY, {
-          auth: { persistSession: true, autoRefreshToken: true }
-        });
-      }
-      return authClient;
-    }
-
-    function renderUser() {
-      const session = readSession();
-      if (session) {
-        const user = document.querySelector('#ed-user');
-        if (user) {
-          user.innerHTML = `<span class="ed-user__name">${session.name || session.email.split('@')[0]}</span> <button type="button" class="ed-user__logout">Sair</button>`;
-          user.querySelector('.ed-user__logout').addEventListener('click', () => {
-            clearSession();
-            renderUser();
-            toast('Sessão encerrada.');
-          });
-        }
-      }
-    }
-
-    // placement: before the export button
-    function addTools() {
-      const wrapper = document.getElementById('workspace');
-      if (!wrapper) return;
-      const tools = document.createElement('div');
-      tools.id = 'ed-tools';
-      tools.className = 'mt-4 flex flex-wrap items-center gap-3 border-t border-zinc-200 pt-4';
-      tools.innerHTML = `
-        <div id="ed-user" class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">
-          <span class="ed-user__avatar">S</span>
-          <span class="ed-user__name">Sem conta</span>
-        </div>
-        <button type="button" id="ed-login" class="inline-flex h-9 items-center gap-1.5 rounded-[5px] border border-zinc-300 bg-white px-3 text-[11px] font-medium text-zinc-700 hover:border-zinc-400 hover:text-zinc-900">
-          Entrar
-        </button>
-        <button type="button" id="ed-save" class="inline-flex h-9 items-center gap-1.5 rounded-[5px] border border-zinc-300 bg-white px-3 text-[11px] font-medium text-zinc-700 hover:border-zinc-400 hover:text-zinc-900" disabled>
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M15 3h6v6"/></svg>
-          Salvar
-        </button>
-      `;
-      const saveBtn = tools.querySelector('#ed-save');
-      saveBtn.addEventListener('click', async () => {
-        if (!userVideoFile || !hook) { alert('Envie seu vídeo e escolha um gancho primeiro.'); return; }
-        const email = document.getElementById('auth-email') ? document.getElementById('auth-email').value : '';
-        const password = document.getElementById('auth-password') ? document.getElementById('auth-password').value : '';
-        if (email && password) {
-          submitAuth(email, password, false);
-        }
-        const session = readSession();
-        if (!session) { alert('Entre ou cadastre-se para salvar.'); return; }
-        await saveHookToCloud(session.name || session.email.split('@')[0], hook, userVideoFile);
-      });
-      wrapper.insertBefore(tools, wrapper.querySelector('#exportBtn') ? wrapper.querySelector('#exportBtn').parentNode : null);
-    }
-
-    async function saveHookToCloud(name, hook, file) {
-      const client = getAuthClient();
-      if (!client) {
-        if (!window.SYNTHATIC_CONFIG || !window.SYNTHATIC_CONFIG.SUPABASE_URL || !window.SYNTHATIC_CONFIG.SUPABASE_ANON_KEY) {
-          alert('A autenticação ainda não está ligada. Configure SUPABASE_URL e SUPABASE_ANON_KEY em assets/supabase-config.js.');
-          return;
-        }
-        alert('Biblioteca de ganchos no Supabase ainda não está pronta. O salvo fica localmente por enquanto.');
-        return;
-      }
-      const email = (session && session.email) || (document.getElementById('auth-email') ? document.getElementById('auth-email').value : '');
-      try {
-        const { data, error } = await client.from('hooks').insert({
-          name: file.name || (hook || 'gancho'),
-          email: email,
-          premium: session && session.premium === true,
-          created_at: new Date().toISOString()
-        }).select().single();
-        if (error) throw error;
-        toast('Gancho salvo com sucesso no Supabase.');
-      } catch (err) {
-        console.error(err);
-        alert('Falha ao salvar: ' + (err && err.message ? err.message : err));
-      }
-    }
-
-    // ---- auth modal + form ----
-    const modal = document.createElement('div');
-    modal.id = 'auth-modal';
-    modal.className = 'modal';
-    modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-modal', 'true');
-    modal.setAttribute('aria-labelledby', 'auth-title');
-    modal.setAttribute('aria-describedby', 'auth-desc');
-    modal.style.display = 'none';
-    modal.innerHTML = 
-      `<div class="modal__content" role="document" style="margin:auto; max-width:400px; padding:40px; background:var(--surface); border-radius:12px; color:var(--ink); font-family:inherit; max-height:80vh; overflow-y:auto; transform:scale(0.9); transition:transform .2s ease;">
-        <button class="modal__close" type="button" data-auth-close aria-label="Fechar" style="position:absolute; top:12px; right:12px; width:32px; height:32px; border:none; background:transparent; color:var(--muted); font-size:1.5rem; cursor:pointer;">&times;</button>
-        <h2 id="auth-title" style="margin-top:0; margin-bottom:16px; font-size:1.8rem; font-weight:600; letter-spacing:-.02em;">Entrar</h2>
-        <p id="auth-desc" style="margin-bottom:24px; color:var(--muted); font-size:0.95rem;">Acesse sua conta para salvar seus ganchos.</p>
-        <div style="display:flex; gap:12px; margin-bottom:16px; border-bottom:1px solid var(--line);">
-          <button type="button" id="tab-signin" class="tab active" style="flex:1; padding:10px; border:none; background:transparent; color:var(--muted); font-family:inherit; font-size:0.82rem; cursor:pointer;">Entrar</button>
-          <button type="button" id="tab-signup" class="tab" style="flex:1; padding:10px; border:none; background:transparent; color:var(--muted); font-family:inherit; font-size:0.82rem; cursor:pointer;">Criar conta</button>
-        </div>
-        <form id="auth-form" novalidate style="display:flex; flex-direction:column; gap:14px;">
-          <div id="field-name" style="display:none; gap:8px;">
-            <label style="font-size:0.82rem; font-weight:500; color:var(--ink);" for="auth-name">Nome</label>
-            <input id="auth-name" type="text" autocomplete="name" placeholder="Como quer ser chamado" style="width:100%; padding:11px; border:1px solid var(--line); border-radius:8px; font-family:inherit; font-size:1rem;">
-          </div>
-          <div style="gap:8px;">
-            <label style="font-size:0.82rem; font-weight:500; color:var(--ink);" for="auth-email">E-mail</label>
-            <input id="auth-email" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com" aria-describedby="auth-msg" style="width:100%; padding:11px; border:1px solid var(--line); border-radius:8px; font-family:inherit; font-size:1rem;">
-          </div>
-          <div style="gap:8px;">
-            <label style="font-size:0.82rem; font-weight:500; color:var(--ink);" for="auth-password">Senha</label>
-            <div style="position:relative; display:flex;">
-              <input id="auth-password" type="password" autocomplete="current-password" placeholder="Sua senha" style="width:100%; padding:11px 11px; border:1px solid var(--line); border-radius:8px; font-family:inherit; font-size:1rem;">
-              <button type="button" data-toggle-pass style="position:absolute; right:0; top:0; bottom:0; padding:11px; border:none; background:transparent; color:var(--muted); cursor:pointer; font-size:0.8rem;">Mostrar</button>
-            </div>
-          </div>
-          <p id="auth-msg" role="status" aria-live="polite" style="font-size:0.85rem; color:var(--accent);"></p>
-          <button class="btn btn--accent" id="auth-submit" type="submit" style="width:100%; min-height:40px;">Entrar</button>
-        </form>
-        <p style="font-size:0.82rem; color:var(--muted-2); margin-top:18px; text-align:center;">Sua conta fica no Supabase; a senha é protegida com hash. Sessão aberta até você sair.</p>
-      </div>`;
-    document.body.appendChild(modal);
-
-    // trigger DOMContentLoaded style (already at end) - re-run later
-    function initAuth() {
-      const email = document.getElementById('auth-email');
-      const password = document.getElementById('auth-password');
-      const nameField = document.getElementById('field-name');
-      const nameInput = document.getElementById('auth-name');
-      const tabSignIn = document.getElementById('tab-signin');
-      const tabSignUp = document.getElementById('tab-signup');
-      const msg = document.getElementById('auth-msg');
-      const submitBtn = document.getElementById('auth-submit');
-      let mode = 'signin';
-
-      function setMode(next) {
-        mode = next;
-        const isSignUp = mode === 'signup';
-        if (tabSignIn) { tabSignIn.classList.toggle('active', !isSignUp); tabSignIn.setAttribute('aria-pressed', String(!isSignUp)); }
-        if (tabSignUp) { tabSignUp.classList.toggle('active', isSignUp); tabSignUp.setAttribute('aria-pressed', String(isSignUp)); }
-        if (nameField) nameField.style.display = isSignUp ? 'flex' : 'none';
-        if (nameInput) nameInput.hidden = !isSignUp;
-        if (password) { password.type = isSignUp ? 'text' : 'password'; password.autocomplete = isSignUp ? 'new-password' : 'current-password'; }
-        if (submitBtn) submitBtn.textContent = isSignUp ? 'Criar conta' : 'Entrar';
-      }
-
-      function setMsg(text, tone) {
-        if (!msg) return;
-        msg.textContent = text || '';
-        msg.dataset.tone = tone || '';
-        msg.style.color = tone === 'error' ? 'var(--accent)' : (tone ? 'var(--muted)' : '');
-        if (tone === 'error') msg.style.color = 'var(--accent)';
-      }
-
-      if (tabSignIn) tabSignIn.addEventListener('click', () => setMode('signin'));
-      if (tabSignUp) tabSignUp.addEventListener('click', () => setMode('signup'));
-
-      if (password) {
-        const toggle = document.querySelector('[data-toggle-pass]');
-        if (toggle) {
-          toggle.addEventListener('click', () => {
-            const show = password.type === 'text';
-            password.type = show ? 'password' : 'text';
-            toggle.textContent = show ? 'Ocultar' : 'Mostrar';
-          });
-        }
-      }
-
-      const form = document.getElementById('auth-form');
-      if (form) {
-        form.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const emailVal = (email ? email.value : '').trim().toLowerCase();
-          const passwordVal = password ? password.value : '';
-          if (!EMAIL_RE.test(emailVal)) { setMsg('Digite um e-mail válido.', 'error'); email.focus(); return; }
-          if (mode === 'signup' && !passwordVal) { setMsg('Digite uma senha.', 'error'); password.focus(); return; }
-          if (mode === 'signup' && passwordVal.length < 6) { setMsg('A senha precisa ter pelo menos 6 caracteres.', 'error'); password.focus(); return; }
-          submitAuth(emailVal, passwordVal, mode === 'signup');
-        });
-      }
-
-      function EMAIL_RE(t) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t || ''); }
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('[data-auth-close]').forEach(function (btn) { btn.addEventListener('click', closeAuth); });
-      document.addEventListener('click', function (e) {
-        const el = document.getElementById('auth-modal');
-        if (el && el.classList.contains('is-open') && !el.contains(e.target)) { closeAuth(); }
-      });
-      renderUser();
-      const loginBtn = document.getElementById('ed-login');
-      if (loginBtn) loginBtn.addEventListener('click', () => {
-        const m = document.getElementById('auth-modal');
-        m.style.display = 'block';
-        document.body.style.overflow = 'hidden';
-        const email = document.getElementById('auth-email');
-        if (email) { email.focus(); email.value = ''; }
-      });
-      initAuth();
-    });
-
-    function closeAuth() {
-      const m = document.getElementById('auth-modal');
-      if (m) {
-        m.style.display = 'none';
-        document.body.style.overflow = '';
-      }
-    }
-
-    function submitAuth(email, password, isSignUp) {
-      const client = getAuthClient();
-      if (!client) {
-        const session = { id: 'local', email, name: email ? email.split('@')[0] : 'Conta', premium: isSignUp || email === DEMO_EMAIL || email === DEFAULT_EMAIL };
-        writeSession(session);
-        renderUser();
-        closeAuth();
-        const pending = document.getElementById('pendingHook');
-        if (pending) { pending.textContent = 'Salvo com a sua conta.'; }
-        return;
-      }
-      setAuthBusy(true);
-      const form = document.getElementById('auth-form');
-      const msg = document.getElementById('auth-msg');
-      msg.textContent = '';
-      client.auth.signInWithPassword({ email, password })
-        .then(async (res) => {
-          const user = res.data?.user;
-          if (!user) throw new Error('Usuário não encontrado.');
-          const meta = user.user_metadata || {};
-          writeSession({ id: user.id, email: user.email, name: meta.name || (email ? email.split('@')[0] : 'Conta'), premium: meta.premium === true });
-          renderUser();
-          closeAuth();
-          toast('Entraste com sucesso.');
-        })
-        .catch((err) => {
-          const message = (err && err.message) || '';
-          if (/invalid credentials/i.test(message)) msg.textContent = 'E-mail ou senha incorretos.';
-          else if (/email not confirmed/i.test(message)) msg.textContent = 'Confirme seu e-mail antes de entrar.';
-          else msg.textContent = 'Não foi possível entrar. Tente de novo.';
-          setAuthBusy(false);
-        });
-    }
-
-    function setAuthBusy(busy) {
-      const submit = document.getElementById('auth-submit');
-      if (submit) { submit.disabled = busy; submit.textContent = busy ? 'Entrando…' : 'Entrar'; }
-    }
   </script>
 </body>
 </html>

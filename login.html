@@ -4,169 +4,214 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Entrar · Synthatic IA</title>
-  <meta name="description" content="Entrar ou registar na Synthatic IA.">
+  <meta name="description" content="Entrar ou criar conta na Synthatic IA.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root{
-      --bg:#0b0e14;
-      --panel:#141a24;
-      --panel-2:#1b2331;
-      --line:#2a3344;
-      --text:#e7ecf5;
-      --muted:#9aa6bd;
-      --accent:#4f8cff;
-      --accent-2:#6ba0ff;
-      --danger:#ff6b6b;
-      --ok:#36d6a3;
-      --radius:14px;
+      /* Identidade Synthatic — verde esmeralda sobre papel claro */
+      --paper:#f4f5f2;
+      --paper-2:#eef0eb;
+      --card:#ffffff;
+      --ink:#14181a;
+      --ink-soft:#3c4348;
+      --muted:#727b78;
+      --muted-2:#9aa39f;
+      --line:#e3e7e2;
+      --line-strong:#cfd6d0;
+      --brand:#047857;
+      --brand-deep:#045c45;
+      --brand-light:#10b981;
+      --brand-soft:#e8f4ef;
+      --danger:#c0392b;
+      --ok:#047857;
+      --radius:18px;
+      --radius-sm:11px;
+      --shadow:0 1px 2px rgba(16,24,20,.05), 0 24px 60px -28px rgba(16,40,30,.35);
     }
     *{box-sizing:border-box}
     html,body{margin:0;padding:0}
     body{
-      font-family:"Inter",system-ui,Arial,sans-serif;
-      background:var(--bg);
-      color:var(--text);
+      font-family:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+      background:var(--paper);
+      color:var(--ink);
       min-height:100vh;
       display:flex;
       align-items:center;
       justify-content:center;
-      padding:24px;
+      padding:28px 20px;
+      -webkit-font-smoothing:antialiased;
+      position:relative;
+      overflow-x:hidden;
     }
-    .logo{
-      display:flex;
-      align-items:center;
-      gap:10px;
-      margin:0 0 28px;
+    /* Fundo: brilho esmeralda + malha fina, estilo estúdio */
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:
+        radial-gradient(760px 420px at 50% -10%, rgba(16,185,129,.16), transparent 70%),
+        radial-gradient(620px 380px at 110% 110%, rgba(4,120,87,.10), transparent 70%),
+        linear-gradient(var(--paper),var(--paper-2));
+      z-index:0;
+      pointer-events:none;
     }
-    .logo__mark{
-      width:38px;height:38px;
-      background:linear-gradient(135deg,var(--accent),var(--accent-2));
-      border-radius:10px;
-      display:grid;place-items:center;
-      color:#fff;
+    body::after{
+      content:"";
+      position:fixed;
+      inset:0;
+      background-image:
+        linear-gradient(to right, rgba(20,24,26,.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20,24,26,.045) 1px, transparent 1px);
+      background-size:56px 56px;
+      mask-image:radial-gradient(circle at 50% 40%, #000 0%, transparent 78%);
+      -webkit-mask-image:radial-gradient(circle at 50% 40%, #000 0%, transparent 78%);
+      z-index:0;
+      pointer-events:none;
     }
-    .logo__mark svg{width:22px;height:22px}
-    .logo__name{
-      font-weight:700;
-      font-size:1.15rem;
-      letter-spacing:.2px;
-    }
-    .card{
+
+    .modal{
+      position:relative;
+      z-index:1;
       width:100%;
-      max-width:420px;
-      background:var(--panel);
+      max-width:430px;
+      background:var(--card);
       border:1px solid var(--line);
       border-radius:var(--radius);
-      padding:28px 26px 30px;
-      box-shadow:0 20px 60px rgba(0,0,0,.35);
+      box-shadow:var(--shadow);
+      padding:26px 26px 24px;
+      animation:rise .28s ease-out both;
     }
-    .card__title{
-      margin:0 0 4px;
-      font-size:1.4rem;
-      font-weight:700;
+    @keyframes rise{
+      from{opacity:0;transform:translateY(10px) scale(.99)}
+      to{opacity:1;transform:none}
     }
-    .card__sub{
-      margin:0 0 22px;
-      color:var(--muted);
-      font-size:.92rem;
-      line-height:1.5;
-    }
-    .mode{
-      display:flex;
-      background:var(--panel-2);
-      border:1px solid var(--line);
-      border-radius:10px;
-      padding:4px;
-      margin-bottom:20px;
-    }
-    .mode__opt{
-      flex:1;
-      text-align:center;
-      padding:9px 6px;
-      border-radius:8px;
-      cursor:pointer;
-      font-size:.9rem;
-      font-weight:500;
-      color:var(--muted);
-      transition:background .15s,color .15s;
-      user-select:none;
-    }
-    .mode__opt[aria-pressed="true"]{
-      background:#243046;
-      color:var(--text);
-    }
-    .session-row{
+
+    .modal__head{
       display:flex;
       align-items:center;
       justify-content:space-between;
       gap:12px;
+      margin-bottom:20px;
     }
-    .session-name{
-      font-size:.85rem;
+    .brand{
+      display:inline-flex;
+      align-items:center;
+      gap:9px;
+      text-decoration:none;
+      color:var(--ink);
+    }
+    .brand__mark{
+      width:30px;height:30px;
+      display:grid;place-items:center;
+      border-radius:9px;
+      background:linear-gradient(150deg,var(--brand-light),var(--brand));
+      color:#fff;
+      box-shadow:0 6px 14px -8px rgba(4,120,87,.9);
+    }
+    .brand__mark svg{width:17px;height:17px}
+    .brand__name{
+      font-size:.95rem;
+      font-weight:650;
+      letter-spacing:-.01em;
+    }
+    .close{
+      width:32px;height:32px;
+      display:grid;place-items:center;
+      border:1px solid transparent;
+      border-radius:9px;
+      background:transparent;
+      color:var(--muted);
+      cursor:pointer;
+      transition:background .15s,color .15s,border-color .15s;
+    }
+    .close:hover{background:var(--paper-2);color:var(--ink);border-color:var(--line)}
+    .close svg{width:16px;height:16px}
+
+    .modal__title{
+      margin:0 0 5px;
+      font-size:1.32rem;
+      font-weight:700;
+      letter-spacing:-.02em;
+    }
+    .modal__sub{
+      margin:0 0 20px;
+      font-size:.89rem;
+      line-height:1.5;
       color:var(--muted);
     }
-    .btn--danger{
-      background:transparent;
-      color:var(--danger);
-      border:1px solid var(--danger);
-      border-radius:var(--radius);
-      padding:8px 16px;
-      font-size:.85rem;
-      font-weight:600;
+
+    /* ---------- Botões sociais ---------- */
+    .socials{display:grid;gap:9px}
+    .social{
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      width:100%;
+      padding:11px 14px;
+      background:#fff;
+      border:1px solid var(--line-strong);
+      border-radius:var(--radius-sm);
+      font-family:inherit;
+      font-size:.9rem;
+      font-weight:550;
+      color:var(--ink);
       cursor:pointer;
-      transition:background .15s,color .15s;
+      transition:background .15s,border-color .15s,transform .06s;
     }
-    .btn--danger:hover{
-      background:var(--danger);
-      color:#fff;
+    .social:hover{background:#fbfcfb;border-color:#b9c2bb}
+    .social:active{transform:scale(.992)}
+    .social:disabled{opacity:.6;cursor:not-allowed}
+    .social svg{width:17px;height:17px;flex:none}
+
+    /* ---------- Divisor ---------- */
+    .divider{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin:17px 0;
+      color:var(--muted-2);
+      font-size:.76rem;
+      text-transform:lowercase;
     }
-    .field{
-      margin-bottom:14px;
+    .divider::before,.divider::after{
+      content:"";
+      flex:1;
+      height:1px;
+      background:var(--line);
     }
+
+    /* ---------- Campos ---------- */
+    .field{margin-bottom:12px}
     .field label{
       display:block;
-      font-size:.82rem;
-      color:var(--muted);
+      font-size:.79rem;
+      font-weight:550;
+      color:var(--ink-soft);
       margin-bottom:6px;
-      font-weight:500;
     }
     .field input{
       width:100%;
-      background:var(--panel-2);
-      border:1px solid var(--line);
-      border-radius:10px;
-      padding:11px 12px;
-      color:var(--text);
-      font-size:.92rem;
+      padding:11px 13px;
+      background:#fff;
+      border:1px solid var(--line-strong);
+      border-radius:var(--radius-sm);
       font-family:inherit;
+      font-size:.92rem;
+      color:var(--ink);
       outline:none;
-      transition:border-color .15s,background .15s;
+      transition:border-color .15s,box-shadow .15s;
     }
-    .field input::placeholder{color:#6b7790}
+    .field input::placeholder{color:var(--muted-2)}
     .field input:focus{
-      border-color:var(--accent);
-      background:#10161f;
+      border-color:var(--brand);
+      box-shadow:0 0 0 3px rgba(4,120,87,.12);
     }
-    .row{
-      display:flex;
-      gap:10px;
-      align-items:center;
-      margin:16px 0 4px;
-    }
-    .checkbox{
-      display:inline-flex;
-      align-items:center;
-      gap:7px;
-      font-size:.82rem;
-      color:var(--muted);
-      cursor:pointer;
-    }
-    .checkbox input{
-      accent-color:var(--accent);
-      width:15px;height:15px;
-    }
+
     .btn{
       display:inline-flex;
       align-items:center;
@@ -175,465 +220,698 @@
       width:100%;
       padding:12px 14px;
       border:none;
-      border-radius:10px;
-      font-weight:600;
-      font-size:.95rem;
-      font-family:inherit;
-      cursor:pointer;
+      border-radius:var(--radius-sm);
+      background:var(--brand);
       color:#fff;
-      background:linear-gradient(135deg,var(--accent),var(--accent-2));
-      transition:opacity .15s,transform .05s;
+      font-family:inherit;
+      font-size:.92rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:background .15s,transform .06s,opacity .15s;
+      box-shadow:0 10px 22px -16px rgba(4,120,87,.9);
     }
-    .btn:hover{opacity:.92}
-    .btn:active{transform:scale(.985)}
-    .btn:disabled{
-      opacity:.55;
-      cursor:not-allowed;
-    }
-    .btn--ghost{
+    .btn:hover{background:var(--brand-deep)}
+    .btn:active{transform:scale(.992)}
+    .btn:disabled{opacity:.62;cursor:not-allowed}
+    .btn--quiet{
       background:transparent;
-      color:var(--muted);
-      border:1px solid var(--line);
+      color:var(--ink-soft);
+      border:1px solid var(--line-strong);
+      box-shadow:none;
     }
-    .btn--ghost:hover{color:var(--text);border-color:#3a4558}
-    .foot{
-      margin-top:22px;
-      text-align:center;
-      font-size:.85rem;
-      color:var(--muted);
+    .btn--quiet:hover{background:var(--paper-2);color:var(--ink)}
+
+    /* ---------- Linha do e-mail escolhido ---------- */
+    .email-chip{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:8px 8px 8px 12px;
+      margin-bottom:14px;
+      background:var(--brand-soft);
+      border:1px solid rgba(4,120,87,.16);
+      border-radius:999px;
+      font-size:.82rem;
+      color:var(--brand-deep);
     }
-    .foot a{
-      color:var(--accent-2);
-      text-decoration:none;
-      font-weight:500;
+    .email-chip span{
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
     }
-    .foot a:hover{text-decoration:underline}
+    .email-chip button{
+      flex:none;
+      border:none;
+      background:#fff;
+      color:var(--brand-deep);
+      font:inherit;
+      font-size:.76rem;
+      font-weight:600;
+      padding:4px 10px;
+      border-radius:999px;
+      cursor:pointer;
+    }
+    .email-chip button:hover{background:var(--brand);color:#fff}
+
+    /* ---------- Texto auxiliar ---------- */
     .msg{
-      margin-top:14px;
-      font-size:.85rem;
-      min-height:18px;
+      margin-top:11px;
+      font-size:.82rem;
+      line-height:1.45;
+      min-height:0;
     }
+    .msg:empty{display:none}
     .msg--ok{color:var(--ok)}
     .msg--err{color:var(--danger)}
-    .link-row{
+
+    .links{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
       margin-top:14px;
-      text-align:right;
-      font-size:.82rem;
+      font-size:.81rem;
       color:var(--muted);
+      flex-wrap:wrap;
     }
-    .link-row button{
-      background:none;border:none;color:var(--accent-2);
-      font:inherit;font-size:inherit;cursor:pointer;text-decoration:underline;
+    .links button{
+      border:none;
+      background:none;
       padding:0;
+      font:inherit;
+      font-size:inherit;
+      color:var(--brand);
+      font-weight:550;
+      cursor:pointer;
     }
+    .links button:hover{text-decoration:underline}
+    .links button:disabled{opacity:.55;cursor:not-allowed;text-decoration:none}
+
     .back{
       display:inline-flex;
       align-items:center;
       gap:6px;
-      margin-bottom:14px;
-      font-size:.85rem;
+      margin:0 0 12px;
+      padding:0;
+      border:none;
+      background:none;
+      font:inherit;
+      font-size:.81rem;
       color:var(--muted);
       cursor:pointer;
-      background:none;border:none;font:inherit;
     }
-    .back:hover{color:var(--text)}
-    .divider{
-      display:flex;
-      align-items:center;
-      gap:10px;
-      color:var(--muted);
-      font-size:.78rem;
-      margin:18px 0 6px;
+    .back:hover{color:var(--ink)}
+    .back svg{width:13px;height:13px}
+
+    .terms{
+      margin:20px 0 0;
+      padding-top:16px;
+      border-top:1px solid var(--line);
+      font-size:.74rem;
+      line-height:1.55;
+      color:var(--muted-2);
+      text-align:center;
     }
-    .divider::before,.divider::after{
-      content:"";
-      flex:1;
-      height:1px;
-      background:var(--line);
+    .terms a{color:var(--ink-soft);text-decoration:underline;text-underline-offset:2px}
+    .terms a:hover{color:var(--brand)}
+
+    .spinner{
+      width:14px;height:14px;
+      border-radius:50%;
+      border:2px solid rgba(255,255,255,.35);
+      border-top-color:#fff;
+      animation:spin .7s linear infinite;
+      flex:none;
     }
-    *{box-sizing:border-box}
-    html,body{margin:0;padding:0}
-    body{
-      font-family:"Inter",system-ui,Arial,sans-serif;
-      background:var(--bg);
-      color:var(--text);
-    }
+    .social .spinner{border-color:rgba(20,24,26,.2);border-top-color:var(--ink)}
+    @keyframes spin{to{transform:rotate(360deg)}}
     .hidden{display:none!important}
+
+    @media (max-width:430px){
+      body{padding:16px}
+      .modal{padding:22px 18px 20px;border-radius:16px}
+      .modal__title{font-size:1.2rem}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .modal{animation:none}
+    }
   </style>
 </head>
 <body>
-  <div class="logo">
-    <div class="logo__mark" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 12 12 22 2 12"/></svg>
-    </div>
-    <span class="logo__name">Synthatic IA</span>
-  </div>
-
-  <div class="card">
-    <button class="back" id="backToLanding" type="button">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-      Voltar à landing
-    </button>
-
-    <h1 class="card__title">Bem-vindo de volta</h1>
-    <p class="card__sub">Entrar com a conta do estúdio ou criar uma conta para usar os ganchos.</p>
-
-    <div class="mode" role="group" aria-label="Modo">
-      <button class="mode__opt" id="modeLogin" type="button" aria-pressed="true">Entrar</button>
-      <button class="mode__opt" id="modeRegister" type="button" aria-pressed="false">Criar conta</button>
-    </div>
-
-    <!-- ENTRAR -->
-    <form id="loginForm" novalidate>
-      <div class="field">
-        <label for="loginEmail">E-mail</label>
-        <input id="loginEmail" type="email" autocomplete="email" placeholder="voce@exemplo.com" required>
-      </div>
-      <div class="field">
-        <label for="loginPassword">Palavra-passe</label>
-        <input id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••" required>
-      </div>
-      <div class="row">
-        <label class="checkbox">
-          <input id="rememberMe" type="checkbox"> Lembrar-me
-        </label>
-      </div>
-      <button class="btn" id="loginSubmit" type="submit">Entrar</button>
-      <div class="msg" id="loginMsg" aria-live="polite"></div>
-    </form>
-
-    <!-- REGISTAR -->
-    <form id="registerForm" class="hidden" novalidate>
-      <div class="field">
-        <label for="regName">Nome</label>
-        <input id="regName" type="text" autocomplete="name" placeholder="Como te chamas" required>
-      </div>
-      <div class="field">
-        <label for="regEmail">E-mail</label>
-        <input id="regEmail" type="email" autocomplete="email" placeholder="voce@exemplo.com" required>
-      </div>
-      <div class="field">
-        <label for="regPassword">Palavra-passe</label>
-        <input id="regPassword" type="password" autocomplete="new-password" placeholder="Mínimo 6 carateres" minlength="6" required>
-      </div>
-      <div class="field">
-        <label for="regConfirm">Confirmar palavra-passe</label>
-        <input id="regConfirm" type="password" autocomplete="new-password" placeholder="Repete a palavra-passe" required>
-      </div>
-      <button class="btn" id="registerSubmit" type="submit">Criar conta</button>
-      <div class="msg" id="registerMsg" aria-live="polite"></div>
-    </form>
-
-    <div class="link-row">
-      <button type="button" id="toggleModeInline">
-        <span id="toggleModeLabel">Não tens conta? Cria uma</span>
+  <main class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal__head">
+      <a class="brand" href="index.html.html">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M16 3 29 16 16 29 3 16Z"/><path d="M16 9.5 22.5 16 16 22.5 9.5 16Z"/></svg>
+        </span>
+        <span class="brand__name">Synthatic</span>
+      </a>
+      <button class="close" id="closeBtn" type="button" aria-label="Fechar e voltar à página inicial">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
 
-    <div class="divider" aria-hidden="true">ou</div>
-    <a class="btn btn--ghost" href="viralhooks-home.html" id="skipLink">Continuar como visitante</a>
-    <div class="session-row" id="sessionRow" style="display:none; margin-top:20px; padding-top:18px; border-top:1px solid var(--line);">
-      <span class="session-name" id="sessionName"></span>
-      <button class="btn btn--ghost btn--danger" type="button" id="logoutBtn">Sair da conta</button>
-    </div>
-  </div>
+    <h1 class="modal__title" id="modalTitle">Entrar ou criar conta</h1>
+    <p class="modal__sub" id="modalSub">Use uma conta social ou continue com o seu e-mail.</p>
 
-  <p class="foot">
-    A tua conta fica no Supabase. A sessão fica aberta até saíres.
-  </p>
+    <!-- PASSO 1 · escolha do provedor / e-mail -->
+    <section id="stepEmail">
+      <div class="socials">
+        <button class="social" type="button" data-provider="google">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.52 12.27c0-.85-.08-1.67-.22-2.45H12v4.63h6.46a5.53 5.53 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.58-5.17 3.58-8.81Z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.94-2.93l-3.88-3c-1.08.72-2.45 1.15-4.06 1.15-3.13 0-5.78-2.11-6.72-4.96H1.29v3.1A12 12 0 0 0 12 24Z"/>
+            <path fill="#FBBC05" d="M5.28 14.26a7.2 7.2 0 0 1 0-4.52v-3.1H1.29a12 12 0 0 0 0 10.72l3.99-3.1Z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.64l3.99 3.1C6.22 6.86 8.87 4.75 12 4.75Z"/>
+          </svg>
+          <span>Continuar com o Google</span>
+        </button>
+        <button class="social" type="button" data-provider="github">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.5v-1.9c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.29-1.68-1.29-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .26.2.61.8.5A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/>
+          </svg>
+          <span>Continuar com o GitHub</span>
+        </button>
+        <button class="social" type="button" data-provider="apple">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M16.37 12.63c.02 2.62 2.3 3.49 2.33 3.5-.02.06-.36 1.24-1.2 2.45-.72 1.06-1.47 2.11-2.65 2.13-1.16.02-1.53-.69-2.86-.69-1.32 0-1.74.67-2.83.71-1.14.04-2.01-1.13-2.74-2.18-1.49-2.15-2.62-6.08-1.1-8.74.76-1.32 2.11-2.16 3.58-2.18 1.11-.02 2.16.75 2.84.75.68 0 1.95-.92 3.29-.79.56.02 2.13.23 3.14 1.7-.08.05-1.87 1.09-1.85 3.24M14.28 4.6c.61-.74 1.02-1.78.91-2.81-.88.04-1.94.59-2.57 1.33-.57.65-1.05 1.7-.92 2.71.98.08 1.97-.5 2.58-1.23"/>
+          </svg>
+          <span>Continuar com a Apple</span>
+        </button>
+      </div>
 
-  <!-- Supabase Auth -->
+      <div class="divider">ou</div>
+
+      <form id="emailForm" novalidate>
+        <div class="field">
+          <label for="emailInput">Endereço de e-mail</label>
+          <input id="emailInput" type="email" inputmode="email" autocomplete="email" placeholder="voce@exemplo.com" required>
+        </div>
+        <button class="btn" id="emailSubmit" type="submit">Continuar</button>
+        <div class="msg" id="emailMsg" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- PASSO 2 · palavra-passe -->
+    <section id="stepPassword" class="hidden">
+      <button class="back" id="changeEmail" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        Usar outro e-mail
+      </button>
+      <div class="email-chip">
+        <span id="chosenEmail"></span>
+        <button id="chipEdit" type="button">Alterar</button>
+      </div>
+      <form id="passwordForm" novalidate>
+        <div class="field">
+          <label for="passwordInput">Palavra-passe</label>
+          <input id="passwordInput" type="password" autocomplete="current-password" placeholder="••••••••" required>
+        </div>
+        <button class="btn" id="loginSubmit" type="submit">Entrar</button>
+        <div class="msg" id="loginMsg" aria-live="polite"></div>
+      </form>
+      <div class="links">
+        <button id="forgotPassword" type="button">Esqueci minha senha</button>
+        <button id="toRegister" type="button">Criar conta</button>
+      </div>
+    </section>
+
+    <!-- PASSO 3 · criar conta -->
+    <section id="stepRegister" class="hidden">
+      <button class="back" id="backToPassword" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        Voltar
+      </button>
+      <form id="registerForm" novalidate>
+        <div class="field">
+          <label for="regName">Nome</label>
+          <input id="regName" type="text" autocomplete="name" placeholder="Como você se chama" required>
+        </div>
+        <div class="field">
+          <label for="regEmail">Endereço de e-mail</label>
+          <input id="regEmail" type="email" inputmode="email" autocomplete="email" placeholder="voce@exemplo.com" required>
+        </div>
+        <div class="field">
+          <label for="regPassword">Palavra-passe</label>
+          <input id="regPassword" type="password" autocomplete="new-password" placeholder="Mínimo 6 caracteres" minlength="6" required>
+        </div>
+        <div class="field">
+          <label for="regConfirm">Confirmar palavra-passe</label>
+          <input id="regConfirm" type="password" autocomplete="new-password" placeholder="Repita a palavra-passe" required>
+        </div>
+        <button class="btn" id="registerSubmit" type="submit">Criar conta</button>
+        <div class="msg" id="registerMsg" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- PASSO 4 · definir nova senha (link de recuperação) -->
+    <section id="stepRecovery" class="hidden">
+      <form id="recoveryForm" novalidate>
+        <div class="field">
+          <label for="recPassword">Nova palavra-passe</label>
+          <input id="recPassword" type="password" autocomplete="new-password" placeholder="Mínimo 6 caracteres" minlength="6" required>
+        </div>
+        <div class="field">
+          <label for="recConfirm">Confirmar nova palavra-passe</label>
+          <input id="recConfirm" type="password" autocomplete="new-password" placeholder="Repita a nova palavra-passe" required>
+        </div>
+        <button class="btn" id="recoverySubmit" type="submit">Guardar nova palavra-passe</button>
+        <div class="msg" id="recoveryMsg" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <p class="terms">
+      Ao continuar, você concorda com nossos
+      <a href="index.html.html" target="_self">Termos de Serviço</a> e
+      <a href="index.html.html" target="_self">Política de Privacidade</a>
+    </p>
+  </main>
+
+  <!-- CONFIGURAÇÃO: edite SUPABASE_URL e SUPABASE_ANON_KEY no topo de assets/auth.js -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-  <script src="assets/supabase-config.js"></script>
+  <script src="assets/auth.js"></script>
 
   <script>
-    (function(){
+    (function () {
       "use strict";
-      var AUTH_KEY = "synthatic_ia_user";
 
-      var loginForm = document.getElementById("loginForm");
-      var registerForm = document.getElementById("registerForm");
-      var loginMsg = document.getElementById("loginMsg");
-      var registerMsg = document.getElementById("registerMsg");
-      var modeLogin = document.getElementById("modeLogin");
-      var modeRegister = document.getElementById("modeRegister");
-      var toggleLabel = document.getElementById("toggleModeLabel");
-      var toggleInline = document.getElementById("toggleModeInline");
-      var skipLink = document.getElementById("skipLink");
+      var auth = window.SynthaticAuth;
+      var INTERNAL_PAGE = (auth && auth.config && auth.config.INTERNAL_PAGE) || "viralhooks-home.html";
+      var LANDING_PAGE = "index.html.html";
 
-      function $(id){ return document.getElementById(id); }
-      function show(el){ el.classList.remove("hidden"); }
-      function hide(el){ el.classList.add("hidden"); }
-      function setMsg(el, text, ok){
-        el.textContent = text || "";
-        el.classList.remove("msg--ok","msg--err");
-        if (ok) el.classList.add("msg--ok");
-        else if (text) el.classList.add("msg--err");
-      }
+      function $(id) { return document.getElementById(id); }
+      function show(el) { if (el) el.classList.remove("hidden"); }
+      function hide(el) { if (el) el.classList.add("hidden"); }
 
-      function readSession(){
-        try{
-          var raw = localStorage.getItem(AUTH_KEY);
-          if(!raw) return null;
-          return JSON.parse(raw);
-        }catch(e){ return null; }
-      }
+      var steps = {
+        email: $("stepEmail"),
+        password: $("stepPassword"),
+        register: $("stepRegister"),
+        recovery: $("stepRecovery")
+      };
+      var titles = {
+        email: ["Entrar ou criar conta", "Use uma conta social ou continue com o seu e-mail."],
+        password: ["Digite a sua palavra-passe", "Confirme que é você para continuar."],
+        register: ["Criar conta", "Leva menos de um minuto."],
+        recovery: ["Definir nova senha", "Escolha uma nova palavra-passe para a sua conta."]
+      };
 
-      function writeSession(user){
-        try{ localStorage.setItem(AUTH_KEY, JSON.stringify(user)); }catch(e){}
-      }
+      var emailForm = $("emailForm");
+      var passwordForm = $("passwordForm");
+      var registerForm = $("registerForm");
+      var recoveryForm = $("recoveryForm");
 
-      function clearSession(){
-        try{ localStorage.removeItem(AUTH_KEY); }catch(e){}
-      }
+      var emailMsg = $("emailMsg");
+      var loginMsg = $("loginMsg");
+      var registerMsg = $("registerMsg");
+      var recoveryMsg = $("recoveryMsg");
 
-      function showSessionRow(){
-        var session = readSession();
-        if(!session) return;
-        var row = document.getElementById("sessionRow");
-        var nameEl = document.getElementById("sessionName");
-        if(row && nameEl){
-          row.style.display = "block";
-          nameEl.textContent = "Entraste como " + (session.name || session.email);
-        }
-      }
+      var emailInput = $("emailInput");
+      var passwordInput = $("passwordInput");
+      var emailSubmit = $("emailSubmit");
+      var loginSubmit = $("loginSubmit");
+      var registerSubmit = $("registerSubmit");
+      var recoverySubmit = $("recoverySubmit");
+      var forgotPassword = $("forgotPassword");
 
-      function isLoggedIn(){
-        return !!readSession();
-      }
+      var busy = false;
+      var currentEmail = "";
+      var recoveryMode = false;
+      var providersCache = null;
 
-      function goToContent(){
-        if(!isLoggedIn()){
-          window.location.href = "login.html";
-          return;
-        }
-        window.location.href = "viralhooks-home.html";
-      }
-
-      // Se já estiver logged in, vai direto para ganchos
-      if(isLoggedIn()){
-        window.location.href = "viralhooks-home.html";
-        return;
-      }
-
-      // Modo
-      function setMode(toRegister){
-        if(toRegister){
-          show(registerForm); hide(loginForm);
-          modeLogin.setAttribute("aria-pressed","false");
-          modeRegister.setAttribute("aria-pressed","true");
-          toggleLabel.textContent = "Já tens conta? Entra aqui";
-        }else{
-          show(loginForm); hide(registerForm);
-          modeLogin.setAttribute("aria-pressed","true");
-          modeRegister.setAttribute("aria-pressed","false");
-          toggleLabel.textContent = "Não tens conta? Cria uma";
-        }
-        setMsg(loginMsg,"");
-        setMsg(registerMsg,"");
-      }
-
-      modeLogin.addEventListener("click", function(){ setMode(false); });
-      modeRegister.addEventListener("click", function(){ setMode(true); });
-      toggleInline.addEventListener("click", function(){
-        setMode(!registerForm.classList.contains("hidden"));
-      });
-
-      // Fechar modal com Escape
-      document.addEventListener("keydown", function(e){
-        if(e.key !== "Escape") return;
-        if(registerForm.classList.contains("hidden")){
-          // Fecha modal de login
-          window.location.href = "index.html.html";
+      /* ---------------- Utilitários ---------------- */
+      function setMsg(el, message, ok) {
+        if (!el) return;
+        el.textContent = message || "";
+        el.classList.remove("msg--ok", "msg--err");
+        if (message) {
+          el.classList.add(ok ? "msg--ok" : "msg--err");
+          if (!ok) el.setAttribute("role", "alert");
+          else el.removeAttribute("role");
         } else {
-          // Volta para login
-          setMode(false);
+          el.removeAttribute("role");
         }
-      });
+      }
 
-      // Botão de sair
-      var logoutBtn = document.getElementById("logoutBtn");
-      if(logoutBtn){
-        logoutBtn.addEventListener("click", function(){
-          clearSession();
-          document.getElementById("sessionRow").style.display = "none";
-          window.location.href = "login.html";
+      function setBusy(button, isBusy, idleText, busyText) {
+        if (!button) return;
+        button.disabled = isBusy;
+        button.setAttribute("aria-busy", isBusy ? "true" : "false");
+        if (isBusy) {
+          button.innerHTML = '<span class="spinner" aria-hidden="true"></span> ' + busyText;
+        } else {
+          button.textContent = idleText;
+        }
+      }
+
+      function validEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      }
+
+      function goToApp() {
+        window.location.replace(INTERNAL_PAGE);
+      }
+
+      function setStep(name) {
+        Object.keys(steps).forEach(function (key) {
+          if (key === name) show(steps[key]);
+          else hide(steps[key]);
         });
+        var info = titles[name] || titles.email;
+        $("modalTitle").textContent = info[0];
+        $("modalSub").textContent = info[1];
+        if (recoveryMode) {
+          $("modalTitle").textContent = titles.recovery[0];
+          $("modalSub").textContent = titles.recovery[1];
+        }
       }
 
-      showSessionRow();
-
-      function validEmail(v){
-        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      function clearMessages() {
+        setMsg(emailMsg, "");
+        setMsg(loginMsg, "");
+        setMsg(registerMsg, "");
+        setMsg(recoveryMsg, "");
       }
 
-      function getSupabaseClient(){
-        if(window.supabase && window.supabase.createClient){
-          var config = window.SYNTHATIC_CONFIG || {};
-          if(config.SUPABASE_URL && config.SUPABASE_ANON_KEY){
-            return window.supabase.createClient(
-              config.SUPABASE_URL,
-              config.SUPABASE_ANON_KEY,
-              { auth:{ persistSession:true, autoRefreshToken:true, detectSessionInUrl:true } }
-            );
+      function recoveryLinkInUrl() {
+        return /(^|[#&?])type=recovery(&|=|$)/.test(window.location.hash) ||
+               /(^|[#&?])type=recovery(&|=|$)/.test(window.location.search);
+      }
+
+      /* ---------------- Sessão existente ---------------- */
+      if (auth) {
+        auth.getSession().then(function (session) {
+          if (session && !recoveryLinkInUrl()) goToApp();
+        }).catch(function () {
+          /* Sem sessão local: mantém o modal visível. */
+        });
+
+        auth.onAuthStateChange(function (event) {
+          if (event === "PASSWORD_RECOVERY") {
+            recoveryMode = true;
+            clearMessages();
+            setStep("recovery");
+            return;
           }
-        }
-        return null;
+          if (event === "SIGNED_IN" && !recoveryMode) goToApp();
+        });
+      } else {
+        setMsg(emailMsg, "Não foi possível carregar a autenticação. Recarregue a página.", false);
       }
 
-      function friendlyAuthError(err){
-        var message = (err && err.message) || '';
-        if(/invalid login credentials/i.test(message)) return 'E-mail ou palavra-passe incorretos.';
-        if(/email not confirmed/i.test(message)) return 'Confirma o e-mail antes de entrar.';
-        if(/already registered|already been registered|user already exists/i.test(message))
-          return 'Este e-mail já tem uma conta. Usa a aba Entrar.';
-        if(/rate limit|too many requests/i.test(message)) return 'Muitas tentativas. Espera e tenta de novo.';
-        if(/password/i.test(message) && /(least|short|weak)/i.test(message))
-          return 'A palavra-passe é fraca. Usa pelo menos 8 carateres.';
-        if(/fetch|network|failed to fetch/i.test(message)) return 'Sem ligação ao servidor de contas.';
-        return message || 'Não foi possível concluir. Tenta de novo.';
-      }
-
-      loginForm.addEventListener("submit", function(e){
+      /* ---------------- Passo 1 · e-mail ---------------- */
+      emailForm.addEventListener("submit", function (e) {
         e.preventDefault();
-        var email = $("loginEmail").value.trim();
-        var pass = $("loginPassword").value;
-        if(!email || !validEmail(email)){
-          setMsg(loginMsg,"Escreve um e-mail válido.", false);
-          return;
-        }
-        if(!pass || pass.length < 1){
-          setMsg(loginMsg,"A palavra-passe é obrigatória.", false);
+        if (busy) return;
+
+        var email = emailInput.value.trim();
+        if (!validEmail(email)) {
+          setMsg(emailMsg, "Escreva um e-mail válido.", false);
+          emailInput.focus();
           return;
         }
 
-        var client = getSupabaseClient();
-        if(client){
-          // Login real com Supabase
-          $("loginSubmit").disabled = true;
-          setMsg(loginMsg,"A entrar…", false);
-          client.auth.signInWithPassword({ email: email, password: pass })
-            .then(function(result){
-              if(result.error){
-                setMsg(loginMsg, friendlyAuthError(result.error), false);
-                $("loginSubmit").disabled = false;
-                return;
-              }
-              var user = result.data && result.data.user;
-              if(user){
-                var session = {
-                  id: user.id,
-                  email: user.email,
-                  name: (user.user_metadata && user.user_metadata.name) || (user.email.split('@')[0]),
-                  premium: (user.user_metadata && user.user_metadata.premium) === true
-                };
-                writeSession(session);
-                setMsg(loginMsg,"Entrada com sucesso.", true);
-                window.setTimeout(goToContent, 900);
-              } else {
-                setMsg(loginMsg,"Entrada com sucesso.", true);
-                window.setTimeout(goToContent, 900);
-              }
-            })
-            .catch(function(err){
-              setMsg(loginMsg, friendlyAuthError(err), false);
-              $("loginSubmit").disabled = false;
-            });
-          return;
-        }
-
-        var existing = readSession();
-        if(existing && existing.email === email){
-          writeSession(existing);
-          setMsg(loginMsg,"Entrada com sucesso.", true);
-          window.setTimeout(goToContent, 900);
-          return;
-        }
-        setMsg(loginMsg,"E-mail ou palavra-passe incorretos.", false);
+        setMsg(emailMsg, "");
+        currentEmail = email;
+        $("chosenEmail").textContent = email;
+        passwordInput.value = "";
+        setStep("password");
+        passwordInput.focus();
       });
 
-      registerForm.addEventListener("submit", function(e){
+      /* ---------------- Passo 2 · entrar ---------------- */
+      passwordForm.addEventListener("submit", function (e) {
         e.preventDefault();
+        if (busy) return;
+
+        var password = passwordInput.value;
+        if (!password) {
+          setMsg(loginMsg, "A senha é obrigatória.", false);
+          passwordInput.focus();
+          return;
+        }
+        if (!auth) {
+          setMsg(loginMsg, "Autenticação indisponível. Recarregue a página.", false);
+          return;
+        }
+
+        var client = auth.getClient();
+        if (!client) {
+          setMsg(loginMsg, "Supabase não configurado. Cole as chaves em assets/auth.js.", false);
+          return;
+        }
+
+        busy = true;
+        setMsg(loginMsg, "");
+        setBusy(loginSubmit, true, "Entrar", "Entrando...");
+
+        client.auth.signInWithPassword({ email: currentEmail, password: password })
+          .then(function (result) {
+            if (result.error) throw result.error;
+            setMsg(loginMsg, "Entrada com sucesso. A redirecionar...", true);
+            goToApp();
+          })
+          .catch(function (error) {
+            setMsg(loginMsg, auth.friendlyError(error), false);
+          })
+          .then(function () {
+            busy = false;
+            setBusy(loginSubmit, false, "Entrar", "Entrando...");
+          });
+      });
+
+      /* ---------------- Passo 3 · criar conta ---------------- */
+      function openRegister() {
+        clearMessages();
+        $("regEmail").value = currentEmail || "";
+        hide(steps.password);
+        setStep("register");
+        if (!$("regName").value) $("regName").focus();
+      }
+
+      registerForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (busy) return;
+
         var name = $("regName").value.trim();
         var email = $("regEmail").value.trim();
-        var pass = $("regPassword").value;
+        var password = $("regPassword").value;
         var confirm = $("regConfirm").value;
-        if(!name){
-          setMsg(registerMsg,"O nome é obrigatório.", false);
+
+        if (!name) {
+          setMsg(registerMsg, "O nome é obrigatório.", false);
+          $("regName").focus();
           return;
         }
-        if(!validEmail(email)){
-          setMsg(registerMsg,"Escreve um e-mail válido.", false);
+        if (!validEmail(email)) {
+          setMsg(registerMsg, "Escreva um e-mail válido.", false);
+          $("regEmail").focus();
           return;
         }
-        if(!pass || pass.length < 6){
-          setMsg(registerMsg,"A palavra-passe precisa de ter 6 carateres ou mais.", false);
+        if (!password || password.length < 6) {
+          setMsg(registerMsg, "A senha deve ter no mínimo 6 caracteres.", false);
+          $("regPassword").focus();
           return;
         }
-        if(pass !== confirm){
-          setMsg(registerMsg,"As palavras-passe não coincidem.", false);
+        if (password !== confirm) {
+          setMsg(registerMsg, "As senhas não coincidem.", false);
+          $("regConfirm").focus();
+          return;
+        }
+        if (!auth || !auth.getClient()) {
+          setMsg(registerMsg, "Autenticação indisponível. Recarregue a página.", false);
           return;
         }
 
-        var client = getSupabaseClient();
-        if(client){
-          // Registo real com Supabase
-          $("registerSubmit").disabled = true;
-          setMsg(registerMsg,"A criar conta…", false);
-          client.auth.signUp({
-            email: email,
-            password: pass,
-            options: { data: { name: name } }
-          }).then(function(result){
-            if(result.error){
-              setMsg(registerMsg, friendlyAuthError(result.error), false);
-              $("registerSubmit").disabled = false;
+        busy = true;
+        setMsg(registerMsg, "");
+        setBusy(registerSubmit, true, "Criar conta", "Criando conta...");
+
+        auth.getClient().auth.signUp({
+          email: email,
+          password: password,
+          options: { data: { name: name } }
+        }).then(function (result) {
+          if (result.error) throw result.error;
+          var data = result.data || {};
+          if (data.session) {
+            setMsg(registerMsg, "Conta criada. A redirecionar...", true);
+            goToApp();
+            return;
+          }
+          setMsg(registerMsg, "Conta criada! Confirme o e-mail antes de entrar.", true);
+          $("regPassword").value = "";
+          $("regConfirm").value = "";
+        }).catch(function (error) {
+          setMsg(registerMsg, auth.friendlyError(error), false);
+        }).then(function () {
+          busy = false;
+          setBusy(registerSubmit, false, "Criar conta", "Criando conta...");
+        });
+      });
+
+      /* ---------------- Navegação entre passos ---------------- */
+      $("changeEmail").addEventListener("click", function () {
+        clearMessages();
+        setStep("email");
+        emailInput.focus();
+      });
+      $("chipEdit").addEventListener("click", function () {
+        clearMessages();
+        setStep("email");
+        emailInput.select();
+      });
+      $("toRegister").addEventListener("click", openRegister);
+      $("backToPassword").addEventListener("click", function () {
+        clearMessages();
+        setStep("password");
+      });
+
+      /* ---------------- Esqueci minha senha ---------------- */
+      forgotPassword.addEventListener("click", function () {
+        if (!currentEmail || !validEmail(currentEmail)) {
+          setMsg(loginMsg, "Escreva o seu e-mail para receber o link.", false);
+          setStep("email");
+          emailInput.focus();
+          return;
+        }
+        if (!auth) {
+          setMsg(loginMsg, "Autenticação indisponível. Recarregue a página.", false);
+          return;
+        }
+
+        forgotPassword.disabled = true;
+        forgotPassword.textContent = "A enviar...";
+        setMsg(loginMsg, "");
+
+        auth.resetPassword(currentEmail)
+          .then(function () {
+            setMsg(loginMsg, "Link enviado para " + currentEmail + ". Confira a caixa de entrada e o spam.", true);
+          })
+          .catch(function (error) {
+            setMsg(loginMsg, auth.friendlyError(error), false);
+          })
+          .then(function () {
+            forgotPassword.disabled = false;
+            forgotPassword.textContent = "Esqueci minha senha";
+          });
+      });
+
+      /* ---------------- Definir nova senha ---------------- */
+      recoveryForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (busy) return;
+
+        var password = $("recPassword").value;
+        var confirm = $("recConfirm").value;
+
+        if (!password || password.length < 6) {
+          setMsg(recoveryMsg, "A senha deve ter no mínimo 6 caracteres.", false);
+          $("recPassword").focus();
+          return;
+        }
+        if (password !== confirm) {
+          setMsg(recoveryMsg, "As senhas não coincidem.", false);
+          $("recConfirm").focus();
+          return;
+        }
+        if (!auth || !auth.getClient()) {
+          setMsg(recoveryMsg, "Autenticação indisponível. Recarregue a página.", false);
+          return;
+        }
+
+        busy = true;
+        setMsg(recoveryMsg, "");
+        setBusy(recoverySubmit, true, "Guardar nova palavra-passe", "A guardar...");
+
+        auth.getClient().auth.updateUser({ password: password })
+          .then(function (result) {
+            if (result.error) throw result.error;
+            setMsg(recoveryMsg, "Senha atualizada. A redirecionar para o login...", true);
+            return auth.getClient().auth.signOut().catch(function () {});
+          })
+          .then(function () {
+            window.location.replace("login.html?senha=alterada");
+          })
+          .catch(function (error) {
+            setMsg(recoveryMsg, auth.friendlyError(error), false);
+            busy = false;
+            setBusy(recoverySubmit, false, "Guardar nova palavra-passe", "A guardar...");
+          });
+      });
+
+      /* ---------------- Login social ---------------- */
+      var providerNames = { google: "Google", github: "GitHub", apple: "Apple" };
+      var PROVIDER_HINT = " não está ativado neste projeto. Ative o provedor em Supabase → Authentication → Providers ou entre com e-mail e senha.";
+
+      Array.prototype.forEach.call(document.querySelectorAll(".social"), function (button) {
+        var original = button.innerHTML;
+        button.addEventListener("click", function () {
+          if (busy) return;
+          var provider = button.getAttribute("data-provider");
+          var label = providerNames[provider] || provider;
+
+          setMsg(emailMsg, "");
+          setStep("email");
+          busy = true;
+          button.disabled = true;
+          button.innerHTML = '<span class="spinner" aria-hidden="true"></span> Conectando...';
+
+          var restore = function (message, ok) {
+            busy = false;
+            button.disabled = false;
+            button.innerHTML = original;
+            if (message) setMsg(emailMsg, message, ok);
+          };
+
+          if (!auth || !auth.getClient()) {
+            restore("Supabase não configurado. Cole as chaves em assets/auth.js.", false);
+            return;
+          }
+
+          if (!providersCache) providersCache = auth.getProviders();
+
+          providersCache.then(function (enabled) {
+            if (!enabled || !enabled[provider]) {
+              restore("O login com " + label + PROVIDER_HINT, false);
               return;
             }
-            var data = result.data;
-            if(data.session){
-              var user = data.user;
-              var session = {
-                id: user.id,
-                email: user.email,
-                name: (user.user_metadata && user.user_metadata.name) || (user.email.split('@')[0]),
-                premium: (user.user_metadata && user.user_metadata.premium) === true
-              };
-              writeSession(session);
-              setMsg(registerMsg,"Conta criada. Estás agora.", true);
-              window.setTimeout(goToContent, 1000);
-            } else {
-              setMsg(registerMsg,"Conta criada! Confirma o teu e-mail antes de entrar.", true);
-              $("registerSubmit").disabled = false;
-            }
-          }).catch(function(err){
-            setMsg(registerMsg, friendlyAuthError(err), false);
-            $("registerSubmit").disabled = false;
+            return auth.signInWithOAuth(provider).then(function () {
+              /* O navegador sai para o provedor; nada mais a fazer aqui. */
+            }).catch(function (error) {
+              restore(auth.friendlyError(error), false);
+            });
+          }).catch(function () {
+            restore("Não foi possível verificar os provedores de login. Tente novamente.", false);
           });
-          return;
-        }
-
-        // Fallback: localStorage
-        var existing = readSession();
-        if(existing && existing.email === email){
-          setMsg(registerMsg,"Esse e-mail já tem uma conta. Tenta entrar.", false);
-          return;
-        }
-        writeSession({name:name, email:email});
-        setMsg(registerMsg,"Conta criada. Estás agora.", true);
-        window.setTimeout(goToContent, 1000);
-      });
-
-      $("backToLanding").addEventListener("click", function(){
-        window.location.href = "index.html.html";
-      });
-
-      if(skipLink){
-        skipLink.addEventListener("click", function(e){
-          e.preventDefault();
-          clearSession();
-          window.location.href = "viralhooks-home.html";
         });
+      });
+
+      /* ---------------- Fechar ---------------- */
+      $("closeBtn").addEventListener("click", function () {
+        window.location.href = LANDING_PAGE;
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") window.location.href = LANDING_PAGE;
+      });
+
+      /* ---------------- Mensagens de contexto ---------------- */
+      var params = new URLSearchParams(window.location.search);
+      if (params.get("motivo") === "sessao") {
+        setMsg(emailMsg, "Entre na sua conta para acessar a biblioteca de ganchos.", true);
+      } else if (params.get("motivo") === "conexao") {
+        setMsg(emailMsg, "Não foi possível verificar a sessão. Entre novamente.", false);
+      } else if (params.get("senha") === "alterada") {
+        setMsg(emailMsg, "Senha atualizada com sucesso. Entre com a nova senha.", true);
+      }
+
+      /* ---------------- Estado inicial ---------------- */
+      if (recoveryLinkInUrl()) {
+        recoveryMode = true;
+        setStep("recovery");
+      } else {
+        setStep("email");
       }
     })();
   </script>

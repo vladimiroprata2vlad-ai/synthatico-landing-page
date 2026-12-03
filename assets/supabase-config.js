@@ -11,7 +11,7 @@
  */
 window.SYNTHATIC_CONFIG = {
   SUPABASE_URL: 'https://oyostxmbbbtyurkkvdur.supabase.co',
-  SUPABASE_ANON_KEY: '',
+  SUPABASE_ANON_KEY: 'sb_publishable_ykpGW2mc-Xa0Rcsnn2vfyg_kZHqgBm4',
 
   /* Onde os vídeos ficam guardados.
    * 'ganchos%20videos-web/'  -> versão comprimida que vai no deploy (padrão)

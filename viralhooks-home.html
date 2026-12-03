@@ -12,25 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Supabase Auth (lib + config) -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-  <script src="assets/supabase-config.js"></script>
-
-  <!-- Proteção: se não houver sessão, redireciona para login -->
-  <script>
-    (function() {
-      var AUTH_KEY = 'synthatic_ia_user';
-      function readSession() {
-        try {
-          var raw = localStorage.getItem(AUTH_KEY);
-          if (!raw) return null;
-          return JSON.parse(raw);
-        } catch (e) { return null; }
-      }
-      if (!readSession()) { window.location.href = 'login.html'; }
-    })();
-  </script>
-
+  
   <style>
     /* ============================================================
        SYNTATHIC — CINEMA REEL LANDING
@@ -256,29 +238,6 @@
       color: var(--ink);
       background: var(--surface-2);
       border-color: var(--border-2);
-    }
-
-    .nav-auth {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-left: 8px;
-    }
-
-    .nav-auth .btn {
-      padding: 7px 14px;
-      font-size: 12px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-2);
-      color: var(--muted);
-      border: 1px solid var(--border-2);
-      transition: all var(--transition);
-    }
-
-    .nav-auth .btn:hover {
-      color: var(--ink);
-      border-color: var(--border-strong);
-      background: var(--surface-3);
     }
 
     /* ===== CONTAINER PRINCIPAL ===== */
@@ -1392,6 +1351,43 @@
   </style>
 </head>
 <body>
+  <!-- ===== PROTEÇÃO DE ROTA — exige sessão Supabase ===== -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="assets/auth.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var root = document.documentElement;
+      var auth = window.SynthaticAuth;
+
+      root.style.visibility = "hidden";
+
+      if (!auth) {
+        window.location.replace("login.html?motivo=conexao");
+        return;
+      }
+
+      auth.requireSession().then(function (session) {
+        if (session) root.style.visibility = "";
+      });
+
+      auth.onAuthStateChange(function (event) {
+        if (event === "SIGNED_OUT") window.location.replace("login.html");
+      });
+
+      document.addEventListener("DOMContentLoaded", function () {
+        var logoutBtn = document.getElementById("logoutBtn");
+        if (!logoutBtn) return;
+        logoutBtn.addEventListener("click", function () {
+          logoutBtn.disabled = true;
+          logoutBtn.textContent = "A sair...";
+          auth.logout();
+        });
+      });
+    })();
+  </script>
+
   <a class="skip" href="#library">Pular para a biblioteca</a>
 
   <!-- ===== TOPBAR ===== -->
@@ -1402,13 +1398,11 @@
         <span class="brand__name">Synthatic <span>Ganchos</span></span>
       </a>
       <nav class="nav" aria-label="Navegação">
+        <button type="button" id="logoutBtn" title="Sair da conta">Sair</button>
         <a class="btn" href="https://chat.whatsapp.com/HVQovxDlIGO2VM1wD26Krh" target="_blank" rel="noopener">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 5.45V8.55L15.5 13H8.5V5.55L12 10h3.5Z"/></svg>
           WhatsApp
         </a>
-        <div class="nav-auth">
-          <button class="btn" type="button" id="logoutNavBtn">Sair da conta</button>
-        </div>
       </nav>
     </div>
   </header>
@@ -1790,161 +1784,6 @@
     if (moreBtn) moreBtn.addEventListener('click', renderMore);
 
     reset('');
-  })();
-
-  // ===== AUTH (Supabase Auth + localStorage como fallback) =====
-  var AUTH_KEY = 'synthatic_ia_user';
-  var SESSION_KEY = 'synthatic_session';
-
-  function getAuthClient() {
-    if (window.supabase) return window.supabase;
-    return null;
-  }
-
-  function readSession() {
-    try {
-      var raw = localStorage.getItem(AUTH_KEY);
-      if (!raw) return null;
-      return JSON.parse(raw);
-    } catch (e) { return null; }
-  }
-
-  function writeSession(session) {
-    try {
-      localStorage.setItem(AUTH_KEY, JSON.stringify(session));
-      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-    } catch (e) {}
-  }
-
-  function clearSession() {
-    try {
-      localStorage.removeItem(AUTH_KEY);
-      localStorage.removeItem(SESSION_KEY);
-    } catch (e) {}
-  }
-
-  function sessionFromUser(user) {
-    if (!user || !user.id) return null;
-    var meta = user.user_metadata || {};
-    var email = user.email || '';
-    return {
-      id: user.id,
-      email: email,
-      name: meta.name || (email ? email.split('@')[0] : 'Conta'),
-      premium: meta.premium === true
-    };
-  }
-
-  function syncSession(user) {
-    var session = sessionFromUser(user);
-    if (session) writeSession(session);
-    else clearSession();
-    renderAuth();
-    return session;
-  }
-
-  function cloudNotConfiguredMessage() {
-    return 'A autenticação ainda não foi ligada neste site: faltam SUPABASE_URL e SUPABASE_ANON_KEY em assets/supabase-config.js.';
-  }
-
-  function friendlyAuthError(err) {
-    var message = (err && err.message) || '';
-    if (/invalid login credentials/i.test(message)) return 'E-mail ou senha incorretos.';
-    if (/email not confirmed/i.test(message)) return 'Confirme seu e-mail antes de entrar.';
-    if (/already registered|already been registered|user already exists/i.test(message)) {
-      return 'Este e-mail já tem uma conta. Use a aba Entrar.';
-    }
-    if (/rate limit|too many requests/i.test(message)) return 'Muitas tentativas. Espere um minuto e tente de novo.';
-    if (/password/i.test(message) && /(least|short|weak)/i.test(message)) {
-      return 'A senha é fraca demais. Use pelo menos 8 caracteres.';
-    }
-    if (/fetch|network|failed to fetch/i.test(message)) return 'Sem conexão com o servidor de contas. Verifique sua internet.';
-    return message || 'Não foi possível concluir agora. Tente de novo.';
-  }
-
-  // ===== TOPBAR =====
-  function renderAuth() {
-    var logoutBtn = document.getElementById('logoutNavBtn');
-    var session = readSession();
-
-    if (logoutBtn) {
-      if (session) {
-        logoutBtn.textContent = 'Sair de ' + (session.name || session.email);
-        logoutBtn.onclick = function() {
-          var client = getAuthClient();
-          if (client) { client.auth.signOut().catch(function() {}); }
-          clearSession();
-          window.location.href = 'login.html';
-        };
-      } else {
-        logoutBtn.textContent = 'Sair da conta';
-        logoutBtn.onclick = function() {
-          window.location.href = 'login.html';
-        };
-      }
-    }
-  }
-
-  // ===== LOGIN =====
-  function submitAuth(email, password, isSignUp) {
-    if (!email || !password) { return Promise.reject(new Error('Preencha e-mail e senha.')); }
-
-    var client = getAuthClient();
-    if (!client) {
-      // Fallback: conta demo
-      if (email === 'demo@synthatic.ai' && password === 'demo1234') {
-        var demoSession = { id: 'demo', email: email, name: 'Demo', premium: true };
-        syncSession(demoSession);
-        window.location.href = 'viralhooks-home.html';
-        return Promise.resolve(demoSession);
-      }
-      return Promise.reject(new Error('E-mail ou senha incorretos.'));
-    }
-
-    if (isSignUp) {
-      return client.auth.signUp({
-        email: email,
-        password: password,
-        options: { data: { name: email.split('@')[0] } }
-      }).then(function(result) {
-        var data = result.data;
-        if (result.error) throw result.error;
-        if (data.session) {
-          syncSession(data.user);
-          window.location.href = 'viralhooks-home.html';
-          return data.user;
-        }
-        // Conta criada mas sem sessão (email não confirmado ou já existia)
-        if (data.user && !data.user.confirmed_at) {
-          throw new Error('Conta criada! Confirme seu e-mail antes de entrar.');
-        }
-        throw new Error('Este e-mail já tem uma conta. Use a aba Entrar.');
-      });
-    }
-
-    return client.auth.signInWithPassword({ email: email, password: password }).then(function(result) {
-      if (result.error) throw result.error;
-      syncSession(result.data.user);
-      window.location.href = 'viralhooks-home.html';
-      return result.data.user;
-    });
-  }
-
-  // ===== INIT =====
-  renderAuth();
-
-  (function startCloudSession() {
-    var client = getAuthClient();
-    if (!client) return;
-
-    client.auth.getSession().then(function(result) {
-      var session = (result && result.data) ? result.data.session : null;
-      syncSession(session ? session.user : null);
-    }).catch(function() { renderAuth(); });
-
-    client.auth.onAuthStateChange(function(event, session) {
-      syncSession(session ? session.user : null);
-    });
   })();
 
   // ===== PDF BANNERS =====
