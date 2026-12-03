@@ -982,50 +982,6 @@
       transform: scale(1);
     }
 
-    /* Pré-visualização: card à vista, vídeo guardado até haver sessão */
-    .card.is-locked .card__video { visibility: hidden; }
-
-    .card.is-locked .card__play-overlay,
-    .card.is-locked .card__actions { display: none; }
-
-    .card__lock {
-      position: absolute;
-      inset: 0;
-      z-index: 4;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 14px;
-      text-align: center;
-      background:
-        radial-gradient(circle at 50% 35%, var(--accent-glow), transparent 62%),
-        linear-gradient(180deg, rgba(7,7,9,0.86), rgba(7,7,9,0.96));
-    }
-
-    .card__lock svg {
-      width: 22px;
-      height: 22px;
-      color: var(--accent);
-    }
-
-    .card__lock span {
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size: 10px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--text-dim, #9d9da8);
-    }
-
-    .card__lock .btn-card--unlock {
-      width: auto;
-      min-height: 26px;
-      margin: 0 auto;
-      padding: 6px 10px;
-      text-decoration: none;
-    }
-
     .card__play-btn svg {
       width: 18px;
       height: 18px;
@@ -1395,7 +1351,7 @@
   </style>
 </head>
 <body>
-  <!-- ===== ESTADO DE SESSÃO — a biblioteca abre para todos, os vídeos não ===== -->
+  <!-- ===== PROTEÇÃO DE ROTA — exige sessão Supabase ===== -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
   <script src="assets/supabase-config.js"></script>
   <script src="assets/auth.js"></script>
@@ -1406,65 +1362,51 @@
       var root = document.documentElement;
       var auth = window.SynthaticAuth;
 
-      /* A biblioteca é pública: os cards aparecem sempre, mas só quem tem
-         sessão recebe os vídeos. O estado fica em window.SYNTHATIC_LOGGED_IN
-         e é anunciado com o evento "synthatic:auth". */
-      window.SYNTHATIC_LOGGED_IN = false;
-      var revealed = false;
-
-      function applyAuth(session) {
-        window.SYNTHATIC_LOGGED_IN = !!session;
-        if (!revealed) {
-          revealed = true;
-          root.style.visibility = "";
-        }
-        document.dispatchEvent(new CustomEvent("synthatic:auth", {
-          detail: { loggedIn: !!session }
-        }));
-      }
-
       root.style.visibility = "hidden";
 
       if (!auth) {
-        applyAuth(null);
+        window.location.replace("login.html?motivo=conexao");
         return;
       }
 
-      /* Quem chega do Google traz a sessão no URL: o primeiro evento já resolve. */
+      /* Quem chega do Google traz a sessão no URL e o Supabase só a guarda
+         algum tempo depois. Por isso esperamos pelo evento de autenticação
+         antes de decidir, em vez de sair logo para o login. */
+      var decided = false;
+      function showPage() {
+        decided = true;
+        root.style.visibility = "";
+      }
+      function goLogin(motivo) {
+        if (decided) return;
+        decided = true;
+        window.location.replace("login.html" + (motivo ? "?motivo=" + motivo : ""));
+      }
+
       auth.onAuthStateChange(function (event, session) {
-        applyAuth(session);
+        if (session) return showPage();
+        if (event === "INITIAL_SESSION") return goLogin("sessao");
+        if (event === "SIGNED_OUT") {
+          decided = true;
+          window.location.replace("login.html");
+        }
       });
 
-      /* Rede de segurança para o caso de o evento de arranque não chegar. */
+      /* Rede de segurança, caso o evento de arranque não chegue. */
       setTimeout(function () {
-        if (revealed) return;
-        auth.getSession().then(applyAuth).catch(function () {
-          applyAuth(null);
+        if (decided) return;
+        auth.getSession().then(function (session) {
+          if (session) showPage();
+          else goLogin("sessao");
+        }).catch(function () {
+          goLogin("conexao");
         });
-      }, 2000);
+      }, 2500);
 
       document.addEventListener("DOMContentLoaded", function () {
         var logoutBtn = document.getElementById("logoutBtn");
         if (!logoutBtn) return;
-
-        function syncAuthButton() {
-          if (window.SYNTHATIC_LOGGED_IN) {
-            logoutBtn.textContent = "Sair";
-            logoutBtn.title = "Sair da conta";
-            logoutBtn.disabled = false;
-          } else {
-            logoutBtn.textContent = "Entrar";
-            logoutBtn.title = "Entrar na conta para ver os vídeos";
-          }
-        }
-        syncAuthButton();
-        document.addEventListener("synthatic:auth", syncAuthButton);
-
         logoutBtn.addEventListener("click", function () {
-          if (!window.SYNTHATIC_LOGGED_IN) {
-            window.location.href = "login.html";
-            return;
-          }
           logoutBtn.disabled = true;
           logoutBtn.textContent = "A sair...";
           auth.logout();
@@ -1746,16 +1688,13 @@
     var PAGE = 24;
     var filtered = GANCHOS_VIDEOS.slice();
     var shown = 0;
-    var currentFilter = '';
 
     function makeCard(name, index) {
       var wrap = document.createElement('div');
       wrap.setAttribute('role', 'listitem');
 
-      var logged = !!window.SYNTHATIC_LOGGED_IN;
-
       var art = document.createElement('article');
-      art.className = 'card' + (logged ? '' : ' is-locked');
+      art.className = 'card';
 
       // Frame do vídeo
       var frame = document.createElement('div');
@@ -1763,8 +1702,7 @@
 
       var v = document.createElement('video');
       v.className = 'card__video';
-      /* Sem sessão a biblioteca mostra o card, mas nunca pede o ficheiro. */
-      if (logged) v.src = hookUrl(name);
+      v.src = hookUrl(name);
       v.autoplay = true;
       v.muted = true;
       v.loop = true;
@@ -1808,16 +1746,6 @@
       overlay.appendChild(playBtn);
       frame.appendChild(overlay);
 
-      // Overlay de bloqueio (sem sessão)
-      if (!logged) {
-        var lock = document.createElement('div');
-        lock.className = 'card__lock';
-        lock.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>' +
-          '<span>Vídeo bloqueado</span>' +
-          '<a class="btn-card btn-card--unlock" href="login.html">Entrar para ver</a>';
-        frame.appendChild(lock);
-      }
-
       art.appendChild(frame);
 
       // Corpo
@@ -1833,12 +1761,8 @@
       btns.className = 'card__actions';
 
       var a = document.createElement('a');
-      if (logged) {
-        a.href = hookUrl(name);
-        a.download = name;
-      } else {
-        a.href = 'login.html';
-      }
+      a.href = hookUrl(name);
+      a.download = name;
       a.className = 'btn-card btn-card--download';
       a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Baixar';
       btns.appendChild(a);
@@ -1871,7 +1795,6 @@
     }
 
     function reset(filter) {
-      currentFilter = filter || '';
       grid.innerHTML = '';
       shown = 0;
       var f = (filter || '').toLowerCase();
@@ -1886,11 +1809,6 @@
 
     if (search) search.addEventListener('input', function(e) { reset(e.target.value); });
     if (moreBtn) moreBtn.addEventListener('click', renderMore);
-
-    /* Entrou ou saiu da conta: volta a desenhar os cards com o novo estado. */
-    document.addEventListener('synthatic:auth', function() {
-      reset(currentFilter);
-    });
 
     reset('');
   })();
