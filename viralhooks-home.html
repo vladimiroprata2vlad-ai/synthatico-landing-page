@@ -1351,7 +1351,7 @@
   </style>
 </head>
 <body>
-  <!-- ===== SESSÃO (opcional) — a biblioteca é pública ===== -->
+  <!-- ===== PROTEÇÃO DE ROTA — exige sessão Supabase ===== -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
   <script src="assets/supabase-config.js"></script>
   <script src="assets/auth.js"></script>
@@ -1359,43 +1359,54 @@
     (function () {
       "use strict";
 
+      var root = document.documentElement;
       var auth = window.SynthaticAuth;
 
-      /* A biblioteca não exige conta: os vídeos tocam para todos. A sessão só
-         serve para o botão do topo mostrar Entrar ou Sair. */
-      window.SYNTHATIC_LOGGED_IN = false;
+      root.style.visibility = "hidden";
 
-      if (!auth) return;
+      if (!auth) {
+        window.location.replace("login.html?motivo=conexao");
+        return;
+      }
+
+      /* Quem chega do Google traz a sessão no URL e o Supabase só a guarda
+         algum tempo depois. Por isso esperamos pelo evento de autenticação
+         antes de decidir, em vez de sair logo para o login. */
+      var decided = false;
+      function showPage() {
+        decided = true;
+        root.style.visibility = "";
+      }
+      function goLogin(motivo) {
+        if (decided) return;
+        decided = true;
+        window.location.replace("login.html" + (motivo ? "?motivo=" + motivo : ""));
+      }
 
       auth.onAuthStateChange(function (event, session) {
-        window.SYNTHATIC_LOGGED_IN = !!session;
-        document.dispatchEvent(new CustomEvent("synthatic:auth", {
-          detail: { loggedIn: !!session }
-        }));
+        if (session) return showPage();
+        if (event === "INITIAL_SESSION") return goLogin("sessao");
+        if (event === "SIGNED_OUT") {
+          decided = true;
+          window.location.replace("login.html");
+        }
       });
+
+      /* Rede de segurança, caso o evento de arranque não chegue. */
+      setTimeout(function () {
+        if (decided) return;
+        auth.getSession().then(function (session) {
+          if (session) showPage();
+          else goLogin("sessao");
+        }).catch(function () {
+          goLogin("conexao");
+        });
+      }, 2500);
 
       document.addEventListener("DOMContentLoaded", function () {
         var logoutBtn = document.getElementById("logoutBtn");
         if (!logoutBtn) return;
-
-        function syncAuthButton() {
-          if (window.SYNTHATIC_LOGGED_IN) {
-            logoutBtn.textContent = "Sair";
-            logoutBtn.title = "Sair da conta";
-            logoutBtn.disabled = false;
-          } else {
-            logoutBtn.textContent = "Entrar";
-            logoutBtn.title = "Entrar na conta";
-          }
-        }
-        syncAuthButton();
-        document.addEventListener("synthatic:auth", syncAuthButton);
-
         logoutBtn.addEventListener("click", function () {
-          if (!window.SYNTHATIC_LOGGED_IN) {
-            window.location.href = "login.html";
-            return;
-          }
           logoutBtn.disabled = true;
           logoutBtn.textContent = "A sair...";
           auth.logout();
