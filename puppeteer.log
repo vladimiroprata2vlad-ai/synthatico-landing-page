@@ -1,0 +1,11 @@
+npm warn cleanup Failed to remove some directories [
+npm warn cleanup   [
+npm warn cleanup     '\\\\?\\C:\\Users\\vladi\\AppData\\Local\\npm-cache\\_npx\\1ade4bf2e2bf80fd\\node_modules',
+npm warn cleanup     [Error: EPERM: operation not permitted, rmdir 'C:\Users\vladi\AppData\Local\npm-cache\_npx\1ade4bf2e2bf80fd\node_modules\chromium-bidi\out\Default\gen\src\bidiMapper\modules\script'] {
+npm warn cleanup       errno: -4048,
+npm warn cleanup       code: 'EPERM',
+npm warn cleanup       syscall: 'rmdir',
+npm warn cleanup       path: 'C:\\Users\\vladi\\AppData\\Local\\npm-cache\\_npx\\1ade4bf2e2bf80fd\\node_modules\\chromium-bidi\\out\\Default\\gen\\src\\bidiMapper\\modules\\script'
+npm warn cleanup     }
+npm warn cleanup   ]
+npm warn cleanup ]

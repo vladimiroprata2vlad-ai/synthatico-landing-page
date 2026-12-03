@@ -1,0 +1,1569 @@
+127.0.0.1 - - [27/Nov/2026 23:57:08] "GET /index.html.html HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 23:58:28] "GET /index.html.html HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 23:58:37] "GET /index.html.html HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 23:58:51] "GET /index.html.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 04:55:44] "GET /ganchos.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 04:55:57] "GET /ganchos.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 04:56:04] "GET /ganchos.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 04:56:15] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 04:56:21] "GET /ganchos.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 04:56:28] "GET /ganchos.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 04:57:09] "GET /ganchos.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 04:57:10] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 05:00:44] "GET /ganchos.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 05:00:44] "GET /assets/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 05:00:44] "GET /assets/service.css HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 05:00:45] "GET /assets/player.js HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 05:00:45] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 05:00:47] code 404, message File not found
+127.0.0.1 - - [28/Nov/2026 05:00:47] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [28/Nov/2026 05:05:54] "GET /ganchos.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 05:06:58] "GET /ganchos.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 05:06:58] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 05:07:54] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 05:13:55] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 05:13:58] code 404, message File not found
+127.0.0.1 - - [28/Nov/2026 05:13:58] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [28/Nov/2026 05:27:20] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 05:27:24] code 404, message File not found
+127.0.0.1 - - [28/Nov/2026 05:27:24] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [28/Nov/2026 05:33:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:12:00] "GET /ganchos.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:12:01] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:12:30] "GET /ganchos.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:12:30] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:26:58] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:27:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:27:18] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:27:50] "GET /assets/player.js HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:27:57] "GET /assets/player.js HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:28:06] "GET /assets/player.js HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:28:28] "GET /assets/supabase-config.js HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:51:48] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:51:56] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:53:34] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:53:45] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:53:52] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:54:02] "GET /assets/supabase-config.js HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:54:20] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:55:12] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:55:40] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:55:55] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:56:05] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:56:16] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:56:17] "GET /assets/supabase-config.js HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:56:22] code 404, message File not found
+127.0.0.1 - - [28/Nov/2026 06:56:22] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [28/Nov/2026 06:56:55] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:57:09] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:57:19] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:57:26] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:57:36] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:57:45] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:57:51] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:58:01] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 06:58:18] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:00:13] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:00:13] "GET /viralhooks-home.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 8024)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 743, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 946, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 257, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:00:20] "GET /viralhooks-home.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 8026)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 743, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 946, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 257, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:00:20] "GET /viralhooks-home.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 11854)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 743, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 946, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 257, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:00:20] "GET /viralhooks-home.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 8655)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 743, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 946, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 257, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:00:20] "GET /assets/supabase-config.js HTTP/1.1" 304 -
+127.0.0.1 - - [28/Nov/2026 07:00:20] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:00:22] "GET /ganchos%20videos-web/Break%20Camera-with-hook.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:00:22] "GET /ganchos%20videos-web/Basketball%20Fake.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:00:23] "GET /ganchos%20videos-web/acrobat-attempts-flip-and-crashes.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:00:23] "GET /ganchos%20videos-web/Gingerbread%20Fall.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:00:24] "GET /ganchos%20videos-web/athlete-with-limb-differences-throws-a-javelin.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:00:26] "GET /ganchos%20videos-web/atv-rider-falls-off-in-field.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:00:28] "GET /ganchos%20videos-web/birthday-candles-change-from-19-to-39.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:00:31] "GET /ganchos%20videos-web/black-cat-rides-a-light-up-toy-truck.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:00:34] "GET /ganchos%20videos-web/blindfolded-man-guided-around-open-barrels.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:00:35] "GET /ganchos%20videos-web/bmx-air.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:00:37] "GET /ganchos%20videos-web/bmx-budget.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:00:39] "GET /ganchos%20videos-web/bmx-rider-backflips-over-dirt-ramp.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:00:39] "GET /favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:01:32] "GET /editor.html?hook=Break%20Camera-with-hook.mp4 HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 9821)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 743, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 946, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 257, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:01:32] "GET /editor.html?hook=Break%20Camera-with-hook.mp4 HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 6986)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 743, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 946, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 257, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:01:33] "GET /editor.html?hook=Break%20Camera-with-hook.mp4 HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 8954)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 743, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 946, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 257, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:01:33] "GET /editor.html?hook=Break%20Camera-with-hook.mp4 HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 8605)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 743, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 946, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 257, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:01:34] "GET /editor.html?hook=Break%20Camera-with-hook.mp4 HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 12888)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 743, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 946, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 257, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:01:37] "GET /index.html.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 12746)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 743, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 946, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 257, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:01:38] "GET /editor.html?hook=Basketball%20Fake.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:01:41] "GET /ganchos%20videos/Basketball%20Fake.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:02:05] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:02:06] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:02:11] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:02:19] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:02:26] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:02:35] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:02:44] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:02:50] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:02:55] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:03:02] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:03:08] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:03:15] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:03:21] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:03:26] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:03:34] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:03:39] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:03:45] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:03:50] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:03:57] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:04:04] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:04:10] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:04:17] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:04:22] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:04:27] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:04:33] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:04:38] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:04:44] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:04:52] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:04:58] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:05:03] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:05:09] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:05:16] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:05:23] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:05:30] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:05:36] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:05:43] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:05:52] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:06:12] "GET /viralhooks-home.html HTTP/1.1" 304 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 12022)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 468, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Python314\Lib\socket.py", line 729, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [WinError 10054] Uma ligação existente foi forçada a fechar pelo anfitrião remoto
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:06:14] "GET /assets/supabase-config.js HTTP/1.1" 304 -
+127.0.0.1 - - [28/Nov/2026 07:06:15] "GET /ganchos%20videos-web/axe-in-camera.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:06:15] "GET /ganchos%20videos-web/back-flop.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:06:15] "GET /ganchos%20videos-web/bad-ride.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:06:15] "GET /ganchos%20videos-web/barista-swings-giant-bag-and-stumbles-back.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:06:16] "GET /ganchos%20videos-web/basketball-flies-straight-into-the-camera.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:06:16] "GET /ganchos%20videos-web/beach-message.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:06:16] "GET /ganchos%20videos-web/beach-soccer.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:06:16] "GET /ganchos%20videos-web/beach-walker-trips-over-soccer-ball.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:06:16] "GET /ganchos%20videos-web/bear-attack.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:06:16] "GET /ganchos%20videos-web/big-splash.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:06:16] "GET /ganchos%20videos-web/bike-courier-stunt-ends-in-a-fall.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:06:16] "GET /ganchos%20videos-web/bike-crash.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:06:34] "GET /index.html.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:06:35] "GET /assets/influencer.webp HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:06:35] "GET /assets/hacker.webp HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:06:35] "GET /influrat-ORIGINAL-backup.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:06:39] "GET /ganchos%20videos/Break%20Camera-with-hook.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:06:39] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:06:45] "GET /login.html HTTP/1.1" 304 -
+127.0.0.1 - - [28/Nov/2026 07:07:53] "GET /viralhooks-home.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 4033)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 743, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 946, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 257, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:07:54] "GET /viralhooks-home.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 4035)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 743, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 946, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 257, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:08:39] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:08:39] "GET /viralhooks-home.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 8829)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 743, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 946, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 257, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:08:39] "GET /viralhooks-home.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 8830)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 743, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 946, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 257, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:08:39] "GET /viralhooks-home.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 8835)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 743, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 946, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 257, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:08:39] "GET /assets/supabase-config.js HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:08:41] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:09:00] code 404, message File not found
+127.0.0.1 - - [28/Nov/2026 07:09:00] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [28/Nov/2026 07:09:00] "GET /viralhooks-home.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 11392)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 743, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 946, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 257, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:09:00] "GET /viralhooks-home.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 4895)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 743, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 946, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 257, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:09:05] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:09:13] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:09:21] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:09:29] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:09:36] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:09:43] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:09:54] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:10:05] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:10:24] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:10:30] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:10:38] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:10:44] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:10:49] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:10:55] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:11:01] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:11:07] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:11:14] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:11:20] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:11:28] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:11:36] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:11:46] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:11:52] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:11:58] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:12:04] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:12:10] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:12:16] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:12:23] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:12:28] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:12:34] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:12:40] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:12:45] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:12:50] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:12:55] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:13:01] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:13:06] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:13:12] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:13:18] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:13:25] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:13:31] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:13:37] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:13:42] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:13:48] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:13:52] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:14:00] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:14:15] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:14:21] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:14:29] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:14:36] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:14:43] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:14:49] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:14:56] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:15:02] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:15:09] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:15:14] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:15:20] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:15:26] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:15:33] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:15:39] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:15:47] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:15:56] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:16:05] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:16:14] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:16:22] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:16:28] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:16:36] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:16:43] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:16:52] "GET /index.html.html HTTP/1.1" 304 -
+127.0.0.1 - - [28/Nov/2026 07:19:45] "GET /viralhooks-home.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 2655)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 740, in do_GET
+    f = self.send_head()
+  File "C:\Python314\Lib\http\server.py", line 835, in send_head
+    self.end_headers()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 602, in end_headers
+    self.flush_headers()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 606, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:19:46] "GET /viralhooks-home.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 2878)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 740, in do_GET
+    f = self.send_head()
+  File "C:\Python314\Lib\http\server.py", line 835, in send_head
+    self.end_headers()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 602, in end_headers
+    self.flush_headers()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 606, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:19:46] "GET /viralhooks-home.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 2879)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 740, in do_GET
+    f = self.send_head()
+  File "C:\Python314\Lib\http\server.py", line 835, in send_head
+    self.end_headers()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 602, in end_headers
+    self.flush_headers()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 606, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:19:46] "GET /viralhooks-home.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 3994)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 740, in do_GET
+    f = self.send_head()
+  File "C:\Python314\Lib\http\server.py", line 835, in send_head
+    self.end_headers()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 602, in end_headers
+    self.flush_headers()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 606, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:19:46] "GET /viralhooks-home.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 3854)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 740, in do_GET
+    f = self.send_head()
+  File "C:\Python314\Lib\http\server.py", line 835, in send_head
+    self.end_headers()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 602, in end_headers
+    self.flush_headers()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 606, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:19:46] "GET /login.html HTTP/1.1" 304 -
+127.0.0.1 - - [28/Nov/2026 07:19:46] "GET /assets/supabase-config.js HTTP/1.1" 304 -
+127.0.0.1 - - [28/Nov/2026 07:19:47] "GET /viralhooks-home.html HTTP/1.1" 304 -
+127.0.0.1 - - [28/Nov/2026 07:22:05] "GET /viralhooks-home.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 7488)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 743, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 946, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 257, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:22:05] "GET /viralhooks-home.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 7490)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 743, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 946, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 257, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:22:05] "GET /viralhooks-home.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 7495)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 743, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 946, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 257, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:22:05] "GET /viralhooks-home.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 7497)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 743, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 946, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 257, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:22:05] "GET /viralhooks-home.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 7502)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 743, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 946, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 257, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:22:08] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:22:14] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:22:20] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:22:26] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:22:33] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:22:43] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:22:50] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:22:57] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:23:03] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:23:09] "GET /viralhooks-home.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:23:47] "GET /viralhooks-home.html HTTP/1.1" 304 -
+127.0.0.1 - - [28/Nov/2026 07:23:48] "GET /assets/supabase-config.js HTTP/1.1" 304 -
+127.0.0.1 - - [28/Nov/2026 07:23:50] "GET /login.html HTTP/1.1" 304 -
+127.0.0.1 - - [28/Nov/2026 07:28:05] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:28:06] "GET /assets/supabase-config.js HTTP/1.1" 304 -
+127.0.0.1 - - [28/Nov/2026 07:28:57] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:29:04] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:29:10] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:29:16] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:29:57] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:30:05] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:30:12] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:30:20] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:30:27] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:30:34] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:30:40] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:30:49] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:30:55] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:31:02] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:31:08] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:31:16] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:31:23] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:31:36] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:31:45] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:31:54] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:32:10] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:32:14] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:32:22] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:32:30] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:32:37] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:32:45] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:32:52] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:32:58] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:33:05] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:33:14] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:33:17] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:33:18] "GET /assets/supabase-config.js HTTP/1.1" 304 -
+127.0.0.1 - - [28/Nov/2026 07:33:22] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:33:30] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:33:40] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:33:47] "GET /index.html.html HTTP/1.1" 304 -
+127.0.0.1 - - [28/Nov/2026 07:33:58] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:33:58] "GET /assets/supabase-config.js HTTP/1.1" 304 -
+127.0.0.1 - - [28/Nov/2026 07:33:59] "GET /viralhooks-home.html HTTP/1.1" 304 -
+127.0.0.1 - - [28/Nov/2026 07:36:08] "GET /login.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 11220)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 740, in do_GET
+    f = self.send_head()
+  File "C:\Python314\Lib\http\server.py", line 835, in send_head
+    self.end_headers()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 602, in end_headers
+    self.flush_headers()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 606, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:36:08] "GET /login.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 3337)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 743, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 946, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 257, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:36:08] "GET /login.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 3339)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 743, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 946, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 257, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:36:08] "GET /login.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 13788)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 743, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 946, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 257, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:36:08] "GET /login.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 10663)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 743, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 946, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 257, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma ligação estabelecida foi anulada pelo software no computador anfitrião
+----------------------------------------
+127.0.0.1 - - [28/Nov/2026 07:36:08] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:36:19] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:36:27] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:36:35] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:36:43] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:36:51] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:36:58] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:37:05] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:37:11] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 07:37:19] "GET /login.html HTTP/1.1" 200 -
